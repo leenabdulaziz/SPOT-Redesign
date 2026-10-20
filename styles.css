@@ -481,3 +481,26 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .compact-academic-picker .compact-profile-info span{
  font-size:12px;line-height:1.35;color:#857b8e;
 }
+
+/* Sidebar typography: refined academic wordmark and calmer navigation. */
+.sidebar .brand strong{
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-size:29px!important;
+ font-weight:500!important;
+ letter-spacing:.025em!important;
+ line-height:1.15!important;
+}
+.sidebar .brand small{
+ font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif!important;
+ font-size:12px!important;
+ font-weight:400!important;
+ letter-spacing:.01em!important;
+}
+.sidebar .nav-item{
+ font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif!important;
+ font-size:15px!important;
+ font-weight:500!important;
+ letter-spacing:-.015em!important;
+ line-height:1.45!important;
+}
+.sidebar .nav-item.active{font-weight:650!important}
