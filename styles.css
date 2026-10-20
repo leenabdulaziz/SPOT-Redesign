@@ -169,3 +169,10 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 /* Visible semester sections within the academic overview */
 .spot-table .semester-divider-row td{padding:11px 22px;background:#f4eef8;border-top:1px solid #e6dced;border-bottom:1px solid #e6dced;text-align:left}
 .semester-divider-row span{font-size:11px;letter-spacing:.095em;text-transform:uppercase;font-weight:800;color:#735789}
+
+/* Semester labels as small left-aligned tags rather than full-width table bands */
+.spot-table .semester-divider-row,
+.spot-table .semester-divider-row:hover{background:transparent}
+.spot-table .semester-divider-row td{background:transparent;border-top:0;border-bottom:0;padding:17px 10px 7px;text-align:left}
+.spot-table .semester-divider-row:first-child td{padding-top:15px}
+.semester-divider-row span{display:inline-block;position:relative;left:-2px;background:#eee6f3;border:1px solid #e3d5ec;border-radius:7px;padding:5px 11px;color:#705187;font-size:11px;font-weight:750;letter-spacing:.025em;text-transform:none;line-height:1.2}
