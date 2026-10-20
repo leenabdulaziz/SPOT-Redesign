@@ -71,19 +71,33 @@ function grades(){
  '<div class="progress-year-grid">'+yearCards+'</div>'+
  '<div class="progress-dashboard-grid"><section class="card progress-panel"><h2>Performance over time</h2><p>Credit-weighted averages from the historical module marks currently recorded.</p><div class="progress-chart">'+chart+'</div><div class="progress-caption">Averages are indicative only. Missing or unconfirmed zero marks are excluded; these are not official year averages.</div></section>'+
  '<section class="card progress-panel"><h2>Recorded progress</h2><p>How much of the available academic record has a released module mark.</p><div class="progress-big-stat">'+recorded+' <small>modules with marks</small></div><div class="progress-chart">'+progressRows+'</div><div class="progress-caption">Credits represented by marks are not necessarily credits formally awarded. Current-year results are not yet available.</div></section></div>'+
- '<section class="card progress-panel progress-target-panel"><div><h2>Grade target calculator</h2><p>Explore the mark needed on remaining work in a module. Enter your achieved average and the percentage of the module already marked.</p></div><div class="progress-target-fields"><label>Target module mark <input id="target-mark" type="number" min="0" max="100" value="70" step="1"></label><label>Average on completed work <input id="achieved-mark" type="number" min="0" max="100" value="65" step="1"></label><label>Module weighting completed (%) <input id="completed-weight" type="number" min="0" max="100" value="40" step="1"></label></div><div id="progress-target-result" class="progress-target-result" aria-live="polite"></div><div class="progress-caption">What-if calculator only — values are editable examples, not connected to your assessment marks or official classification rules.</div></section>'+
+ '<section class="card progress-panel progress-target-panel"><h2>Module grade planner</h2><p>Select a module, enter marks you already know, and see what you need on the remaining assessments. The default goal is a First (70%).</p><div class="planner-top"><label>Module<select id="planner-module"><option value="">Choose a module</option>'+current.filter(c=>(c.assessments||[]).length).map(c=>'<option value="'+escape(c.id)+'">'+escape(c.code)+' · '+escape(c.name)+'</option>').join('')+'</select></label><div class="planner-goals" role="group" aria-label="Target module mark"><button type="button" class="planner-goal" data-planner-target="40">Pass · 40%</button><button type="button" class="planner-goal" data-planner-target="60">2:1 · 60%</button><button type="button" class="planner-goal selected" data-planner-target="70">First · 70%</button><button type="button" class="planner-goal" data-planner-target="80">80%</button></div></div><div id="planner-assessments" class="planner-assessments"><p>Select a module to start planning.</p></div><div id="planner-summary" aria-live="polite"></div><div class="progress-caption">Indicative planning only. Enter marks out of 100, not raw scores out of 15 or 20. An empty mark means not yet known, not zero. This does not verify a pass, progression, compensation, or official degree classification.</div></section>'+
  '<section class="card progress-panel"><h2>Current-year assessment progress</h2><p>'+assessmentCount+' assessments currently listed across '+current.length+' modules · '+releasedAssessments.length+' with recorded marks.</p><div class="progress-caption">Submission status and marks require a university connection for live accuracy.</div></section>';
- updateProgressTarget();
+ renderPlannerAssessments();
 }
-function updateProgressTarget(){
- const el=document.getElementById("progress-target-result");if(!el)return;
- const ids=["target-mark","achieved-mark","completed-weight"];
- const v=ids.map(id=>Number(document.getElementById(id)?.value));
- if(v.some(n=>!Number.isFinite(n)||n<0||n>100)||ids.some(id=>document.getElementById(id)?.value==="")){el.textContent="Enter values between 0 and 100.";return;}
- const [target,achieved,completed]=v;
- if(completed===100){el.textContent=achieved>=target?"Target already reached based on the values entered.":"No remaining weighting: this target cannot be reached.";return;}
- const needed=(target-achieved*completed/100)/(1-completed/100);
- el.textContent=needed>100?"This target would require "+needed.toFixed(1)+"% on remaining work, so it is not achievable with these inputs.":needed<=0?"Your target is already secured by the completed weighting, assuming the inputs are accurate.":"You need an average of "+needed.toFixed(1)+"% across the remaining "+(100-completed)+"% of this module.";
+let plannerTarget=70;
+function renderPlannerAssessments(){
+ const holder=document.getElementById('planner-assessments');if(!holder)return;
+ const id=document.getElementById('planner-module')?.value;
+ const course=data.courses.find(c=>c.id===id);
+ if(!course){holder.innerHTML='<p>Select a module to start planning.</p>';document.getElementById('planner-summary').innerHTML='';return;}
+ holder.innerHTML='<div class="planner-assessment-head"><span>Assessment</span><span>Weight</span><span>Your mark (%)</span></div>'+course.assessments.map((a,i)=>'<div class="planner-assessment-row"><span>'+escape(a.name)+'</span><span>'+a.weight+'%</span><input class="planner-mark" data-planner-index="'+i+'" type="number" min="0" max="100" step="0.1" placeholder="—" aria-label="Mark for '+escape(a.name)+'"></div>').join('');
+ updatePlanner();
+}
+function updatePlanner(){
+ const course=data.courses.find(c=>c.id===document.getElementById('planner-module')?.value);
+ const output=document.getElementById('planner-summary');if(!course||!output)return;
+ const inputs=[...document.querySelectorAll('.planner-mark')];
+ const invalid=inputs.some(x=>x.value!==''&&(!Number.isFinite(Number(x.value))||Number(x.value)<0||Number(x.value)>100));
+ if(invalid){output.innerHTML='<div class="planner-result">Enter marks between 0 and 100.</div>';return;}
+ let earned=0,completed=0;
+ inputs.forEach(x=>{if(x.value==='')return;const a=course.assessments[Number(x.dataset.plannerIndex)];earned+=Number(x.value)*a.weight/100;completed+=a.weight;});
+ const remaining=Math.max(0,100-completed);
+ const needed=remaining>0?(plannerTarget-earned)*100/remaining:null;
+ const maximum=earned+remaining;
+ const minimum=earned;
+ const status=completed===0?'Enter any known marks above to calculate your remaining target.':remaining===0?(earned>=plannerTarget?'Your entered marks meet this target.':'The entered marks do not reach this target.'):(needed>100?'This target is not achievable from the remaining weighting.':needed<=0?'Your entered marks already secure this target mathematically.':'You need an average of <strong>'+needed.toFixed(1)+'%</strong> on the remaining assessments to reach '+plannerTarget+'%.');
+ output.innerHTML='<div class="planner-result"><div class="planner-metrics"><div><span>Completed weighting</span><strong>'+completed.toFixed(1)+'%</strong></div><div><span>Points earned</span><strong>'+earned.toFixed(1)+' / 100</strong></div><div><span>Possible final range</span><strong>'+minimum.toFixed(1)+'–'+maximum.toFixed(1)+'%</strong></div></div><p>'+status+'</p></div>';
 }
 function render(){breadcrumb.textContent=state.courseId&&state.view==="courses"?"Course details":labels[state.view];nav.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===state.view));if(state.view==="overview")overview();if(state.view==="courses")state.courseId?courseDetail():courses();if(state.view==="deadlines")deadlinesPage();if(state.view==="grades")grades();}
 document.addEventListener("click",e=>{const feedback=e.target.closest('[data-feedback]');const copyTag=e.target.closest('[data-copy-tag]');if(feedback){const c=[...data.courses,...Object.values(data.academicHistory||{}).flat()].find(x=>x.id===feedback.dataset.feedback);const a=c?.assessments[Number(feedback.dataset.assessment)];if(a?.feedback){document.getElementById('spot-feedback-dialog')?.remove();const d=document.createElement('dialog');d.id='spot-feedback-dialog';d.className='feedback-dialog';d.innerHTML='<div class="feedback-dialog-head"><h2>Assessment feedback</h2><button data-close-feedback aria-label="Close feedback">×</button></div><h3>'+escape(a.name)+'</h3><p>'+escape(a.feedback)+'</p>';document.body.appendChild(d);d.showModal();}return;}if(e.target.closest('[data-close-feedback]')){document.getElementById('spot-feedback-dialog')?.close();document.getElementById('spot-feedback-dialog')?.remove();return;}if(copyTag){const tag=copyTag.dataset.copyTag;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(tag).then(()=>{copyTag.textContent='Copied ✓'}).catch(()=>{copyTag.textContent=tag});}else{copyTag.textContent=tag;}return;}const course=e.target.closest("[data-course]");const view=e.target.closest("[data-view]");const semester=e.target.closest("[data-semester]");const year=e.target.closest("[data-year]");if(course){if(state.view==='overview'){state.courseId=state.courseId===course.dataset.course?null:course.dataset.course;render();}else{state.view='courses';state.courseId=course.dataset.course;render();window.scrollTo(0,0);}}else if(e.target.closest('[data-close-course]')||e.target.closest('[data-clear-course]')){state.courseId=null;render();}else if(view){state.view=view.dataset.view;state.courseId=null;render();document.getElementById("sidebar").classList.remove("open");window.scrollTo(0,0);}else if(year){state.year=Number(year.dataset.year);state.courseId=null;state.view='overview';render();}else if(semester){state.semester=semester.dataset.semester;render();}else if(e.target.closest("#back-courses")){state.courseId=null;render();}else if(e.target.closest("#menu-toggle")){document.getElementById("sidebar").classList.toggle("open");}});
@@ -101,3 +115,7 @@ render();
 })();
 // Recalculate the grade target interactively without a page reload.
 document.addEventListener("input",e=>{if(["target-mark","achieved-mark","completed-weight"].includes(e.target.id))updateProgressTarget();});
+
+document.addEventListener('change',e=>{if(e.target.id==='planner-module')renderPlannerAssessments();});
+document.addEventListener('input',e=>{if(e.target.matches('.planner-mark'))updatePlanner();});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-planner-target]');if(!b)return;plannerTarget=Number(b.dataset.plannerTarget);document.querySelectorAll('[data-planner-target]').forEach(x=>x.classList.toggle('selected',x===b));updatePlanner();});
