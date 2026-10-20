@@ -358,3 +358,24 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 @media(max-width:700px){
   .spot-student-bar,.spot-switcher{width:100%!important;max-width:100%!important}
 }
+
+/* Readable deadlines: measured scale, not oversized or heavy. */
+.deadlines-table-wrap .spot-table thead th{
+ font-size:13px!important;font-weight:650!important;line-height:1.5!important;
+}
+.deadlines-table-wrap .spot-table tbody td{
+ font-size:15px!important;line-height:1.55!important;padding-top:15px!important;padding-bottom:15px!important;
+}
+.deadlines-table-wrap .spot-table tbody td.deadline-assessment-cell,
+.deadlines-table-wrap .spot-table tbody td.deadline-date-cell{
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-size:16px!important;font-weight:400!important;letter-spacing:0!important;
+ line-height:1.55!important;color:#43394c!important;
+}
+.deadlines-table-wrap .spot-table .table-course-link{
+ font-size:13px!important;font-weight:700!important;
+}
+.deadlines-table-wrap .spot-table .overview-course-name{
+ font-size:14px!important;line-height:1.5!important;color:#766d7f!important;
+}
+.deadlines-table-wrap .spot-table .extension-apply{font-size:13px!important;padding:7px 12px!important}
