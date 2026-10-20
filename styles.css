@@ -196,3 +196,16 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .spot-course-strip .course-semester-tabs .course-tab{transition:background .15s,border-color .15s,transform .15s}
 .spot-course-strip .course-semester-tabs .course-tab:hover{border-color:#d1bddd;background:#eee7f3;transform:translateY(-1px)}
 @media(max-width:700px){.spot-course-strip .course-semester-cluster{grid-template-columns:1fr;gap:7px}}
+
+/* Subtle purple edge accents for the three-deadline overview preview */
+.deadline-preview .preview-deadlines{border:1px solid #e8ddeb;border-radius:16px;box-shadow:0 8px 25px rgba(73,43,93,.035);overflow:hidden}
+.deadline-preview .preview-deadline{position:relative;padding:19px 22px 19px 27px;border-bottom:1px solid #eee7f0;background:#fff;transition:background .18s ease}
+.deadline-preview .preview-deadline::before{content:"";position:absolute;left:0;top:13px;bottom:13px;width:4px;border-radius:0 5px 5px 0;background:#c7b1d6}
+.deadline-preview .preview-deadline:nth-child(2)::before{background:#a88abd}
+.deadline-preview .preview-deadline:nth-child(3)::before{background:#83619c}
+.deadline-preview .preview-deadline:hover{background:#fcf9fd}
+.deadline-preview .preview-deadline:last-child{border-bottom:0}
+.deadline-preview .preview-date{color:#684b7d}
+.deadline-preview .days-pill{background:#f3ebf7;border:1px solid #eee2f4;color:#684e7a}
+.deadline-preview .deadline-warning{background:#fffaf6}
+.deadline-preview .days-warning{background:#fff0e8;border-color:#f5d7c7;color:#a64e23}
