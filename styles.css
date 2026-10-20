@@ -756,3 +756,7 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 
 /* Match grades section descriptions to the muted page subtitle */
 .grade-compact-title p,.grade-module-breakdown>p{color:#817b89!important}
+
+/* Refined editorial typography for supporting copy across SPOT */
+.subtitle,.grade-compact-title p,.grade-module-breakdown>p,.spot-section .section-head p,.section-description,.card-description{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:13px!important;font-weight:400!important;line-height:1.65!important;letter-spacing:.035em!important;color:#817b89!important}
+@media(max-width:600px){.subtitle,.grade-compact-title p,.grade-module-breakdown>p,.spot-section .section-head p,.section-description,.card-description{font-size:12.5px!important;letter-spacing:.02em!important}}
