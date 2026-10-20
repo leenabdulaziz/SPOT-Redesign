@@ -24,7 +24,7 @@ const tabs=yearCourses.map(c=>'<button class="course-tab" data-course="'+escape(
 const academic=yearCourses.map(c=>{
 const exam=c.assessments.filter(a=>/exam/i.test(a.name)).reduce((n,a)=>n+a.weight,0);
 const cw=c.assessments.filter(a=>!/exam/i.test(a.name)).reduce((n,a)=>n+a.weight,0);
-return '<tr><td><button class="table-course-link" data-course="'+escape(c.id)+'">'+escape(c.code)+'</button><div class="overview-course-name">'+escape(c.name)+'</div></td><td>'+c.credits+'</td><td>'+(c.assessments.length?cw+'% / '+exam+'%':'Not available')+</td><td><span class="grade-pending">Not released</span></td><td><button class="text-link" data-course="'+escape(c.id)+'">Details →</button></td></tr>';
+return '<tr><td><button class="table-course-link" data-course="'+escape(c.id)+'">'+escape(c.code)+'</button><div class="overview-course-name">'+escape(c.name)+'</div></td><td>'+c.credits+'</td><td>'+(c.assessments.length?cw+'% / '+exam+'%':'Not available')+'</td><td>'+(c.mark!=null?'<strong>'+c.mark+'%</strong>':'<span class="grade-pending">Not released</span>')+'</td><td><button class="text-link" data-course="'+escape(c.id)+'">Details →</button></td></tr>';
 }).join("");
 root.innerHTML=heading("Your academic space","Good to see you, "+data.student.firstName+".","Your academic information, at a glance.")+
 '<div class="spot-student-bar"><div class="student-avatar-mini">'+escape(data.student.initials)+'</div><div><strong>'+escape(data.student.firstName)+' Student</strong><span>'+escape(data.student.programme)+' · '+escape(data.student.year)+'</span></div><span class="demo-chip">Demo profile</span></div>'+
