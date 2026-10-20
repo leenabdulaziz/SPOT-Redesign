@@ -684,3 +684,7 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 /* Tighten spacing between coursework assessment title and its weighting. */
 .weighting-item-heading{min-height:0!important;margin-bottom:2px!important}
 .weighting-item>strong{margin:3px 0 8px!important;line-height:1.2!important}
+
+/* Match coursework/exam percentage typography to the site's Georgia headings. */
+.component-stat strong,
+.exam-component-panel > strong{font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important}
