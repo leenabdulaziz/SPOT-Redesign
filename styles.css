@@ -933,3 +933,14 @@ html[data-theme="dark"] .eyebrow{color:#c9aa77}
 html[data-theme="dark"] .preview-deadline .deadline-date,
 html[data-theme="dark"] .preview-deadline .deadline-title,
 html[data-theme="dark"] .preview-deadline .deadline-course{color:#e4d8eb!important}
+
+/* Dark mode: make coursework/exam split labels and progress bars legible. */
+html[data-theme="dark"] .split-parts{color:#e4d8ee!important}
+html[data-theme="dark"] .split-parts b{color:#e4d8ee!important}
+html[data-theme="dark"] .split-unavailable{color:#bdb0c9!important}
+html[data-theme="dark"] .split-track{background:#6d567c!important}
+html[data-theme="dark"] .split-track>span{background:#bd95dc!important}
+html[data-theme="dark"] .cw-dot{background:#bd95dc!important}
+html[data-theme="dark"] .exam-dot{background:#6d567c!important;border:1px solid #a68cb6}
+html[data-theme="dark"] .split-results{color:#c9bad3!important}
+html[data-theme="dark"] .split-results strong{color:#f0e7f6!important}
