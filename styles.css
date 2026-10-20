@@ -810,8 +810,8 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .deadlines-table-wrap .spot-table tbody td.deadline-assessment-cell,
 .deadlines-table-wrap .spot-table tbody td.deadline-date-cell{
  font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
- font-size:12px!important;font-weight:700!important;text-transform:uppercase!important;
- letter-spacing:.11em!important;color:#222222!important;line-height:1.55!important;
+ font-size:13px!important;font-weight:400!important;text-transform:none!important;
+ letter-spacing:normal!important;color:#4f4958!important;line-height:1.55!important;
 }
 /* Preview is a permanent reserved line below all course rows, not a tooltip. */
 .spot-course-strip .course-strip-preview{display:block!important;flex:0 0 100%!important;position:static!important;min-height:20px!important;padding:0!important;margin:0!important;overflow:visible!important;white-space:normal!important;font:400 12px/1.5 Inter,ui-sans-serif,sans-serif!important;color:#84798b!important;visibility:hidden}
