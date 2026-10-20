@@ -688,3 +688,26 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 /* Match coursework/exam percentage typography to the site's Georgia headings. */
 .component-stat strong,
 .exam-component-panel > strong{font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important}
+
+/* Responsive academic selector: never let module pills spill into deadline column. */
+.overview-top-grid .overview-academic-column,
+.overview-top-grid .compact-academic-picker,
+.overview-top-grid .spot-course-strip,
+.overview-top-grid .semester-clusters,
+.overview-top-grid .course-semester-cluster,
+.overview-top-grid .course-semester-tabs{min-width:0!important;box-sizing:border-box!important}
+.overview-top-grid .compact-academic-picker{overflow:hidden}
+.overview-top-grid .spot-course-strip{width:100%!important;max-width:100%!important}
+.overview-top-grid .semester-clusters{flex:1 1 0!important;width:auto!important;max-width:100%!important}
+.overview-top-grid .course-semester-cluster{width:100%!important;max-width:100%!important;grid-template-columns:92px minmax(0,1fr)!important}
+.overview-top-grid .course-semester-tabs{display:flex!important;flex-wrap:wrap!important;width:100%!important;max-width:100%!important}
+@media(max-width:1250px){
+ .overview-top-grid{grid-template-columns:1fr!important}
+ .overview-top-grid .compact-academic-picker{overflow:visible}
+ .overview-top-grid .course-semester-tabs{flex-wrap:wrap!important}
+}
+@media(max-width:700px){
+ .overview-top-grid .spot-course-strip{flex-wrap:wrap!important}
+ .overview-top-grid .semester-clusters{flex:1 1 100%!important}
+ .overview-top-grid .course-semester-cluster{grid-template-columns:1fr!important}
+}
