@@ -138,9 +138,15 @@ document.addEventListener('change',e=>{if(e.target.id==='planner-module')renderP
 document.addEventListener('click',e=>{const b=e.target.closest('[data-planner-target]');if(!b)return;plannerTarget=Number(b.dataset.plannerTarget);document.querySelectorAll('[data-planner-target]').forEach(x=>x.classList.toggle('selected',x===b));updatePlanner();});
 })();
 
-/* Minimal inline preview of course names, no floating or browser tooltip. */
-function spotCoursePreview(el,show){const box=el.closest('.spot-course-strip')?.querySelector('.course-strip-preview');if(box){box.textContent=show?el.dataset.coursePreview:'';box.classList.toggle('visible',show);}}
-document.addEventListener('mouseover',e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el)spotCoursePreview(el,true)});
-document.addEventListener('mouseout',e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el&&!el.contains(e.relatedTarget))spotCoursePreview(el,false)});
+/* Accessible, non-overlapping course title preview below the full semester list. */
+function spotCoursePreview(el,show){
+ const box=el.closest('.spot-course-strip')?.querySelector('.course-strip-preview');
+ if(!box)return;
+ box.textContent=show?(el.getAttribute('data-course-preview')||''):'';
+ box.style.visibility=show?'visible':'hidden';
+ box.classList.toggle('visible',show);
+}
+document.addEventListener('pointerover',e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el)spotCoursePreview(el,true)});
+document.addEventListener('pointerout',e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el&&!el.contains(e.relatedTarget))spotCoursePreview(el,false)});
 document.addEventListener('focusin',e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el)spotCoursePreview(el,true)});
 document.addEventListener('focusout',e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el)spotCoursePreview(el,false)});
