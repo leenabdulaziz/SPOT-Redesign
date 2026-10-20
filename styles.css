@@ -838,3 +838,14 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .deadlines-table-wrap .spot-table tbody td.deadline-date-cell{
   font-family:Helvetica,Arial,sans-serif!important;
 }
+
+/* Compact font playground, intentionally separate from SPOT page layout. */
+.spot-font-launcher{position:fixed;right:18px;bottom:18px;z-index:2000;background:#34214f;color:white;border:1px solid #5a4372;border-radius:25px;padding:10px 16px;font:600 13px Inter,Arial,sans-serif;box-shadow:0 5px 22px #34214f30}
+.spot-font-playground{position:fixed;right:18px;bottom:72px;z-index:2001;width:min(330px,calc(100vw - 36px));background:#fff;border:1px solid #e7deeb;border-radius:15px;box-shadow:0 15px 50px #34214f29;padding:17px;color:#34214f;font:13px/1.5 Inter,Arial,sans-serif}
+.spot-font-playground[hidden]{display:none!important}
+.spot-font-title{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px}
+.spot-font-title button{border:0;background:#f4eff6;border-radius:7px;color:#34214f;font-size:22px;width:30px;height:30px}
+.spot-font-playground p{color:#82788a;font-size:12px;margin:5px 0 13px}
+.spot-font-playground label{display:block;font-size:12px;font-weight:650;margin:10px 0 5px}
+.spot-font-playground select{width:100%;padding:9px;border:1px solid #e6deea;border-radius:8px;background:#faf8fb;color:#34214f;font:13px Inter,Arial,sans-serif}
+#spot-font-reset{margin-top:15px;border:1px solid #e6deea;border-radius:8px;background:#f4eff6;color:#50356d;padding:8px 12px;font:600 12px Inter,Arial,sans-serif}
