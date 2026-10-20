@@ -379,3 +379,17 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
  font-size:14px!important;line-height:1.5!important;color:#766d7f!important;
 }
 .deadlines-table-wrap .spot-table .extension-apply{font-size:13px!important;padding:7px 12px!important}
+
+/* Deadline readability pass: clearly visible at ordinary browser zoom. */
+.deadlines-table-wrap .spot-table tbody td.deadline-assessment-cell,
+.deadlines-table-wrap .spot-table tbody td.deadline-date-cell{
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-size:18px!important;
+ font-weight:400!important;
+ line-height:1.55!important;
+ color:#342b40!important;
+}
+.deadlines-table-wrap .spot-table .table-course-link{font-size:15px!important}
+.deadlines-table-wrap .spot-table .overview-course-name{font-size:16px!important;color:#61576a!important}
+.deadlines-table-wrap .spot-table thead th{font-size:14px!important}
+.deadlines-table-wrap .spot-table .extension-apply{font-size:14px!important}
