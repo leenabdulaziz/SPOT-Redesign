@@ -209,3 +209,19 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .deadline-preview .days-pill{background:#f3ebf7;border:1px solid #eee2f4;color:#684e7a}
 .deadline-preview .deadline-warning{background:#fffaf6}
 .deadline-preview .days-warning{background:#fff0e8;border-color:#f5d7c7;color:#a64e23}
+
+/* Tighter academic-year course picker while keeping clear semester grouping */
+.spot-switcher{padding-top:14px!important;padding-bottom:14px!important}
+.spot-course-strip{align-items:flex-start!important;gap:12px!important;min-height:0!important}
+.spot-course-strip .semester-clusters{gap:8px!important}
+.spot-course-strip .course-semester-cluster{grid-template-columns:110px minmax(0,1fr);gap:10px!important;min-height:0}
+.spot-course-strip .course-semester-tabs{gap:7px!important}
+.spot-course-strip .course-semester-tabs .course-tab{font-size:12px!important;padding:8px 11px!important;border-radius:7px;line-height:1.35}
+.spot-course-strip .course-semester-label{font-size:10px!important;letter-spacing:.07em}
+.spot-year-strip{padding-bottom:9px!important;margin-bottom:10px!important}
+.spot-course-strip>.strip-label{margin-top:8px!important}
+@media(max-width:700px){.spot-course-strip .course-semester-cluster{grid-template-columns:1fr;gap:6px!important}}
+/* Deadlines: two-line course identifiers and truthful extension actions */
+.extension-apply{display:inline-flex;align-items:center;white-space:nowrap;padding:6px 11px;background:#eee6f5;color:#64447e;font-size:12px;font-weight:750;border:1px solid #e1d2ec;border-radius:7px;text-decoration:none}
+.extension-apply:hover{background:#e3d6ee;color:#4a2f65}
+.extension-unavailable{color:#8b8091;font-size:12px;white-space:nowrap}
