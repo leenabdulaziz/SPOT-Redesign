@@ -393,3 +393,14 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .deadlines-table-wrap .spot-table .overview-course-name{font-size:16px!important;color:#61576a!important}
 .deadlines-table-wrap .spot-table thead th{font-size:14px!important}
 .deadlines-table-wrap .spot-table .extension-apply{font-size:14px!important}
+
+/* Restore the original clean sans-serif style while keeping improved readability. */
+.deadlines-table-wrap .spot-table tbody td.deadline-assessment-cell,
+.deadlines-table-wrap .spot-table tbody td.deadline-date-cell{
+  font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-size:18px!important;
+  font-weight:400!important;
+  letter-spacing:-.01em!important;
+  line-height:1.55!important;
+  color:#43394c!important;
+}
