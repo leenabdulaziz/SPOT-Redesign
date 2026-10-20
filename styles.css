@@ -279,3 +279,13 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .quicklinks-grid a:hover,.quicklinks-grid a:focus-visible{background:#4b3662;color:white}
 .quicklinks-grid a>span{font-family:Arial,sans-serif;font-size:19px;font-weight:700;line-height:1.2}
 .quicklinks-grid a small{font-size:9px;white-space:nowrap}
+
+/* The academic picker should size to its controls, not stretch its course grid across the viewport. */
+.spot-switcher{padding:10px 15px 11px!important}
+.spot-course-strip{display:flex!important;align-items:flex-start!important;gap:14px!important}
+.spot-course-strip>.strip-label{flex:0 0 100px!important;min-width:100px!important;margin-top:7px!important}
+.spot-course-strip .semester-clusters{flex:0 1 auto!important;width:max-content!important;max-width:calc(100% - 114px)!important;align-items:flex-start!important;gap:4px!important}
+.spot-course-strip .course-semester-cluster{width:max-content!important;max-width:100%!important;grid-template-columns:98px max-content!important;gap:9px!important}
+.spot-course-strip .course-semester-tabs{width:max-content!important;max-width:100%!important;flex-wrap:wrap!important}
+.spot-course-strip .course-semester-tabs .course-tab{padding:5px 9px!important;font-size:11px!important}
+@media(max-width:700px){.spot-course-strip>.strip-label{flex-basis:100%!important}.spot-course-strip .semester-clusters{max-width:100%!important;width:100%!important}.spot-course-strip .course-semester-cluster{grid-template-columns:1fr!important;width:100%!important}.spot-course-strip .course-semester-tabs{width:100%!important}}
