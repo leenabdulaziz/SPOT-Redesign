@@ -830,3 +830,11 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 }
 .spot-course-strip .course-tab[data-course-preview]:is(:hover,:focus-visible)::after{opacity:1;visibility:visible}
 .spot-course-strip .course-semester-tabs,.spot-course-strip .course-semester-cluster,.spot-course-strip .semester-clusters{overflow:visible!important}
+
+/* Helvetica for expanded overview assessment table and Deadlines assessment/date columns. */
+.spot-section .inline-course-panel .spot-table th,
+.spot-section .inline-course-panel .spot-table td,
+.deadlines-table-wrap .spot-table tbody td.deadline-assessment-cell,
+.deadlines-table-wrap .spot-table tbody td.deadline-date-cell{
+  font-family:Helvetica,Arial,sans-serif!important;
+}
