@@ -856,3 +856,25 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .spot-font-controls label{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .spot-font-controls output{font:500 11px Inter,Arial,sans-serif;color:#84798b}
 .spot-font-controls input[type=range]{display:block;width:100%;accent-color:#644c77;cursor:pointer;margin:8px 0 14px}
+
+/* Optional midnight-plum dark mode: preserves the existing layout and typography. */
+html[data-theme="dark"]{color-scheme:dark;--purple:#cbb1e8;--purple-2:#ad8ad0;--purple-light:#32283e;--gold:#d2b27f;--ink:#f0eaf4;--muted:#b9afc2;--border:#44394e;--paper:#282331;--bg:#1c1923;--shadow:0 10px 36px rgba(0,0,0,.15)}
+html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}
+html[data-theme="dark"] .sidebar{background:#21182d}
+html[data-theme="dark"] .topbar{background:#231e2b;border-color:var(--border)}
+html[data-theme="dark"] .breadcrumb,html[data-theme="dark"] .breadcrumb b,html[data-theme="dark"] .profile-display{color:#d8cedf}
+html[data-theme="dark"] .card,html[data-theme="dark"] .spot-table,html[data-theme="dark"] .inline-course-panel,html[data-theme="dark"] .overview-deadline-column,html[data-theme="dark"] .course-tab,html[data-theme="dark"] .course-row,html[data-theme="dark"] .course-card,html[data-theme="dark"] .panel-pad,html[data-theme="dark"] .component-summary,html[data-theme="dark"] .weighting-item,html[data-theme="dark"] .spot-font-playground{background:#282331!important;color:#eee7f2!important;border-color:#45394f!important}
+html[data-theme="dark"] .spot-table th,html[data-theme="dark"] .spot-table thead,html[data-theme="dark"] .spot-table thead tr,html[data-theme="dark"] .semester-divider-row,html[data-theme="dark"] .total-row,html[data-theme="dark"] .inline-course-foot{background:#302838!important;color:#d9cfe1!important}
+html[data-theme="dark"] .spot-table td,html[data-theme="dark"] .spot-table tr,html[data-theme="dark"] .spot-table th{border-color:#44394e!important;color:#e8e1ed!important}
+html[data-theme="dark"] .page-title,html[data-theme="dark"] .section-title,html[data-theme="dark"] .course-heading-centered h3,html[data-theme="dark"] .inline-course-panel h3,html[data-theme="dark"] .card h3,html[data-theme="dark"] .course-facts,html[data-theme="dark"] .course-facts strong{color:#f2eaf5!important}
+html[data-theme="dark"] .subtitle,html[data-theme="dark"] .course-name,html[data-theme="dark"] .course-meta,html[data-theme="dark"] .overview-course-name,html[data-theme="dark"] .deadline-course,html[data-theme="dark"] .course-facts span{color:#bdb1c8!important}
+html[data-theme="dark"] .deadline-assessment-cell,html[data-theme="dark"] .deadline-date-cell,html[data-theme="dark"] .spot-table tbody td.deadline-assessment-cell,html[data-theme="dark"] .spot-table tbody td.deadline-date-cell{color:#eee7f2!important}
+html[data-theme="dark"] .course-code,html[data-theme="dark"] .course-detail-code,html[data-theme="dark"] .table-course-link,html[data-theme="dark"] .table-course-link strong,html[data-theme="dark"] .text-link{color:#c6a4eb!important}
+html[data-theme="dark"] .course-tab,html[data-theme="dark"] .grade-pending,html[data-theme="dark"] .tag,html[data-theme="dark"] .term-pill,html[data-theme="dark"] .extension-apply,html[data-theme="dark"] .inline-close{background:#393044!important;color:#d9bbed!important;border-color:#51415e!important}
+html[data-theme="dark"] .course-tab.selected,html[data-theme="dark"] .course-tab.active{background:#654d80!important;color:#fff!important}
+html[data-theme="dark"] input,html[data-theme="dark"] select,html[data-theme="dark"] textarea{background:#332b3c!important;color:#f2eaf5!important;border-color:#594a64!important}
+html[data-theme="dark"] .spot-font-playground p,html[data-theme="dark"] .spot-font-playground label{color:#d1c5dc!important}
+html[data-theme="dark"] .spot-font-playground .spot-font-title button,html[data-theme="dark"] #spot-font-reset{background:#443651;color:#eee5f5}
+html[data-theme="dark"] .footer{color:#b5a9be;border-color:#44394e}
+.spot-theme-toggle{border:1px solid #e3dbe8;border-radius:24px;background:#f3edf6;color:#513a65;padding:7px 12px;font:600 12px Inter,Arial,sans-serif;white-space:nowrap}
+html[data-theme="dark"] .spot-theme-toggle{background:#40314d;color:#eee5f5;border-color:#635073}
