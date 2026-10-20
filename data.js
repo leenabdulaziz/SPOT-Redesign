@@ -1,6 +1,6 @@
 /* All information below is fictional demo content. Replace this object with an approved university data adapter during integration. No student credentials or personal university records are included. */
 window.SPOT_DEMO = {
- student:{firstName:"Alex",initials:"AS",programme:"BSc Computer Science",year:"Year 3"},
+ student:{firstName:"Lin",initials:"LN",programme:"BSc Computer Science",year:"Year 3"},
  academicYear:"2026/27",
  courses:[
  {id:"comp301",code:"COMP30100",name:"Software Engineering",credits:20,semester:"Semester 1",lead:"Dr Morgan",colour:"purple",description:"Software design, team development and engineering practices.",assessments:[{name:"Team project",type:"Summative",weight:60,due:"2026-11-06",status:"Upcoming"},{name:"Individual reflection",type:"Summative",weight:40,due:"2026-12-11",status:"Upcoming"}]},
