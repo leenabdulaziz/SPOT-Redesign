@@ -655,5 +655,5 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 @media(min-width:1051px){
  .overview-top-grid{display:grid!important;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr)!important;grid-template-rows:auto!important;position:relative!important;align-items:start!important}
  .overview-top-grid .overview-academic-column{grid-column:1;grid-row:1;min-width:0}
- .overview-top-grid .overview-deadline-column{grid-column:2;grid-row:1;position:absolute!important;top:0;right:0;left:0;max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8cbdc transparent}
+ .overview-top-grid .overview-deadline-column{grid-column:2;grid-row:1;position:absolute!important;top:0;right:0;left:auto;width:calc((100% - 20px) / 2.55);max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d8cbdc transparent}
 }
