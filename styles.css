@@ -504,3 +504,45 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
  line-height:1.45!important;
 }
 .sidebar .nav-item.active{font-weight:650!important}
+
+/* Overview: distinct slim profile card and breathable, content-sized course picker. */
+.overview-profile-card{
+ display:flex;align-items:center;gap:13px;
+ background:#fff;border:1px solid var(--border);border-radius:15px;
+ padding:13px 18px;margin:0 0 12px;box-shadow:var(--shadow);
+ width:fit-content;max-width:100%;min-width:min(100%,420px);
+}
+.overview-profile-card .student-avatar-mini{
+ width:43px;height:43px;flex:0 0 43px;border-radius:12px;
+ display:grid;place-items:center;background:#eee6f4;color:#694b82;
+ font-size:14px;font-weight:750;
+}
+.overview-profile-card .compact-profile-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.overview-profile-card .compact-profile-info strong{font-size:15px;font-weight:700;line-height:1.35;color:#30283a}
+.overview-profile-card .compact-profile-info span{font-size:13px;line-height:1.4;color:#857b8e}
+.spot-switcher.compact-academic-picker{padding:16px 20px!important}
+.compact-academic-picker .spot-year-strip{gap:10px!important;margin-bottom:14px!important;padding-bottom:13px!important}
+.compact-academic-picker .spot-course-strip{gap:20px!important}
+.compact-academic-picker .spot-course-strip>.strip-label{flex:0 0 90px!important;min-width:90px!important}
+.compact-academic-picker .spot-course-strip .semester-clusters{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:10px!important;width:auto!important;
+}
+.compact-academic-picker .spot-course-strip .course-semester-cluster{
+ display:grid!important;grid-template-columns:120px minmax(0,1fr)!important;
+ gap:14px!important;width:100%!important;align-items:center!important;
+}
+.compact-academic-picker .spot-course-strip .course-semester-tabs{
+ display:flex!important;flex-wrap:wrap!important;gap:9px!important;
+ width:auto!important;max-width:100%!important;
+}
+.compact-academic-picker .spot-course-strip .course-semester-tabs .course-tab{
+ padding:8px 12px!important;font-size:12px!important;line-height:1.35!important;
+}
+@media(max-width:700px){
+ .overview-profile-card{width:100%;min-width:0}
+ .compact-academic-picker .spot-course-strip .semester-clusters{width:100%!important}
+ .compact-academic-picker .spot-course-strip .course-semester-cluster{
+  grid-template-columns:1fr!important;gap:7px!important;
+ }
+}
