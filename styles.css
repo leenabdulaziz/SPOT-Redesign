@@ -346,3 +346,15 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
   line-height:1.45!important;
   color:#584568!important;
 }
+
+/* Align student identity and academic picker as one coherent column. */
+.spot-student-bar,.spot-switcher{
+  width: min(100%, 800px)!important;
+  max-width:800px!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+.spot-switcher{display:block!important}
+@media(max-width:700px){
+  .spot-student-bar,.spot-switcher{width:100%!important;max-width:100%!important}
+}
