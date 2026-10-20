@@ -268,3 +268,14 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 @media(max-width:700px){.spot-course-strip .course-semester-cluster{grid-template-columns:1fr!important;gap:4px!important}}
 /* Uniform due-date typography on deadline table, overriding inherited table cells */
 .spot-table tbody td.deadline-date-cell,.spot-table td.deadline-date-cell{font-family:Arial,Helvetica,sans-serif!important;font-size:13px!important;font-weight:400!important;letter-spacing:0!important;line-height:1.45!important;color:#51485a!important;font-variant-numeric:tabular-nums}
+
+/* Deadline tabs sit over the rounded upper-right corner of each assessment card. */
+.weighting-item .assessment-soon-tag{right:-1px!important;top:-13px!important;border-radius:9px 13px 5px 9px!important}
+/* University resource shortcuts in the left navigation */
+.sidebar-quicklinks{margin-top:auto;padding:18px 8px 2px;border-top:1px solid rgba(255,255,255,.13)}
+.quicklinks-heading{display:block;color:#ab9fba;font-size:10px;font-weight:750;letter-spacing:1.6px;margin:0 0 12px 6px}
+.quicklinks-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.quicklinks-grid a{min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 6px;border-radius:8px;text-decoration:none;color:#cfc6d8;transition:background .15s,color .15s}
+.quicklinks-grid a:hover,.quicklinks-grid a:focus-visible{background:#4b3662;color:white}
+.quicklinks-grid a>span{font-family:Arial,sans-serif;font-size:19px;font-weight:700;line-height:1.2}
+.quicklinks-grid a small{font-size:9px;white-space:nowrap}
