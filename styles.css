@@ -816,3 +816,17 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 /* Preview is a permanent reserved line below all course rows, not a tooltip. */
 .spot-course-strip .course-strip-preview{display:block!important;flex:0 0 100%!important;position:static!important;min-height:20px!important;padding:0!important;margin:0!important;overflow:visible!important;white-space:normal!important;font:400 12px/1.5 Inter,ui-sans-serif,sans-serif!important;color:#84798b!important;visibility:hidden}
 .spot-course-strip .course-strip-preview.visible{visibility:visible!important}
+
+/* Course title on hover: a small label ABOVE its chip, never at the side. */
+.spot-course-strip .course-strip-preview{display:none!important}
+.spot-course-strip .course-tab[data-course-preview]{position:relative!important;overflow:visible!important}
+.spot-course-strip .course-tab[data-course-preview]::after{
+ content:attr(data-course-preview);position:absolute;left:50%;bottom:calc(100% + 8px);
+ transform:translateX(-50%);width:max-content;max-width:min(270px,75vw);
+ box-sizing:border-box;padding:5px 9px;border:1px solid #e9e1ed;border-radius:6px;
+ background:#fff;color:#766a7f;font:400 11px/1.4 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ letter-spacing:normal;text-transform:none;text-align:center;white-space:normal;
+ box-shadow:0 3px 12px rgba(50,30,60,.07);opacity:0;visibility:hidden;pointer-events:none;z-index:100;
+}
+.spot-course-strip .course-tab[data-course-preview]:is(:hover,:focus-visible)::after{opacity:1;visibility:visible}
+.spot-course-strip .course-semester-tabs,.spot-course-strip .course-semester-cluster,.spot-course-strip .semester-clusters{overflow:visible!important}
