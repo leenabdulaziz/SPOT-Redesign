@@ -42,6 +42,6 @@
 .inline-course-panel{margin-top:16px;background:#fff;border:1px solid #e8e0ec;border-radius:15px;overflow:hidden;box-shadow:0 10px 30px rgba(50,30,70,.045)}.inline-course-top{display:flex;align-items:flex-start;justify-content:space-between;padding:23px 25px 17px}.inline-course-top h3{font-family:Georgia,serif;font-size:25px;color:#30253e;margin:5px 0 9px}.inline-course-top p{font-size:13px;color:#7c7085;margin:5px 0}.inline-close{background:#f4f0f6;border:0;border-radius:9px;color:#5b4572;font-size:24px;cursor:pointer;width:34px;height:34px}.inline-course-foot{padding:15px 25px;text-align:right;color:#554367;font-weight:600;font-size:13px;background:#f9f7fa;border-top:1px solid #ece7ef}
 
 /* Subtle SPOT-style reveal when switching between course details and overview. */
-.spot-section > .inline-course-panel,.spot-section > .card.table-scroll{animation:spot-content-reveal 240ms cubic-bezier(.2,.7,.3,1) both;transform-origin:top center}
-@keyframes spot-content-reveal{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.spot-section > .inline-course-panel,.spot-section > .card.table-scroll{animation:spot-content-reveal 520ms ease-out both;transform-origin:top center}
+@keyframes spot-content-reveal{from{opacity:.88;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.spot-section > .inline-course-panel,.spot-section > .card.table-scroll{animation:none}}
