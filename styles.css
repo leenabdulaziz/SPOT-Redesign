@@ -225,3 +225,9 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .extension-apply{display:inline-flex;align-items:center;white-space:nowrap;padding:6px 11px;background:#eee6f5;color:#64447e;font-size:12px;font-weight:750;border:1px solid #e1d2ec;border-radius:7px;text-decoration:none}
 .extension-apply:hover{background:#e3d6ee;color:#4a2f65}
 .extension-unavailable{color:#8b8091;font-size:12px;white-space:nowrap}
+
+/* Coursework countdown: only visible for unfinished assessments due within 10 days */
+.weighting-item-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+.weighting-item-heading>span:first-child{min-width:0;overflow-wrap:anywhere}
+.assessment-soon-tag{flex-shrink:0;white-space:nowrap;display:inline-block;background:#f0e5f7;color:#68437e;border:1px solid #e4d3ef;border-radius:6px;padding:4px 6px;font-size:10px;line-height:1.2;font-weight:800;letter-spacing:.02em}
+@media(max-width:1100px){.weighting-item-heading{flex-wrap:wrap}}
