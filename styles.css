@@ -711,3 +711,6 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
  .overview-top-grid .semester-clusters{flex:1 1 100%!important}
  .overview-top-grid .course-semester-cluster{grid-template-columns:1fr!important}
 }
+
+/* Sidebar SPOT wordmark in Georgia. */
+.sidebar .brand strong{font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important}
