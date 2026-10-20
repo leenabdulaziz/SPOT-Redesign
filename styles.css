@@ -53,3 +53,51 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 
 /* Restore compact original course strip; semester two is subtly muted. */
 .spot-course-strip{display:flex;flex-direction:row;align-items:center;flex-wrap:wrap;gap:9px;padding-top:12px;padding-bottom:12px}.spot-course-strip>.strip-label{flex:0 0 auto;margin:0 16px 0 0}.spot-course-strip .course-tab{flex:0 0 auto}.spot-course-strip .course-upcoming{opacity:.48}@media(max-width:760px){.spot-course-strip{gap:8px}.spot-course-strip>.strip-label{width:auto;flex:0 0 auto}}
+
+/* Academic year and semester responsive presentation */
+.spot-course-strip{display:flex;align-items:flex-start;gap:20px;padding:20px 20px 21px;flex-wrap:nowrap}
+.spot-course-strip>.strip-label{flex:0 0 108px;margin:22px 0 0!important;white-space:nowrap}
+.semester-clusters{display:flex;flex:1;flex-wrap:wrap;align-items:flex-start;gap:17px 24px;min-width:0}
+.course-semester-cluster{display:flex;flex-direction:column;gap:9px;min-width:0}
+.course-semester-label{font-size:12px;line-height:1.3;font-weight:750;letter-spacing:.045em;color:#766782;text-transform:uppercase}
+.course-semester-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.course-semester-tabs .course-tab{opacity:1!important;filter:none!important;white-space:nowrap;font-size:14px;padding:11px 14px}
+.course-semester-tabs .course-tab.selected{background:#392452;color:white;border-color:#392452}
+.spot-table th,.spot-table td{font-size:15px;line-height:1.5;padding-top:13px;padding-bottom:13px}
+.overview-course-name{font-size:14px;margin-top:3px}
+.section-help,.subtitle{font-size:16px}
+.split-cell{max-width:210px;min-width:148px}
+.split-parts{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:#64516f;font-weight:600}
+.split-parts b{font-weight:650}
+.split-track{display:block;height:7px;border-radius:20px;background:#e8e1ed;overflow:hidden;margin-top:9px}
+.split-track>span{display:block;height:100%;background:#76588f;border-radius:20px 0 0 20px}
+.split-unavailable{font-size:13px;color:#978b9f}
+.historic-note{border:1px solid #e9e1ef;border-radius:12px;padding:12px 17px;background:#faf7fc;color:#786b81;font-size:13px;margin-bottom:15px}
+.course-detail-code{font-size:13px;letter-spacing:.06em;font-weight:750;color:#7b608d}
+.course-heading-centered h3{font-size:clamp(24px,2.3vw,30px)}
+.no-assessments{padding:22px!important;color:#8b7f92}
+.deadline-preview{margin-top:30px}
+.preview-deadlines{border:1px solid #ece6ef;border-radius:15px;background:#fff;overflow:hidden}
+.preview-deadline{display:flex;align-items:center;gap:22px;padding:17px 20px;border-bottom:1px solid #f0ebf1}
+.preview-deadline:last-child{border-bottom:0}
+.preview-date{flex:0 0 95px;font-weight:700;color:#5d4a6d;font-size:13px}
+.preview-detail{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.preview-detail strong{font-size:14px;overflow-wrap:anywhere;color:#382f42}
+.preview-detail small{font-size:12px;color:#8c7f92}
+.days-pill{display:inline-block;white-space:nowrap;font-size:12px;font-weight:700;color:#675477;background:#f3edf7;padding:6px 10px;border-radius:9px}
+.days-warning{background:#fff0e8;color:#a64e23}
+.deadline-warning{background:#fffaf6}
+.submission-success{color:#2c805a;font-weight:700}
+.submission-success+span{display:inline-block;animation:submitted-pop .65s ease-out both;color:#2c805a}
+@keyframes submitted-pop{0%{transform:scale(.75);opacity:.2}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1)}}
+.git-tag,.feedback-trigger{border:1px solid #e5d9ed;border-radius:7px;background:#f7f1fb;color:#644c77;padding:3px 7px;margin-left:8px;font:inherit;font-size:12px;cursor:pointer}
+.feedback-dialog{border:1px solid #e6ddea;border-radius:18px;max-width:min(620px,calc(100vw - 30px));width:100%;padding:25px;box-shadow:0 20px 70px #22102a33;color:#3c3243}
+.feedback-dialog::backdrop{background:#221a2b88}
+.feedback-dialog-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.feedback-dialog-head h2{font-size:21px;margin:0}
+.feedback-dialog-head button{border:0;background:#f3edf7;border-radius:8px;font-size:25px;cursor:pointer;padding:0 10px}
+.feedback-dialog h3{font-size:15px;color:#765b88}
+.feedback-dialog p{white-space:pre-wrap;line-height:1.7}
+@media(max-width:850px){.spot-course-strip{flex-direction:column;gap:12px}.spot-course-strip>.strip-label{flex:auto;margin:0!important}.semester-clusters{width:100%;gap:16px}.course-semester-cluster{max-width:100%}}
+@media(max-width:600px){.preview-deadline{flex-wrap:wrap;gap:8px 14px}.preview-date{flex:0 0 100%}.days-pill{margin-left:auto}.spot-table th,.spot-table td{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.submission-success+span{animation:none}}
