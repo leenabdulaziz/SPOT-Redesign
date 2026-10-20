@@ -418,3 +418,45 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .deadlines-table-wrap .spot-table thead th{font-size:12px!important}
 .deadlines-table-wrap .spot-table .extension-apply{font-size:12px!important}
 .deadlines-table-wrap .spot-table tbody td{padding-top:11px!important;padding-bottom:11px!important}
+
+/* Academic overview: a single compact selector, not two large empty cards. */
+.spot-switcher.compact-academic-picker{
+ display:inline-flex!important;flex-direction:column!important;
+ width:max-content!important;max-width:100%!important;min-width:0!important;
+ padding:12px 16px!important;margin-bottom:16px!important;
+}
+.compact-academic-picker .spot-year-strip{
+ width:auto!important;display:flex!important;align-items:center!important;
+ min-height:0!important;gap:6px!important;margin:0 0 9px!important;
+ padding:0 0 9px!important;
+}
+.compact-academic-picker .spot-course-strip{
+ width:max-content!important;max-width:100%!important;min-height:0!important;
+ display:flex!important;align-items:flex-start!important;gap:12px!important;
+ padding:0!important;margin:0!important;
+}
+.compact-academic-picker .spot-course-strip>.strip-label{
+ flex:0 0 82px!important;min-width:82px!important;margin:6px 0 0!important;
+}
+.compact-academic-picker .spot-course-strip .semester-clusters{
+ flex:0 0 auto!important;width:max-content!important;max-width:100%!important;
+ gap:4px!important;
+}
+.compact-academic-picker .spot-course-strip .course-semester-cluster{
+ grid-template-columns:92px max-content!important;gap:8px!important;
+ width:max-content!important;max-width:100%!important;
+}
+.compact-academic-picker .spot-course-strip .course-semester-tabs{
+ gap:5px!important;width:max-content!important;max-width:100%!important;
+}
+.compact-academic-picker .spot-course-strip .course-semester-tabs .course-tab{
+ padding:5px 9px!important;
+}
+@media(max-width:700px){
+ .spot-switcher.compact-academic-picker{display:flex!important;width:100%!important}
+ .compact-academic-picker .spot-year-strip{flex-wrap:wrap!important}
+ .compact-academic-picker .spot-course-strip{flex-wrap:wrap!important}
+ .compact-academic-picker .spot-course-strip>.strip-label{flex-basis:100%!important}
+ .compact-academic-picker .spot-course-strip .semester-clusters{width:100%!important}
+ .compact-academic-picker .spot-course-strip .course-semester-cluster{grid-template-columns:1fr!important;width:100%!important}
+}
