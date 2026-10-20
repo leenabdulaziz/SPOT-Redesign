@@ -714,3 +714,7 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 
 /* Sidebar SPOT wordmark in Georgia. */
 .sidebar .brand strong{font-family:Georgia,"Times New Roman",serif!important;font-weight:400!important}
+
+/* Course results: align heading with table and give the heading breathing room. */
+.overview-top-grid + .spot-section > .section-head{margin:0 0 18px!important;align-items:center!important}
+.overview-top-grid + .spot-section > .card.table-scroll{margin-top:0!important}
