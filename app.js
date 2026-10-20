@@ -40,7 +40,7 @@ const tabs=grouped.map(([label,cs])=>'<div class="course-semester-cluster"><span
 const academic=grouped.map(([semester,semesterCourses])=>'<tr class="semester-divider-row"><td colspan="4"><span>'+escape(semester)+'</span></td></tr>'+semesterCourses.map(c=>'<tr><td><button class="table-course-link" data-course="'+escape(c.id)+'">'+escape(c.code)+'</button>'+mitigationBadge(c)+(c.specialCircumstances?'<span class="special-badge" title="Special circumstances indicator">'+escape(c.specialCircumstances)+'</span>':'')+'<div class="overview-course-name">'+escape(c.name)+'</div></td><td>'+c.credits+'</td><td>'+splitDisplay(c)+'</td><td>'+(c.mark!=null?'<span class="released-mark">'+escape(String(c.mark))+'%</span>':'<span class="grade-pending">'+(c.historical?'Awaiting results':'Awaiting results')+'</span>')+'</td></tr>').join('')).join('');
 root.innerHTML=heading("The University of Manchester","Academic overview","Your modules, assessments, deadlines and results in one place.")+
 
-'<div class="overview-top-grid"><div class="overview-academic-column"><div class="overview-profile-card"><div class="student-avatar-mini">'+escape(data.student.initials)+'</div><div class="compact-profile-info"><strong>'+escape(data.student.firstName)+'</strong><span>'+escape(data.student.programme)+' · '+escape(data.student.year)+'</span></div></div><div class="spot-switcher compact-academic-picker"><div class="spot-year-strip"><span class="strip-label">Academic year</span>'+years+'</div><div class="spot-course-strip"><span class="strip-label">Courses</span><div class="semester-clusters">'+tabs+'</div><div class="course-strip-preview" aria-live="polite"></div></div></div></div>'+
+'<div class="overview-top-grid"><div class="overview-academic-column"><div class="overview-profile-card"><div class="student-avatar-mini">'+escape(data.student.initials)+'</div><div class="compact-profile-info"><strong>'+escape(data.student.firstName)+'</strong><span>'+escape(data.student.programme)+' · '+escape(data.student.year)+'</span></div></div><div class="spot-switcher compact-academic-picker"><div class="spot-year-strip"><span class="strip-label">Academic year</span>'+years+'</div><div class="spot-course-strip"><span class="strip-label">Courses</span><div class="semester-clusters">'+tabs+'</div><div class="course-strip-preview" aria-live="polite">Hover over a module to see its name</div></div></div></div>'+
 (state.year===2026&&!state.courseId?'<div class="overview-deadline-column">'+deadlinePreview()+'</div>':'')+'</div>'+
 '<section class="spot-section">'+(state.courseId?'<div class="section-head"><h2 class="section-title">Course details</h2><button class="text-link" data-clear-course>← Academic overview</button></div>'+inlineCourseDetail(state.courseId):'<div class="section-head"><h2 class="section-title">Course results</h2></div>'+'<div class="card table-scroll"><table class="spot-table"><thead><tr><th>Course</th><th>Credits</th><th>Coursework / Exam</th><th>Unit mark</th></tr></thead><tbody>'+academic+'<tr class="total-row"><td>Total credits</td><td>'+courses.reduce((n,c)=>n+c.credits,0)+'</td><td colspan="2"></td></tr></tbody></table></div>')+'</section>';
 }
@@ -138,15 +138,13 @@ document.addEventListener('change',e=>{if(e.target.id==='planner-module')renderP
 document.addEventListener('click',e=>{const b=e.target.closest('[data-planner-target]');if(!b)return;plannerTarget=Number(b.dataset.plannerTarget);document.querySelectorAll('[data-planner-target]').forEach(x=>x.classList.toggle('selected',x===b));updatePlanner();});
 })();
 
-/* Accessible, non-overlapping course title preview below the full semester list. */
+/* Course names shown in a stable row beneath semester buttons. */
 function spotCoursePreview(el,show){
  const box=el.closest('.spot-course-strip')?.querySelector('.course-strip-preview');
  if(!box)return;
- box.textContent=show?(el.getAttribute('data-course-preview')||''):'';
- box.style.visibility=show?'visible':'hidden';
- box.classList.toggle('visible',show);
+ box.textContent=show?(el.dataset.coursePreview||'Course title unavailable'):'Hover over a module to see its name';
 }
-document.addEventListener('pointerover',e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el)spotCoursePreview(el,true)});
-document.addEventListener('pointerout',e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el&&!el.contains(e.relatedTarget))spotCoursePreview(el,false)});
-document.addEventListener('focusin',e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el)spotCoursePreview(el,true)});
-document.addEventListener('focusout',e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el)spotCoursePreview(el,false)});
+for(const [enter,leave] of [['mouseover','mouseout'],['focusin','focusout']]){
+ document.addEventListener(enter,e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el)spotCoursePreview(el,true)});
+ document.addEventListener(leave,e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el&&(!e.relatedTarget||!el.contains(e.relatedTarget)))spotCoursePreview(el,false)});
+}
