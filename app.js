@@ -50,54 +50,86 @@ function courses(){const filtered=data.courses.filter(c=>(state.semester==="All"
 function courseDetail(){const c=data.courses.find(x=>x.id===state.courseId);if(!c){state.courseId=null;courses();return;}const split=splitFor(c),parts=split?split.split('/').map(Number):[null,null],cw=parts[0],exam=parts[1];const pct=n=>Number(n.toFixed(2))+'%';const contribution=a=>cw==null?'—':pct(a.weight*cw/100);const cards=c.assessments.map(a=>{const days=a.due?dueDays(a.due):null;const soon=days!==null&&days>=0&&days<=10&&!submissionDone(a);return '<div class="weighting-item">'+(soon?'<span class="assessment-soon-tag">'+(days===0?'Due today':'In '+days+' '+(days===1?'day':'days'))+'</span>':'')+'<div class="weighting-item-heading"><span>'+escape(a.name)+'</span></div><strong>'+a.weight+'% <small>of coursework</small></strong><div class="weight-track"><div style="width:'+a.weight+'%"></div></div><small class="weighting-due">Due '+(a.due?formatDate(a.due):'date not available')+'</small></div>';}).join('');root.innerHTML='<button class="back-button" id="back-courses">← All courses</button>'+heading(c.code,c.name,c.description)+(split?'<div class="component-summary"><h2>How this unit is assessed</h2><p>Each assessment is weighted within coursework, not directly against the whole unit.</p><div class="component-summary-grid"><div class="component-stat"><span>Coursework</span><strong>'+cw+'%</strong><small>of the entire unit</small></div><div class="component-stat"><span>Exam</span><strong>'+exam+'%</strong><small>of the entire unit</small></div></div><div class="component-track"><span style="width:'+cw+'%"></span></div></div>':'')+'<div class="assessment-component-title"><h2>Coursework assessments</h2></div><div class="weighting-summary">'+(cards||'<div class="card no-assessments">No assessments listed yet.</div>')+'</div>'+(exam>0?'<div class="exam-component-panel"><div><span class="exam-eyebrow">Exam component</span><h3>Examination</h3><p>Contributes '+exam+'% of the final unit mark. Exam details are not listed in this demo.</p></div><strong>'+exam+'%</strong></div>':'')+'<div class="detail-grid"><section><div class="section-head"><h2 class="section-title">Course details</h2></div><div class="card panel-pad"><div class="info-line"><span>Course code</span><b>'+escape(c.code)+'</b></div><div class="info-line"><span>Semester</span><b>'+escape(c.semester)+'</b></div><div class="info-line"><span>Credits</span><b>'+c.credits+'</b></div><div class="info-line"><span>Course lead</span><b>'+escape(c.lead)+'</b></div></div></section></div>';const details=root.querySelector('.detail-grid');if(details){details.classList.add('course-facts-top');root.querySelector('.page-header')?.after(details);}}
 function deadlinesPage(){const items=deadlines();root.innerHTML=heading("","Deadlines","All your course assessments, organised by due date.")+'<div class="card table-scroll deadlines-table-wrap"><table class="spot-table"><thead><tr><th>Course</th><th>Assessment</th><th>Due date</th><th>Extension</th></tr></thead><tbody>'+items.map(a=>'<tr><td><button class="table-course-link" data-course="'+escape(a.course.id)+'">'+escape(a.course.code)+'</button><div class="overview-course-name">'+escape(a.course.name)+'</div></td><td class="deadline-assessment-cell">'+escape(a.name)+'</td><td class="deadline-date-cell">'+formatDate(a.due)+'</td><td>'+extensionCell(a)+'</td></tr>').join("")+'</tbody></table></div>';}
 function grades(){
- const history=[2024,2025].map(year=>{
-  const all=(data.academicHistory?.[year]||[]);
+ const years=Object.keys(data.academicHistory||{}).sort();
+ const history=years.map((year,i)=>{
+  const all=data.academicHistory[year]||[];
   const released=all.filter(c=>Number.isFinite(c.mark)&&c.mark>0&&Number(c.credits)>0);
   const credits=released.reduce((n,c)=>n+c.credits,0);
   const average=credits?released.reduce((n,c)=>n+c.mark*c.credits,0)/credits:null;
-  return {year,all,released,credits,average};
+  return {year,number:i+1,released,credits,average};
  });
- const recorded=history.reduce((n,h)=>n+h.released.length,0);
- const earned=history.reduce((n,h)=>n+h.credits,0);
- const total=history.reduce((n,h)=>n+h.all.reduce((sum,c)=>sum+(Number(c.credits)||0),0),0)+data.courses.reduce((n,c)=>n+(Number(c.credits)||0),0);
- const releasedYear=history.filter(h=>h.average!==null);
+ const yearCards=history.map(h=>'<div class="card progress-year-card"><div class="progress-year-label">Year '+h.number+' · '+h.year+'/'+String(Number(h.year)+1).slice(-2)+'</div><div class="progress-year-value">'+(h.average===null?'—':h.average.toFixed(1)+'%')+'</div><div class="progress-year-note">'+h.released.length+' module results</div></div>').join('');
+ const recent=history.flatMap(h=>h.released.map(c=>({...c,yearNumber:h.number})));
+ const strongest=[...recent].sort((a,b)=>b.mark-a.mark).slice(0,4);
+ const results=strongest.map(c=>'<div class="grade-module-row"><div><strong>'+escape(c.code)+'</strong><span>'+escape(c.name)+'</span></div><b>'+Number(c.mark).toFixed(1)+'%</b></div>').join('');
+ const trend=history.filter(h=>h.average!==null).map(h=>'<div class="progress-chart-row"><span>Year '+h.number+'</span><div class="progress-chart-track"><div class="progress-chart-fill" style="width:'+h.average+'%"></div></div><strong>'+h.average.toFixed(1)+'%</strong></div>').join('');
  const current=data.courses||[];
- const assessmentCount=current.reduce((n,c)=>n+(c.assessments||[]).length,0);
- const releasedAssessments=current.flatMap(c=>(c.assessments||[]).filter(a=>Number.isFinite(a.mark)));
- const yearCards=history.map(h=>'<div class="card progress-year-card"><div class="progress-year-label">'+(h.year===2024?'Year 1 · 2024/25':'Year 2 · 2025/26')+'</div><div class="progress-year-value">'+(h.average===null?'—':h.average.toFixed(1)+'%')+'</div><div class="progress-year-note">'+h.released.length+' released module marks · '+h.credits+' credits represented</div></div>').join('');
- const chart=history.map(h=>'<div class="progress-chart-row"><span>'+(h.year===2024?'Year 1':'Year 2')+'</span><div class="progress-chart-track"><div class="progress-chart-fill" style="width:'+(h.average??0)+'%"></div></div><strong>'+(h.average===null?'—':h.average.toFixed(1)+'%')+'</strong></div>').join('');
- const progressRows=history.map(h=>'<div class="progress-credit-row"><span>'+(h.year===2024?'Year 1':'Year 2')+'</span><div class="progress-chart-track"><div class="progress-chart-fill" style="width:'+(h.all.length?h.credits/Math.max(h.all.reduce((n,c)=>n+(Number(c.credits)||0),0),1)*100:0)+'%"></div></div><span>'+h.credits+' / '+h.all.reduce((n,c)=>n+(Number(c.credits)||0),0)+' credits</span></div>').join('');
- root.innerHTML=heading("ACADEMIC PERFORMANCE","Grades & progress","Understand your results, track your progress and explore your next targets.")+
- '<div class="progress-year-grid">'+yearCards+'</div>'+
- '<div class="progress-dashboard-grid"><section class="card progress-panel"><h2>Performance over time</h2><p>Credit-weighted averages from the historical module marks currently recorded.</p><div class="progress-chart">'+chart+'</div><div class="progress-caption">Averages are indicative only. Missing or unconfirmed zero marks are excluded; these are not official year averages.</div></section>'+
- '<section class="card progress-panel"><h2>Recorded progress</h2><p>How much of the available academic record has a released module mark.</p><div class="progress-big-stat">'+recorded+' <small>modules with marks</small></div><div class="progress-chart">'+progressRows+'</div><div class="progress-caption">Credits represented by marks are not necessarily credits formally awarded. Current-year results are not yet available.</div></section></div>'+
- '<section class="card progress-panel progress-target-panel"><h2>Module grade planner</h2><p>Select a module, enter marks you already know, and see what you need on the remaining assessments. The default goal is a First (70%).</p><div class="planner-top"><label>Module<select id="planner-module"><option value="">Choose a module</option>'+current.filter(c=>(c.assessments||[]).length).map(c=>'<option value="'+escape(c.id)+'">'+escape(c.code)+' · '+escape(c.name)+'</option>').join('')+'</select></label><div class="planner-goals" role="group" aria-label="Target module mark"><button type="button" class="planner-goal" data-planner-target="40">Pass · 40%</button><button type="button" class="planner-goal" data-planner-target="60">2:1 · 60%</button><button type="button" class="planner-goal selected" data-planner-target="70">First · 70%</button><button type="button" class="planner-goal" data-planner-target="80">80%</button></div></div><div id="planner-assessments" class="planner-assessments"><p>Select a module to start planning.</p></div><div id="planner-summary" aria-live="polite"></div><div class="progress-caption">Indicative planning only. Enter marks out of 100, not raw scores out of 15 or 20. An empty mark means not yet known, not zero. This does not verify a pass, progression, compensation, or official degree classification.</div></section>'+
- '<section class="card progress-panel"><h2>Current-year assessment progress</h2><p>'+assessmentCount+' assessments currently listed across '+current.length+' modules · '+releasedAssessments.length+' with recorded marks.</p><div class="progress-caption">Submission status and marks require a university connection for live accuracy.</div></section>';
+ root.innerHTML=heading("ACADEMIC PERFORMANCE","Grades & progress","Explore your results and plan your next module target.")+
+ (yearCards?'<div class="progress-year-grid">'+yearCards+'</div>':'')+
+ '<div class="progress-dashboard-grid"><section class="card progress-panel"><h2>Yearly averages</h2><p>Compare your results across academic years.</p><div class="progress-chart">'+(trend||'<p>No year results available yet.</p>')+'</div></section>'+
+ '<section class="card progress-panel"><h2>Highest module marks</h2><p>Your strongest recorded module results.</p><div class="grade-module-list">'+(results||'<p>Module results will appear here when available.</p>')+'</div></section></div>'+
+ '<section class="card progress-panel progress-target-panel"><h2>Module grade planner</h2><p>Choose a module, add the marks you know and find out what you need in the remaining coursework and exam.</p><div class="planner-top"><label>Module<select id="planner-module"><option value="">Choose a module</option>'+current.map(c=>'<option value="'+escape(c.id)+'">'+escape(c.code)+' · '+escape(c.name)+'</option>').join('')+'</select></label><div class="planner-goals" role="group" aria-label="Target module mark"><button type="button" class="planner-goal" data-planner-target="40">40%</button><button type="button" class="planner-goal" data-planner-target="60">60%</button><button type="button" class="planner-goal selected" data-planner-target="70">70%</button><button type="button" class="planner-goal" data-planner-target="80">80%</button><label class="planner-custom-label">Custom <input id="planner-custom-target" type="number" min="0" max="100" step="0.1" placeholder="%" aria-label="Custom target percentage"></label></div></div><div id="planner-assessments" class="planner-assessments"><p>Select a module to start planning.</p></div><div id="planner-summary" aria-live="polite"></div></section>';
  renderPlannerAssessments();
 }
 let plannerTarget=70;
+const plannerEntries={};
 function renderPlannerAssessments(){
- const holder=document.getElementById('planner-assessments');if(!holder)return;
- const id=document.getElementById('planner-module')?.value;
- const course=data.courses.find(c=>c.id===id);
- if(!course){holder.innerHTML='<p>Select a module to start planning.</p>';document.getElementById('planner-summary').innerHTML='';return;}
- holder.innerHTML='<div class="planner-assessment-head"><span>Assessment</span><span>Weight</span><span>Your mark (%)</span></div>'+course.assessments.map((a,i)=>'<div class="planner-assessment-row"><span>'+escape(a.name)+'</span><span>'+a.weight+'%</span><input class="planner-mark" data-planner-index="'+i+'" type="number" min="0" max="100" step="0.1" placeholder="—" aria-label="Mark for '+escape(a.name)+'"></div>').join('');
+ const holder=document.getElementById('planner-assessments');
+ if(!holder)return;
+ const course=data.courses.find(c=>c.id===document.getElementById('planner-module')?.value);
+ const summary=document.getElementById('planner-summary');
+ if(!course){holder.innerHTML='<p>Select a module to start planning.</p>';if(summary)summary.innerHTML='';return;}
+ const split=splitFor(course);
+ const parts=split?split.split('/').map(Number):null;
+ const cw=parts?parts[0]:null, exam=parts?parts[1]:null;
+ const assessments=course.assessments||[];
+ const known=assessments.reduce((n,a)=>n+(Number(a.weight)||0),0);
+ const hasWeights=assessments.length&&known>0;
+ const weightsValid=hasWeights&&Math.abs(known-100)<0.05;
+ let html='<div class="planner-course-info"><strong>'+escape(course.code)+' · '+escape(course.name)+'</strong><span>'+(parts?'Coursework '+cw+'% · Exam '+exam+'%':'Assessment breakdown not available')+'</span></div>';
+ if(!parts){holder.innerHTML=html+'<p>Coursework and exam weights are needed to calculate a module target.</p>';if(summary)summary.innerHTML='';return;}
+ if(!hasWeights){holder.innerHTML=html+'<p>Individual assessment weights are not available for this module yet.</p>'+(exam>0?'<div class="planner-assessment-row"><span>Exam</span><span>'+exam+'% of module</span><input class="planner-mark" data-planner-kind="exam" type="number" min="0" max="100" step="0.1" placeholder="—" aria-label="Exam mark"></div>':'');updatePlanner();return;}
+ html+='<div class="planner-assessment-head"><span>Assessment</span><span>Module weight</span><span>Mark (%)</span></div>';
+ html+=assessments.map((a,i)=>'<div class="planner-assessment-row"><span>'+escape(a.name)+'</span><span>'+((Number(a.weight)||0)*cw/100).toFixed(1)+'%</span><input class="planner-mark" data-planner-kind="cw" data-planner-index="'+i+'" type="number" min="0" max="100" step="0.1" placeholder="—" aria-label="Mark for '+escape(a.name)+'"></div>').join('');
+ if(exam>0)html+='<div class="planner-assessment-row"><span>Exam</span><span>'+exam+'%</span><input class="planner-mark" data-planner-kind="exam" type="number" min="0" max="100" step="0.1" placeholder="—" aria-label="Exam mark"></div>';
+ if(!weightsValid)html+='<p>Listed coursework weights do not total 100%; a reliable calculation needs the full assessment breakdown.</p>';
+ holder.innerHTML=html;
+ const saved=plannerEntries[course.id]||{};
+ holder.querySelectorAll('.planner-mark').forEach(el=>{const key=el.dataset.plannerKind==='exam'?'exam':el.dataset.plannerIndex; if(saved[key]!==undefined)el.value=saved[key];});
  updatePlanner();
 }
 function updatePlanner(){
  const course=data.courses.find(c=>c.id===document.getElementById('planner-module')?.value);
  const output=document.getElementById('planner-summary');if(!course||!output)return;
+ const parts=splitFor(course)?.split('/').map(Number);
+ if(!parts){output.innerHTML='';return;}
+ const assessments=course.assessments||[];
+ const weightTotal=assessments.reduce((n,a)=>n+(Number(a.weight)||0),0);
+ if(!assessments.length||Math.abs(weightTotal-100)>0.05){output.innerHTML='';return;}
  const inputs=[...document.querySelectorAll('.planner-mark')];
  const invalid=inputs.some(x=>x.value!==''&&(!Number.isFinite(Number(x.value))||Number(x.value)<0||Number(x.value)>100));
- if(invalid){output.innerHTML='<div class="planner-result">Enter marks between 0 and 100.</div>';return;}
- let earned=0,completed=0;
- inputs.forEach(x=>{if(x.value==='')return;const a=course.assessments[Number(x.dataset.plannerIndex)];earned+=Number(x.value)*a.weight/100;completed+=a.weight;});
+ if(invalid){output.innerHTML='<div class="planner-result">Enter a mark between 0 and 100.</div>';return;}
+ const saved=plannerEntries[course.id]||(plannerEntries[course.id]={});
+ let points=0,completed=0,missing=[];
+ inputs.forEach(x=>{
+  const key=x.dataset.plannerKind==='exam'?'exam':x.dataset.plannerIndex;
+  if(x.value===''){delete saved[key];}else saved[key]=x.value;
+  const weight=x.dataset.plannerKind==='exam'?parts[1]:Number(assessments[Number(x.dataset.plannerIndex)].weight)*parts[0]/100;
+  if(x.value===''){missing.push({name:x.dataset.plannerKind==='exam'?'Exam':assessments[Number(x.dataset.plannerIndex)].name,weight});return;}
+  points+=Number(x.value)*weight/100;completed+=weight;
+ });
  const remaining=Math.max(0,100-completed);
- const needed=remaining>0?(plannerTarget-earned)*100/remaining:null;
- const maximum=earned+remaining;
- const minimum=earned;
- const status=completed===0?'Enter any known marks above to calculate your remaining target.':remaining===0?(earned>=plannerTarget?'Your entered marks meet this target.':'The entered marks do not reach this target.'):(needed>100?'This target is not achievable from the remaining weighting.':needed<=0?'Your entered marks already secure this target mathematically.':'You need an average of <strong>'+needed.toFixed(1)+'%</strong> on the remaining assessments to reach '+plannerTarget+'%.');
- output.innerHTML='<div class="planner-result"><div class="planner-metrics"><div><span>Completed weighting</span><strong>'+completed.toFixed(1)+'%</strong></div><div><span>Points earned</span><strong>'+earned.toFixed(1)+' / 100</strong></div><div><span>Possible final range</span><strong>'+minimum.toFixed(1)+'–'+maximum.toFixed(1)+'%</strong></div></div><p>'+status+'</p></div>';
+ const needed=remaining>0?(plannerTarget-points)*100/remaining:null;
+ const fmt=n=>n.toFixed(1)+'%';
+ let message;
+ if(remaining<0.01)message='Calculated module mark: <strong>'+fmt(points)+'</strong>. '+(points>=plannerTarget?'You have reached your '+fmt(plannerTarget)+' target.':'Your result is below your '+fmt(plannerTarget)+' target.');
+ else if(needed>100)message='Your '+fmt(plannerTarget)+' target is not reachable with the remaining weighting.';
+ else if(needed<=0)message='Your recorded marks already reach '+fmt(plannerTarget)+' mathematically.';
+ else message='To finish with <strong>'+fmt(plannerTarget)+'</strong>, you need an average of <strong>'+fmt(needed)+'</strong> across the remaining assessments.';
+ const missingText=missing.length?'<p class="planner-missing"><strong>Still needed:</strong> '+missing.map(x=>escape(x.name)+' ('+fmt(x.weight)+')').join(' · ')+'</p>':'';
+ const examMissing=missing.length===1&&missing[0].name==='Exam'&&parts[1]>0;
+ if(examMissing){const examNeeded=(plannerTarget-points)*100/parts[1];message=examNeeded>100?'Your target cannot be reached with the exam alone.':examNeeded<=0?'Your coursework already reaches the target mathematically.':'You need <strong>'+fmt(examNeeded)+'</strong> in the exam to reach '+fmt(plannerTarget)+' overall.';}
+ output.innerHTML='<div class="planner-result"><div class="planner-metrics"><div><span>Marks accounted for</span><strong>'+fmt(completed)+'</strong></div><div><span>Points secured so far</span><strong>'+fmt(points)+'</strong></div><div><span>Possible module result</span><strong>'+fmt(points)+'–'+fmt(points+remaining)+'</strong></div></div><p>'+message+'</p>'+missingText+'</div>';
 }
 function render(){breadcrumb.textContent=state.courseId&&state.view==="courses"?"Course details":labels[state.view];nav.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active",b.dataset.view===state.view));if(state.view==="overview")overview();if(state.view==="courses")state.courseId?courseDetail():courses();if(state.view==="deadlines")deadlinesPage();if(state.view==="grades")grades();}
 document.addEventListener("click",e=>{const feedback=e.target.closest('[data-feedback]');const copyTag=e.target.closest('[data-copy-tag]');if(feedback){const c=[...data.courses,...Object.values(data.academicHistory||{}).flat()].find(x=>x.id===feedback.dataset.feedback);const a=c?.assessments[Number(feedback.dataset.assessment)];if(a?.feedback){document.getElementById('spot-feedback-dialog')?.remove();const d=document.createElement('dialog');d.id='spot-feedback-dialog';d.className='feedback-dialog';d.innerHTML='<div class="feedback-dialog-head"><h2>Assessment feedback</h2><button data-close-feedback aria-label="Close feedback">×</button></div><h3>'+escape(a.name)+'</h3><p>'+escape(a.feedback)+'</p>';document.body.appendChild(d);d.showModal();}return;}if(e.target.closest('[data-close-feedback]')){document.getElementById('spot-feedback-dialog')?.close();document.getElementById('spot-feedback-dialog')?.remove();return;}if(copyTag){const tag=copyTag.dataset.copyTag;if(navigator.clipboard?.writeText){navigator.clipboard.writeText(tag).then(()=>{copyTag.textContent='Copied ✓'}).catch(()=>{copyTag.textContent=tag});}else{copyTag.textContent=tag;}return;}const course=e.target.closest("[data-course]");const view=e.target.closest("[data-view]");const semester=e.target.closest("[data-semester]");const year=e.target.closest("[data-year]");if(course){if(state.view==='overview'){state.courseId=state.courseId===course.dataset.course?null:course.dataset.course;render();}else{state.view='courses';state.courseId=course.dataset.course;render();window.scrollTo(0,0);}}else if(e.target.closest('[data-close-course]')||e.target.closest('[data-clear-course]')){state.courseId=null;render();}else if(view){state.view=view.dataset.view;state.courseId=null;render();document.getElementById("sidebar").classList.remove("open");window.scrollTo(0,0);}else if(year){state.year=Number(year.dataset.year);state.courseId=null;state.view='overview';render();}else if(semester){state.semester=semester.dataset.semester;render();}else if(e.target.closest("#back-courses")){state.courseId=null;render();}else if(e.target.closest("#menu-toggle")){document.getElementById("sidebar").classList.toggle("open");}});
@@ -112,10 +144,20 @@ document.addEventListener('focusout',e=>{if(e.target.closest?.('[data-hint]'))hi
 window.addEventListener('scroll',hideSpotHint,true);
 document.addEventListener("input",e=>{if(e.target.id==="course-search"){const pos=e.target.selectionStart;state.search=e.target.value;courses();const input=document.getElementById("course-search");input.focus();input.setSelectionRange(pos,pos);}});
 render();
-})();
-// Recalculate the grade target interactively without a page reload.
-document.addEventListener("input",e=>{if(["target-mark","achieved-mark","completed-weight"].includes(e.target.id))updateProgressTarget();});
 
 document.addEventListener('change',e=>{if(e.target.id==='planner-module')renderPlannerAssessments();});
-document.addEventListener('input',e=>{if(e.target.matches('.planner-mark'))updatePlanner();});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-planner-target]');if(!b)return;plannerTarget=Number(b.dataset.plannerTarget);document.querySelectorAll('[data-planner-target]').forEach(x=>x.classList.toggle('selected',x===b));updatePlanner();});
+document.addEventListener('input',e=>{
+ if(e.target.matches('.planner-mark'))updatePlanner();
+ if(e.target.id==='planner-custom-target'){
+  const v=Number(e.target.value);
+  if(e.target.value!==''&&v>=0&&v<=100){plannerTarget=v;document.querySelectorAll('[data-planner-target]').forEach(b=>b.classList.remove('selected'));updatePlanner();}
+ }
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-planner-target]');if(!b)return;
+ plannerTarget=Number(b.dataset.plannerTarget);
+ document.querySelectorAll('[data-planner-target]').forEach(x=>x.classList.toggle('selected',x===b));
+ const custom=document.getElementById('planner-custom-target');if(custom)custom.value='';
+ updatePlanner();
+});
+})();
