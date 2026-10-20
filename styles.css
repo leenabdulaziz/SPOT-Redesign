@@ -629,3 +629,24 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .planner-metrics strong{font:400 22px/1.4 Georgia,"Times New Roman",serif}
 .planner-result p{font-size:13px;margin:15px 0 0;line-height:1.6}
 @media(max-width:650px){.planner-assessment-head,.planner-assessment-row{grid-template-columns:minmax(0,1fr) 48px 90px;gap:7px}.planner-metrics{grid-template-columns:1fr}.planner-top>label{min-width:0}}
+
+/* Overview: use previously empty upper-right area for a compact deadline list. */
+.overview-top-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);gap:20px;align-items:start;margin-bottom:20px}
+.overview-academic-column{min-width:0}
+.overview-top-grid .overview-profile-card{width:100%;max-width:100%;margin-bottom:12px}
+.overview-top-grid .compact-academic-picker{box-sizing:border-box;width:100%!important;max-width:100%!important;margin-bottom:0!important}
+.overview-top-grid .spot-course-strip .semester-clusters{min-width:0}
+.overview-deadline-column{min-width:0}
+.overview-deadline-column .deadline-preview{margin:0!important;padding:0!important}
+.overview-deadline-column .deadline-preview .section-head{margin:0 0 8px!important;gap:8px}
+.overview-deadline-column .deadline-preview .section-title{font-size:23px!important}
+.overview-deadline-column .deadline-preview .section-help{font-size:12px!important;margin:0 0 12px!important}
+.overview-deadline-column .preview-deadlines{border-radius:14px}
+.overview-deadline-column .preview-deadline{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:6px!important;padding:13px 15px 13px 19px!important}
+.overview-deadline-column .preview-date{flex:auto!important;font-size:12px!important;font-weight:600!important}
+.overview-deadline-column .preview-detail{min-width:0;gap:4px}
+.overview-deadline-column .preview-detail strong{font-size:12px!important;font-weight:550!important;line-height:1.45!important;overflow-wrap:anywhere}
+.overview-deadline-column .preview-detail small{font-size:11px!important;line-height:1.35!important}
+.overview-deadline-column .days-pill{align-self:flex-start;margin:2px 0 0!important;font-size:11px!important}
+@media(max-width:1050px){.overview-top-grid{grid-template-columns:1fr}.overview-deadline-column .preview-deadline{flex-direction:row!important;align-items:center!important;flex-wrap:wrap!important}.overview-deadline-column .preview-date{flex:0 0 100px!important}.overview-deadline-column .preview-detail{flex:1 1 170px}}
+@media(max-width:600px){.overview-top-grid{gap:15px}.overview-deadline-column .preview-deadline{flex-direction:column!important;align-items:stretch!important}.overview-deadline-column .preview-date{flex:auto!important}}
