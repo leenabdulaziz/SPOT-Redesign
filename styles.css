@@ -564,3 +564,21 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
  font-weight:400!important;letter-spacing:-.025em!important;
  line-height:1.22!important;
 }
+
+/* Centre the module heading against the full card, independently of the close control. */
+.inline-course-panel .inline-course-top{
+ position:relative!important;display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ justify-items:center!important;
+ padding-left:28px!important;padding-right:28px!important;
+}
+.inline-course-panel .course-heading-centered{
+ box-sizing:border-box!important;width:100%!important;
+ margin-inline:auto!important;text-align:center!important;
+}
+.inline-course-panel .course-heading-centered h3{
+ display:block!important;width:100%!important;
+ margin-left:auto!important;margin-right:auto!important;
+ text-align:center!important;
+}
+.inline-course-panel .inline-close{position:absolute!important;right:19px!important;top:20px!important}
