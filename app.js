@@ -18,19 +18,12 @@ const deadlineRow=a=>{const d=date(a.due);const soon=(d-new Date())/86400000<7;r
 const section=(title,link,view)=>'<div class="section-head"><h2 class="section-title">'+title+'</h2>'+(link?'<button class="text-link" data-view="'+view+'">View all →</button>':'')+'</div>';
 
 
-function inlineCourseDetail(id){
-const c=data.courses.find(x=>x.id===id);
-if(!c)return '';
-const exam=c.assessments.filter(a=>/exam/i.test(a.name)).reduce((n,a)=>n+a.weight,0);
-const cw=c.assessments.filter(a=>!/exam/i.test(a.name)).reduce((n,a)=>n+a.weight,0);
-const rows=c.assessments.map(a=>'<tr><td>'+escape(a.name)+'</td><td>'+a.weight+'%</td><td>'+(a.due?formatDate(a.due):'—')+'</td><td>'+escape(a.submission||'Not submitted')+'</td><td>'+(a.mark!=null?a.mark+'%':'Not released')+'</td></tr>').join('');
-return '<div class="inline-course-panel"><div class="inline-course-top"><div><span class="eyebrow">'+escape(c.code)+'</span><h3>'+escape(c.name)+'</h3><p>Led by '+escape(c.lead)+' · '+escape(c.semester)+' · '+c.credits+' credits</p><p>Coursework '+cw+'% · Exam '+exam+'%</p></div><button class="inline-close" data-close-course aria-label="Close course details">×</button></div><div class="table-scroll"><table class="spot-table"><thead><tr><th>Assessment</th><th>Weight toward unit</th><th>Deadline</th><th>Submission</th><th>Grade</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="inline-course-foot">Unit mark: Not released</div></div>';
-}
 function inlineCourseDetail(id){const c=data.courses.find(x=>x.id===id);if(!c)return '';return '<div class="inline-course-panel"><div class="inline-course-top"><div><h3>'+escape(c.name)+'</h3><p>'+escape(c.code)+' · Led by '+escape(c.lead)+' · '+escape(c.semester)+' · '+c.credits+' credits</p></div><button class="inline-close" data-close-course aria-label="Close course details">×</button></div><div class="table-scroll"><table class="spot-table"><thead><tr><th>Assessment</th><th>Weight toward unit</th><th>Deadline</th><th>Submission</th><th>Grade</th></tr></thead><tbody>'+c.assessments.map(a=>'<tr><td>'+escape(a.name)+'</td><td>'+a.weight+'%</td><td>'+formatDate(a.due)+'</td><td>'+escape(a.submission||'Not submitted')+'</td><td>'+(a.mark!=null?a.mark+'%':'Not released')+'</td></tr>').join('')+'</tbody></table></div><div class="inline-course-foot">Unit mark: Not released</div></div>';}
 function overview(){
 const years=[2024,2025,2026].map(y=>'<button class="year-tab '+(state.year===y?'selected':'')+'" data-year="'+y+'">'+y+'</button>').join("");
 const yearCourses=state.year===2026?data.courses:[];
-const tabs=yearCourses.map(c=>'<button class="course-tab" data-course="'+escape(c.id)+'">'+escape(c.code)+'</button>').join("");
+const group=(label,items,locked)=>items.length?'<div class="semester-group '+(locked?'semester-locked':'')+'"><span class="semester-label">'+label+(locked?' · Coming soon':'')+'</span><div class="semester-courses">'+items.map(c=>'<button class="course-tab '+(state.courseId===c.id?'selected':'')+'" '+(locked?'disabled title="Available in Semester 2"':'data-course="'+escape(c.id)+'"')+'>'+escape(c.code)+'</button>').join('')+'</div></div>':'';
+const tabs=group('Semester 1',yearCourses.filter(c=>c.semester==='Semester 1'),false)+group('Year-long',yearCourses.filter(c=>/year/i.test(c.semester)),false)+group('Semester 2',yearCourses.filter(c=>c.semester==='Semester 2'),true);
 const academic=yearCourses.map(c=>{
 const exam=c.assessments.filter(a=>/exam/i.test(a.name)).reduce((n,a)=>n+a.weight,0);
 const cw=c.assessments.filter(a=>!/exam/i.test(a.name)).reduce((n,a)=>n+a.weight,0);
@@ -38,7 +31,7 @@ return '<tr><td><button class="table-course-link" data-course="'+escape(c.id)+'"
 }).join("");
 root.innerHTML=heading("Your academic space","Good to see you, "+data.student.firstName+".","Your academic information, at a glance.")+
 '<div class="spot-student-bar"><div class="student-avatar-mini">'+escape(data.student.initials)+'</div><div><strong>'+escape(data.student.firstName)+' Student</strong><span>'+escape(data.student.programme)+' · '+escape(data.student.year)+'</span></div><span class="demo-chip">Demo profile</span></div>'+
-'<div class="spot-switcher"><div class="spot-year-strip"><span class="strip-label">Academic year</span>'+years+'</div><div class="spot-course-strip"><span class="strip-label">Courses</span>'+tabs+'</div></div>'+
+'<div class="spot-switcher"><div class="spot-year-strip"><span class="strip-label">Academic year</span>'+years+'</div><div class="spot-course-strip"><span class="strip-label">Courses by semester</span>'+tabs+'</div></div>'+
 '<section class="spot-section">'+(state.courseId?'<div class="section-head"><h2 class="section-title">Course details</h2><button class="text-link" data-clear-course>← Academic overview</button></div>'+inlineCourseDetail(state.courseId):section("Academic overview",true,"grades")+'<p class="section-help">Your courses, assessment breakdown and released marks in one place.</p><div class="card table-scroll"><table class="spot-table"><thead><tr><th>Course</th><th>Credits</th><th>Coursework / Exam</th><th>Unit mark</th><th></th></tr></thead><tbody>'+academic+'<tr class="total-row"><td>Total credits</td><td>'+yearCourses.reduce((n,c)=>n+c.credits,0)+'</td><td colspan="3">Marks appear here when released</td></tr></tbody></table></div>')+'</section>'+
 '<div class="overview-bottom"><div><strong>Looking for an assessment date?</strong><p>Deadlines and extension information are now together in the dedicated planner.</p></div><button class="button" data-view="deadlines">View deadlines →</button></div>';
 }
