@@ -289,3 +289,11 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .spot-course-strip .course-semester-tabs{width:max-content!important;max-width:100%!important;flex-wrap:wrap!important}
 .spot-course-strip .course-semester-tabs .course-tab{padding:5px 9px!important;font-size:11px!important}
 @media(max-width:700px){.spot-course-strip>.strip-label{flex-basis:100%!important}.spot-course-strip .semester-clusters{max-width:100%!important;width:100%!important}.spot-course-strip .course-semester-cluster{grid-template-columns:1fr!important;width:100%!important}.spot-course-strip .course-semester-tabs{width:100%!important}}
+
+/* Calm, consistent academic-results typography */
+.spot-section .spot-table thead th{font-family:Arial,Helvetica,sans-serif!important;font-size:12px!important;font-weight:600!important;letter-spacing:0!important;line-height:1.45!important;color:#6e6378!important}
+.spot-section .spot-table .total-row td{font-family:Arial,Helvetica,sans-serif!important;font-size:13px!important;font-weight:600!important;letter-spacing:0!important;line-height:1.5!important;color:#5a5063!important}
+.spot-section .spot-table .total-row td:nth-child(2){font-weight:700!important;color:#39274f!important}
+/* Countdown tab anchored at top-left, bisecting the card border */
+.weighting-item .assessment-soon-tag{left:16px!important;right:auto!important;top:-14px!important;transform:none!important;border-radius:9px!important;padding:5px 11px!important}
+.weighting-item{padding-top:29px!important}
