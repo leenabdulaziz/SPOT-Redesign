@@ -849,3 +849,10 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .spot-font-playground label{display:block;font-size:12px;font-weight:650;margin:10px 0 5px}
 .spot-font-playground select{width:100%;padding:9px;border:1px solid #e6deea;border-radius:8px;background:#faf8fb;color:#34214f;font:13px Inter,Arial,sans-serif}
 #spot-font-reset{margin-top:15px;border:1px solid #e6deea;border-radius:8px;background:#f4eff6;color:#50356d;padding:8px 12px;font:600 12px Inter,Arial,sans-serif}
+
+/* Font playground: compact typography adjustment controls. */
+.spot-font-playground{max-height:min(78vh,650px);overflow-y:auto}
+.spot-font-controls{margin-top:12px;padding-top:8px;border-top:1px solid #eee8f1}
+.spot-font-controls label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.spot-font-controls output{font:500 11px Inter,Arial,sans-serif;color:#84798b}
+.spot-font-controls input[type=range]{display:block;width:100%;accent-color:#644c77;cursor:pointer;margin:8px 0 14px}
