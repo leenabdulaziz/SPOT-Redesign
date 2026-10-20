@@ -659,3 +659,13 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
  .overview-deadline-column .deadline-preview .section-help{margin-bottom:7px!important}
  .overview-top-grid{margin-bottom:8px!important}
 }
+
+/* No vertical dead space: course results flow directly below course picker. */
+.overview-top-grid{grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr)!important;align-items:start!important;gap:20px!important}
+.overview-academic-column{display:flex;flex-direction:column;min-width:0}
+.overview-results-section{margin-top:17px!important;padding-top:0!important;min-width:0}
+.overview-results-section .spot-table{min-width:540px}
+.overview-results-section .table-scroll{overflow-x:auto}
+.overview-deadline-column{position:static!important;max-height:none!important;overflow:visible!important;width:auto!important}
+@media(max-width:1100px){.overview-top-grid{grid-template-columns:1fr!important}.overview-results-section .spot-table{min-width:0}}
+@media(max-width:650px){.overview-results-section .spot-table{min-width:540px}}
