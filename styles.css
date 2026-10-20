@@ -760,3 +760,8 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 /* Refined editorial typography for supporting copy across SPOT */
 .subtitle,.grade-compact-title p,.grade-module-breakdown>p,.spot-section .section-head p,.section-description,.card-description{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:13px!important;font-weight:400!important;line-height:1.65!important;letter-spacing:.035em!important;color:#817b89!important}
 @media(max-width:600px){.subtitle,.grade-compact-title p,.grade-module-breakdown>p,.spot-section .section-head p,.section-description,.card-description{font-size:12.5px!important;letter-spacing:.02em!important}}
+
+/* Editorial supporting text: deadline descriptions and course-result labels */
+.section-help,.preview-detail small,.overview-course-name,.course-meta,.deadline-course,.course-card p{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-weight:400!important;letter-spacing:.035em!important;line-height:1.6!important;color:#817b89!important}
+.section-help{font-size:12px!important}.preview-detail small,.overview-course-name,.course-meta,.deadline-course{font-size:11px!important}
+@media(max-width:600px){.section-help,.preview-detail small,.overview-course-name,.course-meta,.deadline-course,.course-card p{letter-spacing:.02em!important}}
