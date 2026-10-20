@@ -165,3 +165,7 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .course-card h3{margin-top:0}
 .course-card .course-card-footer{margin-top:26px}
 @media(max-width:720px){.course-facts-top .panel-pad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Visible semester sections within the academic overview */
+.spot-table .semester-divider-row td{padding:11px 22px;background:#f4eef8;border-top:1px solid #e6dced;border-bottom:1px solid #e6dced;text-align:left}
+.semester-divider-row span{font-size:11px;letter-spacing:.095em;text-transform:uppercase;font-weight:800;color:#735789}
