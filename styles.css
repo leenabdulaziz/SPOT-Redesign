@@ -745,3 +745,11 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .grade-module-bar-name span{font-size:11px;color:#84798b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .grade-module-bar-row>b{text-align:right;font-size:12px;color:#665375}
 @media(max-width:600px){.grade-module-bar-row{grid-template-columns:minmax(85px,1fr) minmax(60px,1fr) 55px;gap:8px}.grade-year-chip{padding:8px 10px}}
+
+/* Smaller year-average chips */
+.grade-compact-summary{gap:12px}
+.grade-year-chips{gap:7px}
+.grade-year-chip{gap:7px;padding:7px 10px;border-radius:9px}
+.grade-year-chip span{font-size:11px}
+.grade-year-chip strong{font:400 18px Georgia,"Times New Roman",serif}
+@media(max-width:600px){.grade-year-chip{padding:6px 9px}.grade-year-chip strong{font-size:17px}}
