@@ -231,3 +231,12 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .weighting-item-heading>span:first-child{min-width:0;overflow-wrap:anywhere}
 .assessment-soon-tag{flex-shrink:0;white-space:nowrap;display:inline-block;background:#f0e5f7;color:#68437e;border:1px solid #e4d3ef;border-radius:6px;padding:4px 6px;font-size:10px;line-height:1.2;font-weight:800;letter-spacing:.02em}
 @media(max-width:1100px){.weighting-item-heading{flex-wrap:wrap}}
+
+/* Clean portal identity */
+.profile-display{font-size:13px;font-weight:700;color:#59476a;padding:9px 13px;border-radius:22px;background:#f4eff6;white-space:nowrap}
+.brand{gap:0}
+.brand>div:last-child{display:flex;flex-direction:column}
+.brand small{letter-spacing:0}
+.spot-year-strip .year-tab{white-space:nowrap}
+.page-header .eyebrow:empty{display:none}
+@media(max-width:600px){.profile-display{font-size:11px;padding:7px 9px}}
