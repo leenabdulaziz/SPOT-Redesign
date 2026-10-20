@@ -609,3 +609,23 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .progress-target-fields input{border:1px solid #e7deec;border-radius:10px;padding:10px 12px;background:#fbf9fc;color:#34214f;font-size:16px;width:100%;max-width:100%}
 .progress-target-result{background:#f3eef7;color:#49315d;padding:15px 17px;border-radius:11px;margin-top:18px;font-size:14px;line-height:1.5}
 @media(max-width:820px){.progress-dashboard-grid,.progress-year-grid{grid-template-columns:1fr}.progress-target-fields{grid-template-columns:1fr}}
+
+/* Module grade planner */
+.planner-top{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;margin:22px 0}
+.planner-top>label{display:flex;flex-direction:column;gap:7px;min-width:240px;flex:1;font-size:12px;color:#756680;font-weight:600}
+.planner-top select{border:1px solid #e7deec;border-radius:10px;padding:12px 13px;background:#fbf9fc;color:#38234f;font:inherit;max-width:100%;width:100%}
+.planner-goals{display:flex;flex-wrap:wrap;gap:7px}
+.planner-goal{border:1px solid #e7ddec;border-radius:9px;padding:10px 13px;color:#6b507f;background:#faf7fc;font-size:12px;font-weight:500}
+.planner-goal.selected{background:#34214f;border-color:#34214f;color:#fff}
+.planner-assessment-head,.planner-assessment-row{display:grid;grid-template-columns:minmax(0,1fr) 70px 130px;align-items:center;gap:14px}
+.planner-assessment-head{font-size:11px;color:#8c8192;font-weight:600;padding:12px 14px;background:#f7f3f8;border-radius:9px}
+.planner-assessment-row{padding:11px 14px;border-bottom:1px solid #eee8f0;color:#51475a;font-size:13px}
+.planner-assessment-row>span:first-child{overflow-wrap:anywhere}
+.planner-assessment-row input{min-width:0;width:100%;border:1px solid #e8dfec;background:#fff;border-radius:8px;padding:9px 10px;color:#34214f;font-size:13px}
+.planner-result{background:#f5f0f8;border-radius:12px;padding:19px 20px;margin-top:20px;color:#49365b}
+.planner-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.planner-metrics>div{display:flex;flex-direction:column;gap:4px}
+.planner-metrics span{font-size:11px;color:#81708d}
+.planner-metrics strong{font:400 22px/1.4 Georgia,"Times New Roman",serif}
+.planner-result p{font-size:13px;margin:15px 0 0;line-height:1.6}
+@media(max-width:650px){.planner-assessment-head,.planner-assessment-row{grid-template-columns:minmax(0,1fr) 48px 90px;gap:7px}.planner-metrics{grid-template-columns:1fr}.planner-top>label{min-width:0}}
