@@ -320,3 +320,11 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .spot-course-strip .semester-clusters{max-width:100%!important}
 }
 @media(max-width:900px){.spot-switcher{width:100%!important}.spot-course-strip{padding-top:8px!important;padding-bottom:4px!important}}
+
+/* Explicit shrink-to-fit sizing (including on wide and mid-size screens). */
+.spot-switcher{display:inline-block!important;width:fit-content!important;max-width:100%!important;min-width:0!important;vertical-align:top!important}
+.spot-switcher .spot-year-strip{width:auto!important;max-width:100%!important}
+.spot-switcher .spot-course-strip{width:fit-content!important;max-width:100%!important;flex-wrap:nowrap!important;padding:8px 0 2px!important}
+.spot-switcher .spot-course-strip .semester-clusters{flex:0 0 auto!important;width:fit-content!important;max-width:100%!important}
+.spot-switcher .spot-course-strip .course-semester-cluster{width:fit-content!important;max-width:100%!important}
+@media(max-width:700px){.spot-switcher{display:block!important;width:100%!important}.spot-switcher .spot-course-strip{flex-wrap:wrap!important}.spot-switcher .spot-course-strip .semester-clusters{width:100%!important;flex:1 1 100%!important}}
