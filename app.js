@@ -190,3 +190,22 @@ for(const [enter,leave] of [['mouseover','mouseout'],['focusin','focusout']]){
  panel.querySelector('#spot-font-reset').addEventListener('click',()=>{choice.value='Default';size.value='0';spacing.value='0';weight.value='';lineheight.value='';apply();});
  apply();
 })();
+
+/* Theme preference stays in this browser; light remains the default. */
+(() => {
+ const toggle=document.getElementById('spot-theme-toggle');
+ if(!toggle)return;
+ let dark=false;
+ try{dark=localStorage.getItem('spot-theme')==='dark';}catch(e){}
+ function setTheme(value){
+  document.documentElement.dataset.theme=value?'dark':'light';
+  toggle.textContent=value?'☀ Light mode':'☾ Dark mode';
+  toggle.setAttribute('aria-pressed',String(value));
+  toggle.setAttribute('aria-label',value?'Switch to light mode':'Switch to dark mode');
+  const meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',value?'#1c1923':'#35204f');
+  try{localStorage.setItem('spot-theme',value?'dark':'light');}catch(e){}
+ }
+ setTheme(dark);
+ toggle.addEventListener('click',()=>{dark=!dark;setTheme(dark);});
+})();
