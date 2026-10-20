@@ -240,3 +240,15 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .spot-year-strip .year-tab{white-space:nowrap}
 .page-header .eyebrow:empty{display:none}
 @media(max-width:600px){.profile-display{font-size:11px;padding:7px 9px}}
+
+/* Restrained academic table typography, replacing overly heavy headings */
+.spot-table thead th{font-family:inherit!important;font-size:12px!important;font-weight:650!important;letter-spacing:.005em!important;color:#71667b!important;text-transform:none!important}
+.spot-table .deadline-date-cell{font-family:inherit!important;font-size:13px!important;font-weight:500!important;letter-spacing:0!important;color:#51485a!important;white-space:nowrap}
+.assessment-component-title>span{display:none!important}
+/* Floating countdown tab straddles top edge; cards remain aligned */
+.weighting-summary{align-items:stretch!important;gap:14px!important;padding-top:12px!important}
+.weighting-item{position:relative!important;display:flex!important;flex-direction:column!important;min-width:0!important;padding-top:22px!important;overflow:visible!important}
+.weighting-item-heading{display:block!important;min-height:54px!important}
+.weighting-item-heading>span:first-child{display:block;overflow-wrap:anywhere}
+.weighting-item .assessment-soon-tag{position:absolute!important;top:-12px!important;right:13px!important;z-index:2;display:inline-flex;align-items:center;border-radius:7px!important;background:#eee3f4!important;border:1px solid #dac4e8!important;color:#684c7d!important;padding:5px 10px!important;font-size:11px!important;font-weight:750!important;letter-spacing:0!important;text-transform:none!important;box-shadow:0 2px 3px rgba(52,29,69,.04)}
+.weighting-item .weighting-due{margin-top:auto!important;padding-top:12px}
