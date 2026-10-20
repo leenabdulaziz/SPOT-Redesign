@@ -45,3 +45,5 @@
 .spot-section > .inline-course-panel,.spot-section > .card.table-scroll{animation:spot-content-reveal 520ms ease-out both;transform-origin:top center}
 @keyframes spot-content-reveal{from{opacity:.88;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){.spot-section > .inline-course-panel,.spot-section > .card.table-scroll{animation:none}}
+
+.spot-course-strip{display:flex;align-items:flex-start;flex-wrap:wrap;gap:16px;padding-top:14px;padding-bottom:14px}.spot-course-strip>.strip-label{flex:0 0 100%;margin-bottom:-5px}.semester-group{display:flex;flex-direction:column;gap:8px;min-width:0}.semester-label{font-size:11px;font-weight:700;letter-spacing:.055em;text-transform:uppercase;color:#6f607e}.semester-courses{display:flex;gap:7px;flex-wrap:wrap}.semester-locked{opacity:.48}.semester-locked .course-tab{cursor:not-allowed;filter:grayscale(.35)}.semester-group .course-tab.selected{background:#e8dff0;color:#47305f;border-color:#c7b3d7;font-weight:700}@media(max-width:760px){.spot-course-strip{gap:13px}.semester-group{width:100%}}
