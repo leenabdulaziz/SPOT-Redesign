@@ -660,12 +660,19 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
  .overview-top-grid{margin-bottom:8px!important}
 }
 
-/* No vertical dead space: course results flow directly below course picker. */
-.overview-top-grid{grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr)!important;align-items:start!important;gap:20px!important}
-.overview-academic-column{display:flex;flex-direction:column;min-width:0}
-.overview-results-section{margin-top:17px!important;padding-top:0!important;min-width:0}
-.overview-results-section .spot-table{min-width:540px}
-.overview-results-section .table-scroll{overflow-x:auto}
-.overview-deadline-column{position:static!important;max-height:none!important;overflow:visible!important;width:auto!important}
-@media(max-width:1100px){.overview-top-grid{grid-template-columns:1fr!important}.overview-results-section .spot-table{min-width:0}}
-@media(max-width:650px){.overview-results-section .spot-table{min-width:540px}}
+
+/* Restored overview layout; compact two-item viewport for deadline list. */
+@media(min-width:1051px){
+ .overview-top-grid{grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr)!important}
+}
+.overview-deadline-column .preview-deadlines{
+ max-height:224px!important;overflow-y:auto!important;overscroll-behavior:contain;
+ scrollbar-width:thin;scrollbar-color:#c9b5d3 #f5f0f7;
+}
+.overview-deadline-column .preview-deadline{
+ min-height:112px!important;box-sizing:border-box!important;
+}
+@media(max-width:1050px){
+ .overview-deadline-column .preview-deadlines{max-height:224px!important}
+ .overview-deadline-column .preview-deadline{min-height:112px!important}
+}
