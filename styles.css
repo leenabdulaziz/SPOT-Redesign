@@ -582,3 +582,30 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
  text-align:center!important;
 }
 .inline-course-panel .inline-close{position:absolute!important;right:19px!important;top:20px!important}
+
+/* Grades & progress dashboard */
+.progress-year-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
+.progress-year-card{padding:23px 25px!important}
+.progress-year-label{font-size:13px;color:#74657e;font-weight:600}
+.progress-year-value{font:400 39px/1.3 Georgia,"Times New Roman",serif;color:#34214f;margin:10px 0 4px}
+.progress-year-note{font-size:12px;color:#8a8090}
+.progress-dashboard-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.progress-panel{padding:24px 26px!important;margin-bottom:16px}
+.progress-dashboard-grid .progress-panel{margin-bottom:0}
+.progress-panel h2{font:400 24px/1.3 Georgia,"Times New Roman",serif;color:#30253e;margin:0 0 7px}
+.progress-panel>p,.progress-target-panel>div>p{color:#7b7182;font-size:13px;margin:0 0 22px;line-height:1.6}
+.progress-chart{display:flex;flex-direction:column;gap:18px;margin:24px 0}
+.progress-chart-row,.progress-credit-row{display:grid;grid-template-columns:62px minmax(0,1fr) 60px;gap:12px;align-items:center;font-size:13px;color:#655870}
+.progress-chart-row strong{font-weight:600;text-align:right}
+.progress-credit-row{grid-template-columns:55px minmax(0,1fr) 95px}
+.progress-credit-row>span:last-child{text-align:right;font-size:12px}
+.progress-chart-track{height:10px;background:#f0eaf3;border-radius:20px;overflow:hidden}
+.progress-chart-fill{height:100%;background:#9776b2;border-radius:20px}
+.progress-caption{font-size:11px;color:#8b8191;line-height:1.6;margin-top:16px}
+.progress-big-stat{font:400 37px/1.3 Georgia,"Times New Roman",serif;color:#34214f;margin-top:12px}
+.progress-big-stat small{font:400 12px/1.4 Inter,ui-sans-serif,sans-serif;color:#827788}
+.progress-target-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.progress-target-fields label{display:flex;flex-direction:column;gap:8px;font-size:12px;color:#6b5b77;font-weight:600}
+.progress-target-fields input{border:1px solid #e7deec;border-radius:10px;padding:10px 12px;background:#fbf9fc;color:#34214f;font-size:16px;width:100%;max-width:100%}
+.progress-target-result{background:#f3eef7;color:#49315d;padding:15px 17px;border-radius:11px;margin-top:18px;font-size:14px;line-height:1.5}
+@media(max-width:820px){.progress-dashboard-grid,.progress-year-grid{grid-template-columns:1fr}.progress-target-fields{grid-template-columns:1fr}}
