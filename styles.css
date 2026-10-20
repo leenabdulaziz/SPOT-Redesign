@@ -101,3 +101,25 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 @media(max-width:850px){.spot-course-strip{flex-direction:column;gap:12px}.spot-course-strip>.strip-label{flex:auto;margin:0!important}.semester-clusters{width:100%;gap:16px}.course-semester-cluster{max-width:100%}}
 @media(max-width:600px){.preview-deadline{flex-wrap:wrap;gap:8px 14px}.preview-date{flex:0 0 100%}.days-pill{margin-left:auto}.spot-table th,.spot-table td{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.submission-success+span{animation:none}}
+
+.component-summary{background:#fff;border:1px solid #e9e1eb;border-radius:18px;padding:25px 28px;margin:22px 0 28px}
+.component-summary h2{font-size:20px;color:#33263f;margin:0 0 6px}
+.component-summary p{color:#82758c;font-size:14px;margin:0 0 22px}
+.component-summary-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px}
+.component-stat{display:flex;flex-direction:column;gap:5px;background:#f8f5fa;border:1px solid #eee7f0;border-radius:12px;padding:17px 20px}
+.component-stat span{font-size:14px;font-weight:700;color:#6e597e}
+.component-stat strong{font-size:34px;color:#3d2758;line-height:1.15}
+.component-stat small{color:#8b7c94;font-size:12px}
+.component-track{height:12px;border-radius:20px;background:#e9e1ed;overflow:hidden}
+.component-track span{display:block;height:100%;background:#8566a0}
+.assessment-component-title{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:28px 0 16px}
+.assessment-component-title h2{font-size:23px;margin:0;color:#30283b}
+.assessment-component-title>span{font-size:13px;color:#775d8a;font-weight:700}
+.weighting-item strong small{font-size:12px;font-weight:500;color:#877b90}
+.weighting-item>small{font-size:12px;color:#735d83}
+.exam-component-panel{display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid #e8deef;background:#f8f4fb;border-radius:16px;padding:22px 26px;margin:20px 0 30px}
+.exam-component-panel .exam-eyebrow{font-size:11px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:#826b91}
+.exam-component-panel h3{font-size:20px;margin:6px 0;color:#362745}
+.exam-component-panel p{font-size:13px;color:#776a81;margin:0}
+.exam-component-panel>strong{font-size:35px;color:#55356e}
+@media(max-width:650px){.component-summary-grid{grid-template-columns:1fr}.component-summary{padding:18px}.exam-component-panel{padding:18px}}
