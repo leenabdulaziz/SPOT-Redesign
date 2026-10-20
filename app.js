@@ -57,16 +57,17 @@ function grades(){
   return {year,number:i+1,released,average:credits?released.reduce((n,c)=>n+c.mark*c.credits,0)/credits:null};
  });
  const valid=history.filter(h=>h.average!==null);
- const trend=valid.map((h,i)=>{
-  const previous=i?valid[i-1].average:null,delta=previous===null?null:h.average-previous;
-  return '<div class="progress-chart-row"><span>Year '+h.number+'</span><div class="progress-chart-track"><div class="progress-chart-fill" style="width:'+Math.max(0,Math.min(100,h.average))+'%"></div></div><strong>'+h.average.toFixed(1)+'%</strong></div>'+(delta===null?'':'<p class="grade-trend-change '+(delta>=0?'up':'down')+'">'+(delta>=0?'↑ +':'↓ ')+delta.toFixed(1)+' percentage points from Year '+valid[i-1].number+'</p>');
- }).join('');
- const all=history.flatMap(h=>h.released);
- const strongest=[...all].sort((a,b)=>b.mark-a.mark).slice(0,4);
+ const all=history.flatMap(h=>h.released.map(c=>({...c,yearNumber:h.number})));
+ const sorted=[...all].sort((a,b)=>b.mark-a.mark);
+ const strongest=sorted.slice(0,4);
  const results=strongest.map(c=>'<div class="grade-module-row"><div><strong>'+escape(c.code)+'</strong><span>'+escape(c.name)+'</span></div><b>'+Number(c.mark).toFixed(1)+'%</b></div>').join('');
- root.innerHTML=heading("ACADEMIC PERFORMANCE","Grades & progress","See how your results are changing and what you need next.")+
- '<div class="progress-dashboard-grid"><section class="card progress-panel"><h2>Academic performance</h2><p>How your average has changed between years.</p><div class="progress-chart">'+(trend||'<p>Yearly results will appear here when available.</p>')+'</div></section>'+
- '<section class="card progress-panel"><h2>Highest module marks</h2><p>Your strongest module results so far.</p><div class="grade-module-list">'+(results||'<p>Module results will appear here when available.</p>')+'</div></section></div>'+
+ const byYear=valid.map(h=>'<div class="grade-year-chip"><span>Year '+h.number+'</span><strong>'+h.average.toFixed(1)+'%</strong></div>').join('');
+ const last=valid.length>1?valid[valid.length-1].average-valid[valid.length-2].average:null;
+ const comparison=last===null?'':('<span class="grade-delta '+(last>=0?'up':'down')+'">'+(last>=0?'↑ +':'↓ ')+Math.abs(last).toFixed(1)+' points since Year '+valid[valid.length-2].number+'</span>');
+ const yearPanel='<div class="grade-compact-summary"><div class="grade-compact-title"><h2>Results at a glance</h2><p>Explore your marks across modules and academic years.</p></div><div class="grade-year-chips">'+(byYear||'<span>Results will appear here when released.</span>')+'</div>'+comparison+'</div>';
+ const bars=sorted.slice(0,8).map(c=>'<div class="grade-module-bar-row"><div class="grade-module-bar-name"><strong>'+escape(c.code)+'</strong><span>'+escape(c.name)+'</span></div><div class="progress-chart-track"><div class="progress-chart-fill" style="width:'+Math.max(0,Math.min(100,c.mark))+'%"></div></div><b>'+Number(c.mark).toFixed(1)+'%</b></div>').join('');
+ root.innerHTML=heading("ACADEMIC PERFORMANCE","Grades & progress","Explore your results and plan your next module target.")+
+ '<section class="card progress-panel grade-overview-panel">'+yearPanel+'<div class="grade-module-breakdown"><h3>Module performance</h3><p>Compare your highest recorded marks across modules.</p>'+(bars||'<p>Module results will appear here when available.</p>')+'</div></section>'+
  '<section class="card progress-panel progress-target-panel"><h2>Module grade planner</h2><p>Select a module to see your assessment results and what you need to reach your target.</p><div class="planner-top"><label>Module<select id="planner-module"><option value="">Choose a module</option>'+data.courses.map(c=>'<option value="'+escape(c.id)+'">'+escape(c.code)+' · '+escape(c.name)+'</option>').join('')+'</select></label><div class="planner-goals" role="group" aria-label="Target module mark"><button type="button" class="planner-goal" data-planner-target="40">40%</button><button type="button" class="planner-goal" data-planner-target="60">60%</button><button type="button" class="planner-goal selected" data-planner-target="70">70%</button><button type="button" class="planner-goal" data-planner-target="80">80%+</button></div></div><div id="planner-assessments" class="planner-assessments"><p>Choose a module to view its assessments.</p></div><div id="planner-summary" aria-live="polite"></div></section>';
  renderPlannerAssessments();
 }
