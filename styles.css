@@ -546,3 +546,21 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
   grid-template-columns:1fr!important;gap:7px!important;
  }
 }
+
+/* Calm, non-bold sidebar typography. */
+.sidebar .brand strong{
+ font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif!important;
+ font-size:24px!important;font-weight:400!important;letter-spacing:.045em!important;
+}
+.sidebar .nav-item,.sidebar .nav-item.active{
+ font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif!important;
+ font-size:15px!important;font-weight:400!important;letter-spacing:0!important;
+}
+.sidebar .nav-item.active{color:#fff!important}
+/* Course names: smaller, lighter editorial serif instead of oversized bold Georgia. */
+.inline-course-top h3,.course-heading-centered h3{
+ font-family:Georgia,"Times New Roman",serif!important;
+ font-size:clamp(25px,2.6vw,36px)!important;
+ font-weight:400!important;letter-spacing:-.025em!important;
+ line-height:1.22!important;
+}
