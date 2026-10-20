@@ -146,3 +146,9 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .git-tag-tooltip em{color:#dfc8ed;font-style:normal;font-weight:700}
 .git-tag-tooltip small{color:#ffcf9f}
 @media(max-width:600px){.git-tag-tooltip{left:auto;right:-30px;transform:none;min-width:220px}.git-tag-tooltip:after{left:auto;right:35px}}
+
+/* Compact historical component results beneath the existing weighting bar */
+.split-results{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px;font-size:11px;color:#8a7c90;white-space:nowrap}
+.split-results span{display:inline-flex;gap:4px;align-items:baseline}
+.split-results strong{color:#584568;font-size:12px;font-weight:750}
+@media(max-width:780px){.split-results{flex-wrap:wrap;gap:3px 12px;white-space:normal}}
