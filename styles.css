@@ -753,3 +753,6 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .grade-year-chip span{font-size:11px}
 .grade-year-chip strong{font:400 18px Georgia,"Times New Roman",serif}
 @media(max-width:600px){.grade-year-chip{padding:6px 9px}.grade-year-chip strong{font-size:17px}}
+
+/* Match grades section descriptions to the muted page subtitle */
+.grade-compact-title p,.grade-module-breakdown>p{color:#817b89!important}
