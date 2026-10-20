@@ -17,6 +17,15 @@ const courseRow=c=>'<button class="course-row" data-course="'+escape(c.id)+'">'+
 const deadlineRow=a=>{const d=date(a.due);const soon=(d-new Date())/86400000<7;return '<div class="deadline-row"><div class="date-tile"><strong>'+d.getDate()+'</strong><span>'+d.toLocaleDateString("en-GB",{month:"short"})+'</span></div><div class="deadline-info"><div class="deadline-name">'+escape(a.name)+'</div><div class="deadline-course">'+escape(a.course.code)+' · '+escape(a.course.name)+'</div></div><span class="tag '+(soon?'urgent':'')+'">'+(soon?'Due soon':'Upcoming')+'</span></div>'};
 const section=(title,link,view)=>'<div class="section-head"><h2 class="section-title">'+title+'</h2>'+(link?'<button class="text-link" data-view="'+view+'">View all →</button>':'')+'</div>';
 
+
+function inlineCourseDetail(id){
+const c=data.courses.find(x=>x.id===id);
+if(!c)return '';
+const exam=c.assessments.filter(a=>/exam/i.test(a.name)).reduce((n,a)=>n+a.weight,0);
+const cw=c.assessments.filter(a=>!/exam/i.test(a.name)).reduce((n,a)=>n+a.weight,0);
+const rows=c.assessments.map(a=>'<tr><td>'+escape(a.name)+'</td><td>'+a.weight+'%</td><td>'+(a.due?formatDate(a.due):'—')+'</td><td>'+escape(a.submission||'Not submitted')+'</td><td>'+(a.mark!=null?a.mark+'%':'Not released')+'</td></tr>').join('');
+return '<div class="inline-course-panel"><div class="inline-course-top"><div><span class="eyebrow">'+escape(c.code)+'</span><h3>'+escape(c.name)+'</h3><p>Led by '+escape(c.lead)+' · '+escape(c.semester)+' · '+c.credits+' credits</p><p>Coursework '+cw+'% · Exam '+exam+'%</p></div><button class="inline-close" data-close-course aria-label="Close course details">×</button></div><div class="table-scroll"><table class="spot-table"><thead><tr><th>Assessment</th><th>Weight toward unit</th><th>Deadline</th><th>Submission</th><th>Grade</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="inline-course-foot">Unit mark: Not released</div></div>';
+}
 function overview(){
 const years=[2024,2025,2026].map(y=>'<button class="year-tab '+(state.year===y?'selected':'')+'" data-year="'+y+'">'+y+'</button>').join("");
 const tabs=data.courses.map(c=>'<button class="course-tab" data-course="'+escape(c.id)+'">'+escape(c.code)+'</button>').join("");
