@@ -187,3 +187,12 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .submission-info{display:inline-flex;align-items:center;justify-content:center;margin-left:6px;padding:0;border:0;background:transparent;color:#84669a;font-size:14px;cursor:help;vertical-align:middle}
 .spot-floating-hint{position:fixed;z-index:99999;width:max-content;max-width:min(300px,calc(100vw - 24px));padding:9px 12px;background:#33283d;color:#fff;border-radius:8px;box-shadow:0 5px 18px #24142b2b;font-size:12px;line-height:1.5;white-space:normal;pointer-events:none}
 .mitigation-badge{cursor:help}
+
+/* Course selector: each semester owns a complete row, not a floating heading over a single tile */
+.spot-course-strip .semester-clusters{display:flex;flex-direction:column;align-items:stretch;gap:17px;width:100%}
+.spot-course-strip .course-semester-cluster{display:grid;grid-template-columns:125px minmax(0,1fr);align-items:center;gap:12px;width:100%}
+.spot-course-strip .course-semester-label{font-size:11px;letter-spacing:.07em;color:#796787;white-space:nowrap}
+.spot-course-strip .course-semester-tabs{display:flex;flex-wrap:wrap;gap:9px}
+.spot-course-strip .course-semester-tabs .course-tab{transition:background .15s,border-color .15s,transform .15s}
+.spot-course-strip .course-semester-tabs .course-tab:hover{border-color:#d1bddd;background:#eee7f3;transform:translateY(-1px)}
+@media(max-width:700px){.spot-course-strip .course-semester-cluster{grid-template-columns:1fr;gap:7px}}
