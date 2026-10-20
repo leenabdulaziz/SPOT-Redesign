@@ -830,3 +830,17 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 }
 .spot-course-strip .course-tab[data-course-preview]:is(:hover,:focus-visible)::after{opacity:1;visibility:visible}
 .spot-course-strip .course-semester-tabs,.spot-course-strip .course-semester-cluster,.spot-course-strip .semester-clusters{overflow:visible!important}
+
+/* Georgia typography throughout the overview's expanded course details. */
+.spot-section .inline-course-panel,
+.spot-section .inline-course-panel .spot-table th,
+.spot-section .inline-course-panel .spot-table td,
+.spot-section .inline-course-panel .course-facts,
+.spot-section .inline-course-panel .course-detail-code,
+.spot-section .inline-course-panel .inline-course-foot,
+.spot-section .inline-course-panel .inline-course-top h3,
+.spot-section .inline-course-panel .course-heading-centered h3,
+.spot-section .inline-course-panel .grade-pending,
+.spot-section .inline-course-panel button,
+.spot-section .inline-course-panel span,
+.spot-section .inline-course-panel strong{font-family:Georgia,"Times New Roman",serif!important}
