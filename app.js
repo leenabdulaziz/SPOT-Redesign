@@ -148,3 +148,26 @@ for(const [enter,leave] of [['mouseover','mouseout'],['focusin','focusout']]){
  document.addEventListener(enter,e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el)spotCoursePreview(el,true)});
  document.addEventListener(leave,e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el&&(!e.relatedTarget||!el.contains(e.relatedTarget)))spotCoursePreview(el,false)});
 }
+
+/* Local-only font playground. Does not change the published default for anyone else. */
+(() => {
+ const families={Default:'',Helvetica:'Helvetica,Arial,sans-serif',Inter:'Inter,ui-sans-serif,Arial,sans-serif',Arial:'Arial,Helvetica,sans-serif',Georgia:'Georgia,serif',Verdana:'Verdana,Geneva,sans-serif',Tahoma:'Tahoma,Geneva,sans-serif','Trebuchet MS':'"Trebuchet MS",Arial,sans-serif','Times New Roman':'"Times New Roman",serif',Avenir:'"Avenir Next",Avenir,Arial,sans-serif'};
+ const style=document.createElement('style');style.id='spot-font-playground-style';document.head.appendChild(style);
+ const button=document.createElement('button');button.type='button';button.textContent='Aa  Fonts';button.setAttribute('aria-expanded','false');button.setAttribute('aria-controls','spot-font-playground');button.className='spot-font-launcher';document.body.appendChild(button);
+ const panel=document.createElement('aside');panel.id='spot-font-playground';panel.className='spot-font-playground';panel.hidden=true;panel.innerHTML='<div class="spot-font-title"><strong>Font playground</strong><button type="button" id="spot-font-close" aria-label="Close font playground">×</button></div><p>Try fonts live. Only your browser changes.</p><label for="spot-font-area">Change font in</label><select id="spot-font-area"><option value="tables">Course details + Deadlines tables</option><option value="all">Entire website</option></select><label for="spot-font-choice">Font</label><select id="spot-font-choice"></select><button type="button" id="spot-font-reset">Reset to original</button>';document.body.appendChild(panel);
+ const choice=panel.querySelector('#spot-font-choice'),area=panel.querySelector('#spot-font-area');
+ for(const name of Object.keys(families)){const o=document.createElement('option');o.value=name;o.textContent=name;choice.appendChild(o);}
+ const saved=JSON.parse(localStorage.getItem('spot-font-preview')||'null');
+ if(saved&&families[saved.font]!==undefined){choice.value=saved.font;area.value=saved.area==='all'?'all':'tables';}
+ function apply(){
+  const font=families[choice.value];const selector=area.value==='all'?'body,body *:not(.spot-font-playground):not(.spot-font-playground *):not(.spot-font-launcher)':
+   '.inline-course-panel .spot-table th,.inline-course-panel .spot-table td,.deadlines-table-wrap .spot-table tbody td.deadline-assessment-cell,.deadlines-table-wrap .spot-table tbody td.deadline-date-cell';
+  style.textContent=font?selector+'{font-family:'+font+'!important;}':'';
+  localStorage.setItem('spot-font-preview',JSON.stringify({font:choice.value,area:area.value}));
+ }
+ choice.addEventListener('change',apply);area.addEventListener('change',apply);
+ button.addEventListener('click',()=>{panel.hidden=!panel.hidden;button.setAttribute('aria-expanded',String(!panel.hidden));});
+ panel.querySelector('#spot-font-close').addEventListener('click',()=>{panel.hidden=true;button.setAttribute('aria-expanded','false');});
+ panel.querySelector('#spot-font-reset').addEventListener('click',()=>{choice.value='Default';apply();});
+ apply();
+})();
