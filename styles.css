@@ -404,3 +404,17 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
   line-height:1.55!important;
   color:#43394c!important;
 }
+
+/* Restore the original compact deadline typography; retain clean sans-serif styling. */
+.deadlines-table-wrap .spot-table tbody td.deadline-assessment-cell,
+.deadlines-table-wrap .spot-table tbody td.deadline-date-cell{
+ font-size:13px!important;
+ font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+ font-weight:400!important;
+ letter-spacing:-.01em!important;
+}
+.deadlines-table-wrap .spot-table .table-course-link{font-size:12px!important}
+.deadlines-table-wrap .spot-table .overview-course-name{font-size:13px!important}
+.deadlines-table-wrap .spot-table thead th{font-size:12px!important}
+.deadlines-table-wrap .spot-table .extension-apply{font-size:12px!important}
+.deadlines-table-wrap .spot-table tbody td{padding-top:11px!important;padding-bottom:11px!important}
