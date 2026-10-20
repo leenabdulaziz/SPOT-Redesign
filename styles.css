@@ -311,3 +311,12 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 }
 .spot-table tbody td.deadline-assessment-cell{overflow-wrap:anywhere}
 .spot-table tbody td.deadline-date-cell{font-variant-numeric:normal!important;white-space:nowrap}
+
+/* Actual whitespace fix: limit the white selector panel itself to its content. */
+@media(min-width:901px){
+.spot-switcher{width:max-content!important;max-width:100%!important;min-width:0!important;display:block!important;padding:10px 18px 12px!important}
+.spot-year-strip{width:100%!important}
+.spot-course-strip{width:max-content!important;max-width:100%!important;padding:8px 0 0!important;gap:12px!important}
+.spot-course-strip .semester-clusters{max-width:100%!important}
+}
+@media(max-width:900px){.spot-switcher{width:100%!important}.spot-course-strip{padding-top:8px!important;padding-bottom:4px!important}}
