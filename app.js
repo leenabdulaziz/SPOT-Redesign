@@ -161,7 +161,7 @@ for(const [enter,leave] of [['mouseover','mouseout'],['focusin','focusout']]){
  if(saved&&families[saved.font]!==undefined){choice.value=saved.font;area.value=saved.area==='all'?'all':'tables';}
  function apply(){
   const font=families[choice.value];const selector=area.value==='all'?'body,body *:not(.spot-font-playground):not(.spot-font-playground *):not(.spot-font-launcher)':
-   '.inline-course-panel .spot-table th,.inline-course-panel .spot-table td,.deadlines-table-wrap .spot-table tbody td.deadline-assessment-cell,.deadlines-table-wrap .spot-table tbody td.deadline-date-cell';
+   '.spot-section .inline-course-panel .spot-table th,.spot-section .inline-course-panel .spot-table td,.deadlines-table-wrap .spot-table tbody td.deadline-assessment-cell,.deadlines-table-wrap .spot-table tbody td.deadline-date-cell';
   style.textContent=font?selector+'{font-family:'+font+'!important;}':'';
   localStorage.setItem('spot-font-preview',JSON.stringify({font:choice.value,area:area.value}));
  }
