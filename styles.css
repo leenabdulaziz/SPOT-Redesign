@@ -794,3 +794,8 @@ body{font-size:16px;line-height:1.6}.spot-table th,.spot-table td{font-size:14px
 .deadlines-table-wrap .deadline-module-name>.table-course-link{display:inline-block!important;position:static!important;float:none!important;align-self:flex-start!important;justify-self:start!important;width:auto!important;max-width:100%!important;min-width:0!important;text-align:left!important;margin:0!important;padding:0!important;transform:none!important}
 .deadlines-table-wrap .deadline-module-name>.table-course-link strong{display:inline!important;text-align:left!important}
 .deadlines-table-wrap .deadline-module-name>span{display:block!important;align-self:flex-start!important;text-align:left!important;width:auto!important;margin:0!important}
+
+/* Compact course-name hover: no card, border or extra page height. */
+.course-semester-cluster{position:relative!important}
+.course-inline-preview,.course-inline-preview.visible{position:absolute!important;top:100%!important;left:0!important;z-index:12!important;width:max-content!important;max-width:min(360px,80vw)!important;box-sizing:border-box!important;display:none!important;margin:2px 0 0!important;padding:2px 0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;font-size:10px!important;line-height:1.35!important;letter-spacing:0!important;color:#84798b!important;pointer-events:none!important}
+.course-inline-preview.visible{display:block!important}
