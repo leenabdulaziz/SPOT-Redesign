@@ -1535,3 +1535,33 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
  #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td:nth-child(4){grid-column:3!important;grid-row:1!important;align-self:end!important;text-align:right!important;font-size:13px!important}
  #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) .overview-course-name{margin-top:4px!important}
 }
+
+/* Mobile: fit the vertical deadline scroller snugly around a single card. */
+@media(max-width:767px){
+ #content .overview-top-grid .overview-deadline-column .preview-deadlines{
+   height:118px!important;min-height:0!important;max-height:118px!important;
+   gap:8px!important;padding:0!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-deadline{
+   flex:0 0 118px!important;height:118px!important;min-height:118px!important;
+   max-height:118px!important;justify-content:flex-start!important;
+   gap:4px!important;padding:10px 13px!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-date{
+   line-height:1.25!important;margin:0!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-detail{
+   flex:0 1 auto!important;gap:2px!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-detail strong{
+   font-size:11px!important;line-height:1.25!important;-webkit-line-clamp:2!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-detail small{
+   font-size:10px!important;line-height:1.2!important;
+   white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+   display:block!important;max-width:100%!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .days-pill{
+   font-size:10px!important;line-height:1.1!important;padding:4px 8px!important;margin:2px 0 0!important;
+ }
+}
