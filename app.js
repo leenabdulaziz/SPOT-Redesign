@@ -174,7 +174,8 @@ for(const [enter,leave] of [['mouseover','mouseout'],['focusin','focusout']]){
  document.addEventListener(leave,e=>{const el=e.target.closest?.('.course-tab[data-course-preview]');if(el&&(!e.relatedTarget||!el.contains(e.relatedTarget)))spotCoursePreview(el,false)});
 }
 
-/* Local-only font playground. Does not change the published default for anyone else. */
+/* FONT PLAYGROUND DISABLED — uncomment this entire block to restore.
+// Font playground parked below. Remove the outer block comment to restore it.
 (() => {
  const families={Default:'',Helvetica:'Helvetica,Arial,sans-serif',Inter:'Inter,ui-sans-serif,Arial,sans-serif',Arial:'Arial,Helvetica,sans-serif',Georgia:'Georgia,serif',Verdana:'Verdana,Geneva,sans-serif',Tahoma:'Tahoma,Geneva,sans-serif','Trebuchet MS':'"Trebuchet MS",Arial,sans-serif','Times New Roman':'"Times New Roman",serif',Avenir:'"Avenir Next",Avenir,Arial,sans-serif',Manrope:'Manrope,Arial,sans-serif','DM Sans':'"DM Sans",Arial,sans-serif','Plus Jakarta Sans':'"Plus Jakarta Sans",Arial,sans-serif','IBM Plex Sans':'"IBM Plex Sans",Arial,sans-serif','Source Sans 3':'"Source Sans 3",Arial,sans-serif','Work Sans':'"Work Sans",Arial,sans-serif','Nunito Sans':'"Nunito Sans",Arial,sans-serif','Nunito Light':'"Nunito Sans",Arial,sans-serif','Public Sans':'"Public Sans",Arial,sans-serif'};
  const style=document.createElement('style');style.id='spot-font-playground-style';document.head.appendChild(style);
@@ -215,6 +216,9 @@ for(const [enter,leave] of [['mouseover','mouseout'],['focusin','focusout']]){
  panel.querySelector('#spot-font-reset').addEventListener('click',()=>{choice.value='Default';size.value='0';spacing.value='0';weight.value='';lineheight.value='';apply();});
  apply();
 })();
+
+
+END FONT PLAYGROUND */
 
 /* Theme preference stays in this browser; light remains the default. */
 (() => {
