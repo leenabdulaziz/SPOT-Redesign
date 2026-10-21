@@ -1722,3 +1722,14 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
   margin:0 0 13px!important;
  }
 }
+
+/* Compact, uncluttered mobile header: theme icon only and balanced spacing. */
+@media(max-width:767px){
+ .topbar{padding:0 13px!important;gap:10px!important}
+ .topbar .top-left{flex:0 1 auto!important;min-width:0!important;gap:10px!important}
+ .topbar .top-right{flex:0 0 auto!important;gap:9px!important;min-width:0!important}
+ .topbar .breadcrumb #breadcrumb-current{font-size:14px!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:125px!important}
+ .topbar #spot-theme-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 36px!important;width:36px!important;height:36px!important;min-width:36px!important;padding:0!important;border-radius:50%!important;font-size:19px!important;line-height:1!important}
+ .topbar .profile-display{max-width:120px!important;min-width:0!important;padding:9px 11px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;font-size:11px!important}
+ .topbar #spot-notification-holder{flex:0 0 auto!important}
+}
