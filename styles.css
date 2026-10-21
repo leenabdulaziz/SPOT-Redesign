@@ -1843,3 +1843,34 @@ html[data-theme="dark"] #content .spot-section .overview-results-table .total-ro
   top:7px!important;transform:rotate(225deg)!important;
  }
 }
+
+/* Both phone and desktop: small, fine-stroke chevrons, truly centered in a fixed icon box.
+   Replaces earlier oversized font/CSS arrow adjustments without changing row layout. */
+#content .overview-course-toggle .overview-course-chevron,
+#content .overview-deadline-column .mobile-deadlines-toggle-right>span{
+ position:relative!important;display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;align-self:center!important;justify-self:center!important;
+ flex:0 0 16px!important;width:16px!important;height:16px!important;min-height:16px!important;
+ margin:0!important;padding:0!important;font-size:0!important;line-height:0!important;
+ color:transparent!important;transform:none!important;vertical-align:middle!important;
+}
+#content .overview-course-toggle .overview-course-chevron::after,
+#content .overview-deadline-column .mobile-deadlines-toggle-right>span::after{
+ content:""!important;position:absolute!important;box-sizing:border-box!important;
+ width:7px!important;height:7px!important;left:4.5px!important;top:3.5px!important;
+ border:0!important;border-right:1.25px solid #b995d3!important;
+ border-bottom:1.25px solid #b995d3!important;
+ transform:rotate(45deg)!important;
+}
+#content .overview-course-toggle[aria-expanded="true"] .overview-course-chevron::after,
+#content .overview-deadline-column .mobile-deadlines-toggle[aria-expanded="true"] .mobile-deadlines-toggle-right>span::after{
+ top:5.5px!important;transform:rotate(225deg)!important;
+}
+@media(max-width:767px){
+ #content .overview-course-toggle,
+ #content .overview-deadline-column .mobile-deadlines-toggle{align-items:center!important}
+ #content .overview-course-toggle .overview-course-chevron,
+ #content .overview-deadline-column .mobile-deadlines-toggle-right>span{
+  transform:none!important;
+ }
+}
