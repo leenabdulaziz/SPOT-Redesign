@@ -54,22 +54,19 @@ function deadlinesPage(){
  const base=state.calendarMonth||((first?.due||new Date().toISOString().slice(0,10)).slice(0,7));
  const [y,m]=base.split('-').map(Number);
  const firstDay=new Date(y,m-1,1),offset=(firstDay.getDay()+6)%7,days=new Date(y,m,0).getDate();
- const selected=state.calendarSelected||null;
  const cells=Array.from({length:Math.ceil((offset+days)/7)*7},(_,i)=>{
   const day=i-offset+1;if(day<1||day>days)return '<div class="spot-calendar-blank" aria-hidden="true"></div>';
-  const key=base+'-'+String(day).padStart(2,'0'),count=items.filter(a=>a.due===key).length;
-  return '<button type="button" class="spot-calendar-day'+(count?' has-deadline':'')+(selected===key?' is-selected':'')+'" data-calendar-date="'+key+'" aria-label="'+day+' '+firstDay.toLocaleDateString('en-GB',{month:'long'})+(count?', '+count+' deadlines':'')+'" aria-pressed="'+(selected===key?'true':'false')+'"><span class="spot-calendar-number">'+day+'</span>'+(count?'<span class="spot-calendar-dot" aria-hidden="true"></span>':'')+'</button>';
+  const key=base+'-'+String(day).padStart(2,'0'),events=items.filter(a=>a.due===key);
+  return '<div class="spot-calendar-day'+(events.length?' has-deadline':'')+'"><span class="spot-calendar-number">'+day+'</span>'+events.map(a=>'<div class="spot-calendar-event" title="'+escape(a.course.code+' · '+a.name)+'"><strong>'+escape(a.course.code)+'</strong><span>'+escape(a.name)+'</span></div>').join('')+'</div>';
  }).join('');
- const chosen=items.filter(a=>a.due===selected);
- const details=selected?'<div class="spot-calendar-details"><div class="spot-calendar-details-heading">'+new Date(selected+'T12:00:00').toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})+'</div>'+(chosen.length?chosen.map(a=>'<div class="spot-calendar-detail"><strong>'+escape(a.course.code)+'</strong><span>'+escape(a.name)+'</span></div>').join(''):'<p>No deadlines on this day.</p>')+'</div>':'';
- const calendar='<div class="spot-calendar card"><div class="spot-calendar-header"><button type="button" data-calendar-step="-1" aria-label="Previous month">‹</button><h2>'+firstDay.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</h2><button type="button" data-calendar-step="1" aria-label="Next month">›</button></div><div class="spot-calendar-grid">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="spot-calendar-weekday">'+d+'</div>').join('')+cells+'</div>'+details+'</div>';
+ const calendar='<div class="spot-calendar card"><div class="spot-calendar-header"><button type="button" data-calendar-step="-1" aria-label="Previous month">‹</button><h2>'+firstDay.toLocaleDateString('en-GB',{month:'long',year:'numeric'})+'</h2><button type="button" data-calendar-step="1" aria-label="Next month">›</button></div><div class="spot-calendar-grid">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>'<div class="spot-calendar-weekday">'+d+'</div>').join('')+cells+'</div></div>';
  const table='<div class="card table-scroll deadlines-table-wrap"><table class="spot-table"><thead><tr><th>Course</th><th>Assessment</th><th>Due date</th><th>Extension</th></tr></thead><tbody>'+items.map(a=>'<tr><td><div class="grade-module-bar-name deadline-module-name"><button class="table-course-link" data-course="'+escape(a.course.id)+'"><strong>'+escape(a.course.code)+'</strong></button><span>'+escape(a.course.name)+'</span></div></td><td class="deadline-assessment-cell">'+escape(a.name)+'</td><td class="deadline-date-cell">'+formatDate(a.due)+'</td><td>'+extensionCell(a)+'</td></tr>').join('')+'</tbody></table></div>';
  root.innerHTML=heading("","Deadlines","All your course assessments, organised by due date.")+'<div class="spot-deadline-tools"><div class="spot-deadline-views" role="group" aria-label="Deadline display"><button type="button" data-deadline-mode="list" class="'+(state.deadlineMode==='list'?'selected':'')+'">List</button><button type="button" data-deadline-mode="calendar" class="'+(state.deadlineMode==='calendar'?'selected':'')+'">Calendar</button></div></div>'+(state.deadlineMode==='calendar'?calendar:table)+'';
 }
 document.addEventListener('click',e=>{
  const mode=e.target.closest('[data-deadline-mode]');if(mode){state.deadlineMode=mode.dataset.deadlineMode;deadlinesPage();return;}
  const step=e.target.closest('[data-calendar-step]');if(step){state.calendarSelected=null;const base=state.calendarMonth||(deadlines().find(a=>dueDays(a.due)>=0)||deadlines()[0])?.due?.slice(0,7)||new Date().toISOString().slice(0,7);const [y,m]=base.split('-').map(Number);const d=new Date(y,m-1+Number(step.dataset.calendarStep),1);state.calendarMonth=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');deadlinesPage();return;}
- const chosen=e.target.closest('[data-calendar-date]');if(chosen){state.calendarSelected=chosen.dataset.calendarDate;deadlinesPage();return;}
+
 });
 function grades(){
  const years=Object.keys(data.academicHistory||{}).sort();
