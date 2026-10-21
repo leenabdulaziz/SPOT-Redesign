@@ -1632,3 +1632,18 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
   font-size:17px!important;line-height:1!important;
  }
 }
+
+/* Desktop regression fix: the mobile accordion wrapper must not hide or collapse deadlines on Mac. */
+@media(min-width:768px){
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content{
+  display:flex!important;flex-direction:column!important;flex:1 1 auto!important;
+  min-height:0!important;width:100%!important;visibility:visible!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content .deadline-preview{
+  display:flex!important;flex-direction:column!important;flex:1 1 auto!important;
+  min-height:0!important;width:100%!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content .preview-deadlines{
+  flex:1 1 auto!important;min-height:0!important;
+ }
+}
