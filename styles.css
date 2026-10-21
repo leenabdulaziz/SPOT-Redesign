@@ -1264,3 +1264,9 @@ html[data-theme="dark"] #content .inline-course-two-line .course-fact strong{col
 #content .inline-course-two-line .course-facts{ text-align:center!important }
 #content .inline-course-two-line .course-fact{ align-items:center!important;text-align:center!important;justify-content:flex-start!important }
 #content .inline-course-two-line .course-fact small,#content .inline-course-two-line .course-fact strong{ text-align:center!important;width:100%!important }
+
+/* Two centered assessment facts in every expanded course detail */
+#content .inline-course-two-line .course-facts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;max-width:440px!important;width:100%!important;margin:0 auto!important;gap:0!important;text-align:center!important}
+#content .inline-course-two-line .course-fact,#content .inline-course-two-line .course-fact:nth-child(odd),#content .inline-course-two-line .course-fact:nth-child(4){padding:0 22px!important;border-left:0!important;align-items:center!important;text-align:center!important}
+#content .inline-course-two-line .course-fact + .course-fact{border-left:1px solid rgba(158,129,174,.5)!important}
+@media(max-width:560px){#content .inline-course-two-line .course-facts{max-width:330px!important}#content .inline-course-two-line .course-fact{padding:0 12px!important}}
