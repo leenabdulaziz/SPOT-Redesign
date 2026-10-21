@@ -1647,3 +1647,29 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
   flex:1 1 auto!important;min-height:0!important;
  }
 }
+
+/* Mobile accordion: expanded deadline stays inside the SAME rounded card as its heading. */
+@media(max-width:767px){
+ #content .overview-top-grid .overview-deadline-column{
+  border:1px solid var(--border)!important;border-radius:16px!important;
+  overflow:hidden!important;background:var(--paper)!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .mobile-deadlines-toggle{
+  border:0!important;border-radius:0!important;background:transparent!important;
+  padding:13px 15px!important;box-shadow:none!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content.mobile-expanded{
+  display:block!important;margin:0!important;padding:0 10px 10px!important;
+  border:0!important;background:transparent!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content .deadline-preview{
+  padding:0!important;border:0!important;background:transparent!important;
+  box-shadow:none!important;border-radius:0!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content .preview-deadlines{
+  margin:0!important;border-radius:10px!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content .preview-deadline{
+  border-radius:10px!important;
+ }
+}
