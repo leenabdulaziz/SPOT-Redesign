@@ -1285,3 +1285,7 @@ html[data-theme="dark"] .overview-profile-card .compact-profile-info strong{colo
 
 /* Submission status labels should be regular-weight in both themes. */
 .submission-success,.submission-missing{font-weight:400!important}
+
+/* Keep long expanded course titles balanced and readable. */
+#content .inline-course-two-line .course-heading-centered h3{font-size:clamp(23px,2.15vw,32px)!important;line-height:1.22!important;max-width:100%!important;overflow-wrap:break-word!important}
+@media(max-width:560px){#content .inline-course-two-line .course-heading-centered h3{font-size:clamp(22px,5.4vw,27px)!important}}
