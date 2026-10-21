@@ -1467,3 +1467,30 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
  #content .overview-top-grid .overview-deadline-column .preview-detail strong{display:block!important;overflow-wrap:anywhere!important;line-height:1.4!important}
  #content .overview-top-grid .overview-deadline-column .preview-deadlines:has(.preview-deadline:nth-child(2)){padding-bottom:12px!important}
 }
+
+/* Desktop preview: reuse the phone's stacked Course Results presentation. Revert by removing this block. */
+@media(min-width:768px){
+ #content .overview-results-table{display:block!important;width:100%!important;min-width:0!important;table-layout:auto!important}
+ #content .overview-results-table thead{display:none!important}
+ #content .overview-results-table tbody{display:block!important;width:100%!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row){display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;column-gap:12px!important;row-gap:7px!important;padding:18px 20px!important;border-bottom:1px solid var(--border)!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td{display:block!important;width:auto!important;min-width:0!important;padding:0!important;border:0!important;text-align:left!important;white-space:normal!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td:first-child{grid-column:1!important;grid-row:1!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td:nth-child(2){grid-column:2!important;grid-row:1!important;font-size:11px!important;color:var(--muted)!important;text-align:right!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td:nth-child(2):after{content:" credits";font-size:10px}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td:nth-child(3){grid-column:1!important;grid-row:2!important;font-size:11px!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td:nth-child(4){grid-column:2!important;grid-row:2!important;text-align:right!important;font-size:11px!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) .overview-course-name{font-size:11px!important;line-height:1.35!important;margin-top:3px!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) .table-course-link{font-size:12px!important}
+ #content .overview-results-table .semester-divider-row{display:block!important;width:100%!important}
+ #content .overview-results-table .semester-divider-row td{display:block!important;width:100%!important;box-sizing:border-box!important;padding:12px 20px!important;overflow:hidden!important}
+ #content .overview-results-table .semester-divider-row td span{font-size:11px!important;white-space:normal!important;overflow-wrap:anywhere!important}
+ #content .overview-results-table .total-row{display:flex!important;justify-content:space-between!important;gap:10px!important;padding:12px 14px!important}
+ #content .overview-results-table .total-row td{display:block!important;padding:0!important;border:0!important;font-size:12px!important}
+ #content .overview-results-table .total-row td:last-child{display:none!important}
+ #content .spot-section .table-scroll:has(.overview-results-table){overflow-x:hidden!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row){padding:20px 24px!important;row-gap:12px!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) .table-course-link{font-size:15px!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) .overview-course-name{font-size:13px!important}
+ #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td:nth-child(2),#content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td:nth-child(4){font-size:14px!important}
+}
