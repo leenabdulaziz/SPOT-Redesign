@@ -1438,3 +1438,32 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
  #content .overview-results-table .total-row td:last-child{display:none!important}
  #content .spot-section .table-scroll:has(.overview-results-table){overflow-x:hidden!important}
 }
+
+/* Phone-only deadline carousel: one assessment visible per swipe, desktop unchanged. */
+@media(max-width:767px){
+ #content .overview-deadline-column .deadline-preview .section-head{margin-bottom:6px!important}
+ #content .overview-deadline-column .deadline-preview .section-help{margin-bottom:9px!important}
+ #content .overview-top-grid .overview-deadline-column .preview-deadlines{
+   display:flex!important;flex-direction:row!important;align-items:stretch!important;
+   gap:10px!important;width:100%!important;height:auto!important;min-height:0!important;
+   max-height:none!important;box-sizing:border-box!important;
+   padding:0 0 8px!important;background:transparent!important;border:0!important;
+   overflow-x:auto!important;overflow-y:hidden!important;scroll-snap-type:x mandatory!important;
+   scroll-padding-inline:0!important;-webkit-overflow-scrolling:touch!important;
+   scrollbar-width:thin!important;scrollbar-color:var(--border) transparent!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-deadline{
+   display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+   flex:0 0 100%!important;width:100%!important;min-width:0!important;max-width:100%!important;
+   box-sizing:border-box!important;height:auto!important;min-height:0!important;
+   padding:13px 15px!important;margin:0!important;gap:7px!important;
+   border:1px solid var(--border)!important;border-radius:13px!important;
+   scroll-snap-align:start!important;scroll-snap-stop:always!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-date,
+ #content .overview-top-grid .overview-deadline-column .preview-detail,
+ #content .overview-top-grid .overview-deadline-column .days-pill{flex:0 0 auto!important;max-width:100%!important;min-width:0!important}
+ #content .overview-top-grid .overview-deadline-column .preview-detail{width:100%!important;overflow-wrap:anywhere!important}
+ #content .overview-top-grid .overview-deadline-column .preview-detail strong{display:block!important;overflow-wrap:anywhere!important;line-height:1.4!important}
+ #content .overview-top-grid .overview-deadline-column .preview-deadlines:has(.preview-deadline:nth-child(2)){padding-bottom:12px!important}
+}
