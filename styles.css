@@ -1003,3 +1003,14 @@ html[data-theme="dark"] .progress-chart-track{background:#57445f!important}
 html[data-theme="dark"] .progress-chart-fill{background:#b38bd1!important}
 html[data-theme="dark"] .component-track{background:#d9cde2!important}
 html[data-theme="dark"] .component-track>span{background:#9d79b9!important}
+
+/* Default typography while the optional font playground is disabled.
+   Keep editorial Georgia headings and other interface typography unchanged. */
+#content .spot-section .inline-course-panel .spot-table th,
+#content .spot-section .inline-course-panel .spot-table td,
+#content .deadlines-table-wrap .spot-table tbody td.deadline-assessment-cell,
+#content .deadlines-table-wrap .spot-table tbody td.deadline-date-cell,
+#content .overview-results-table tbody td:nth-child(2),
+#content .inline-course-panel .course-facts span:nth-child(3){
+ font-family:"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif!important;
+}
