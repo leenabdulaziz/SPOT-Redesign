@@ -1282,3 +1282,6 @@ html[data-theme="dark"] .overview-profile-card .compact-profile-info strong{colo
 
 /* Keep Git tag and temporary copy confirmation lightweight. */
 .git-tag,.git-tag-wrap .git-tag{font-weight:400!important}
+
+/* Submission status labels should be regular-weight in both themes. */
+.submission-success,.submission-missing{font-weight:400!important}
