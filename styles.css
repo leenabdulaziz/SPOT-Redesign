@@ -1369,3 +1369,26 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
   #content .courses-search-row .filter{width:100%!important;min-width:0!important;white-space:nowrap!important;padding:10px 5px!important;text-align:center!important;font-size:clamp(11px,3.1vw,13px)!important}
   #content .courses-search-row .search{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;margin:0!important}
 }
+
+/* Mobile-only: keep month grid compact; show full assessment names in agenda below. */
+.spot-calendar-mobile-agenda{display:none}
+@media(max-width:767px){
+ #content .spot-calendar{padding:14px 11px!important}
+ #content .spot-calendar-header{gap:7px!important;margin-bottom:10px!important}
+ #content .spot-calendar-header h2.spot-calendar-month{font-size:clamp(17px,5vw,22px)!important;white-space:nowrap!important}
+ #content .spot-calendar-font-control{margin:0 0 12px!important;font-size:10px!important}
+ #content .spot-calendar-grid{gap:3px!important}
+ #content .spot-calendar-weekday{font-size:10px!important;padding:4px 0 6px!important}
+ #content .spot-calendar-grid .spot-calendar-day,#content .spot-calendar-grid .spot-calendar-blank{height:45px!important;min-height:45px!important;max-height:45px!important;min-width:0!important;padding:4px 1px!important;box-sizing:border-box!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-start!important;overflow:hidden!important;border-radius:7px!important}
+ #content .spot-calendar-grid .spot-calendar-number{font-size:12px!important;line-height:17px!important;margin:0!important;text-align:center!important}
+ #content .spot-calendar-grid .spot-calendar-event{display:block!important;width:6px!important;height:6px!important;min-width:6px!important;min-height:6px!important;max-width:6px!important;max-height:6px!important;flex:0 0 6px!important;padding:0!important;margin:3px 0 0!important;border:0!important;border-radius:50%!important;background:#b88ed1!important;overflow:hidden!important;font-size:0!important;line-height:0!important}
+ #content .spot-calendar-grid .spot-calendar-event strong,#content .spot-calendar-grid .spot-calendar-event span{display:none!important}
+ #content .spot-calendar-mobile-agenda{display:block!important;margin-top:18px!important;border-top:1px solid var(--border);padding-top:14px}
+ #content .spot-calendar-mobile-agenda h3{font-size:14px;margin:0 0 10px;font-weight:650}
+ #content .spot-calendar-mobile-agenda-item{display:grid;grid-template-columns:54px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px}
+ #content .spot-calendar-mobile-agenda-date{color:var(--muted);font-size:11px;white-space:nowrap}
+ #content .spot-calendar-mobile-agenda-item div{min-width:0;overflow-wrap:anywhere}
+ #content .spot-calendar-mobile-agenda-item strong{display:block;font-size:11px;margin-bottom:3px}
+ #content .spot-calendar-mobile-agenda-item div span{display:block;color:var(--muted);line-height:1.45}
+ #content .spot-calendar-mobile-agenda p{font-size:12px;color:var(--muted)}
+}
