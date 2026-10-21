@@ -1145,3 +1145,15 @@ html[data-theme="dark"] .overview-top-grid .compact-academic-picker .spot-course
  .overview-top-grid .overview-deadline-column .deadline-preview{display:block!important;flex:none!important}
  .overview-top-grid .overview-deadline-column .preview-deadlines{height:224px!important;max-height:224px!important;overflow-y:auto!important;flex:none!important}
 }
+
+/* Collapsible course list in the overview: compact by default, full module links on demand. */
+.overview-top-grid .overview-academic-column .compact-academic-picker{flex:0 0 auto!important}
+.overview-top-grid .spot-course-strip.overview-course-accordion{display:block!important;width:100%!important;max-width:100%!important}
+.overview-course-toggle{display:flex;align-items:center;gap:14px;width:100%;border:0;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:7px 0}
+.overview-course-toggle>span:first-child{font-weight:700;color:var(--muted,#93879b)}
+.overview-course-count{margin-left:auto;font-size:13px;color:var(--muted,#93879b)}
+.overview-course-chevron{font-size:20px;color:var(--accent,#b995d2);line-height:1}
+.overview-top-grid .overview-course-accordion .semester-clusters[hidden]{display:none!important}
+.overview-top-grid .overview-course-accordion .semester-clusters:not([hidden]){display:flex!important;width:100%!important;margin-top:12px;padding-top:12px;border-top:1px solid rgba(160,136,170,.18)}
+.overview-top-grid .overview-course-accordion .course-strip-preview{display:none!important}
+@media(min-width:1251px){.overview-top-grid{align-items:start!important}.overview-top-grid .overview-academic-column .compact-academic-picker{flex:none!important}}
