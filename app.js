@@ -4,7 +4,7 @@ const data=window.SPOT_DEMO;
 const root=document.getElementById("content");
 const nav=document.getElementById("nav");
 const breadcrumb=document.getElementById("breadcrumb-current");
-const state={view:"overview",semester:"All",search:"",courseId:null,year:2026,deadlineMode:"list",calendarMonth:null,calendarFont:"avenir",overviewCoursesOpen:true};
+const state={view:"overview",semester:"All",search:"",courseId:null,year:2026,deadlineMode:"list",calendarMonth:null,calendarFont:"avenir",overviewCoursesOpen:window.matchMedia("(min-width: 768px)").matches};
 const labels={overview:"Overview",courses:"My courses",deadlines:"Deadlines",grades:"Grades & progress"};
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=s=>new Date(s+"T12:00:00");
