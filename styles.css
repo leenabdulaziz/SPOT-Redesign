@@ -1565,3 +1565,22 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
    font-size:10px!important;line-height:1.1!important;padding:4px 8px!important;margin:2px 0 0!important;
  }
 }
+
+/* Mobile-only collapsible upcoming deadlines; desktop continues to show the original section. */
+.mobile-deadlines-toggle{display:none}
+@media(max-width:767px){
+ #content .overview-deadline-column{background:transparent!important}
+ #content .overview-deadline-column .mobile-deadlines-toggle{
+  display:flex!important;width:100%!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;padding:15px 16px!important;border:1px solid var(--border)!important;
+  border-radius:13px!important;background:var(--paper)!important;color:inherit!important;
+  font:inherit!important;text-align:left!important;cursor:pointer!important;
+ }
+ #content .mobile-deadlines-toggle>span:first-child{font-size:16px!important;font-weight:650!important}
+ #content .mobile-deadlines-toggle-right{display:flex!important;gap:10px!important;align-items:center!important;font-size:11px!important;color:var(--muted)!important;white-space:nowrap!important}
+ #content .overview-deadlines-content{display:none!important}
+ #content .overview-deadlines-content.mobile-expanded{display:block!important;margin-top:10px!important}
+ #content .overview-deadlines-content .deadline-preview>.section-head,
+ #content .overview-deadlines-content .deadline-preview>.section-help{display:none!important}
+ #content .overview-deadlines-content .deadline-preview{margin:0!important}
+}
