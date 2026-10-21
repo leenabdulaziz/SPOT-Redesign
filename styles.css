@@ -1305,3 +1305,13 @@ html[data-theme="dark"] .overview-profile-card .compact-profile-info strong{colo
 html[data-theme="dark"] .course-hub-layout h2,html[data-theme="dark"] .course-hub-facts strong{color:#f0e6f6}
 html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-facts small,html[data-theme="dark"] .course-hub-note{color:#c7b7d0}
 @media(max-width:760px){.course-hub-layout{grid-template-columns:1fr}.course-hub-facts{grid-template-columns:1fr 1fr}}
+
+/* Additive module description and resource links beneath existing My Courses content. */
+.course-hub-extras{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(240px,1fr);gap:18px;margin-top:22px}
+.course-hub-extras .card{min-width:0}
+.course-hub-extras h2{margin:0 0 14px}
+.course-hub-extras p{font-size:14px;line-height:1.7;margin:0;color:var(--muted,#82768a)}
+.course-hub-extras a{display:block;margin:11px 0;color:#9a71bd;text-decoration:none;font-size:14px}
+.course-hub-extras a:hover{text-decoration:underline}
+.course-hub-extras .course-hub-note{font-size:12px;margin-top:16px}
+@media(max-width:760px){.course-hub-extras{grid-template-columns:1fr}}
