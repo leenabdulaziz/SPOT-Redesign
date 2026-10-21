@@ -1257,3 +1257,10 @@ html[data-theme="dark"] #content .inline-course-two-line .course-fact small{colo
 html[data-theme="dark"] #content .inline-course-two-line .course-fact strong{color:#eee5f3!important}
 @media(max-width:950px){#content .inline-course-two-line .course-facts{grid-template-columns:repeat(3,minmax(0,1fr))!important;row-gap:18px!important}#content .inline-course-two-line .course-fact:nth-child(4){padding-left:0!important;border-left:0!important}}
 @media(max-width:560px){#content .inline-course-two-line .inline-course-top{padding:25px 21px 22px!important}#content .inline-course-two-line .course-facts{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:17px!important}#content .inline-course-two-line .course-fact{padding:0 11px!important}#content .inline-course-two-line .course-fact:nth-child(odd){padding-left:0!important;border-left:0!important}#content .inline-course-two-line .course-fact:nth-child(4){padding-left:11px!important;border-left:1px solid rgba(158,129,174,.5)!important}#content .inline-course-two-line .course-heading-centered h3{font-size:27px!important}}
+
+/* Centered version of design 05: title and all fact labels/values. */
+#content .inline-course-two-line .course-heading-centered,#content .inline-course-two-line .course-detail-code{ text-align:center!important }
+#content .inline-course-two-line .course-heading-centered h3{ text-align:center!important;margin:0 auto 25px!important;max-width:100%!important }
+#content .inline-course-two-line .course-facts{ text-align:center!important }
+#content .inline-course-two-line .course-fact{ align-items:center!important;text-align:center!important;justify-content:flex-start!important }
+#content .inline-course-two-line .course-fact small,#content .inline-course-two-line .course-fact strong{ text-align:center!important;width:100%!important }
