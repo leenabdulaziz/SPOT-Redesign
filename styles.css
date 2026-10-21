@@ -1169,3 +1169,14 @@ html[data-theme="dark"] .weighting-item .weighting-due{color:#c7b8d2!important}
 html[data-theme="dark"] .weighting-item .weight-track{background:#4a3a55!important}
 html[data-theme="dark"] .weighting-item .weight-track>div{background:#b998d3!important}
 html[data-theme="dark"] .weighting-item .assessment-soon-tag{color:#f2d8a9!important}
+
+/* Overview columns share one grid row: both bottoms align regardless of module count.
+   Deadline entries scroll within the available space instead of enlarging the page. */
+@media(min-width:901px){
+ .overview-top-grid{align-items:stretch!important}
+ .overview-top-grid .overview-academic-column{display:flex!important;flex-direction:column!important;min-height:0!important}
+ .overview-top-grid .overview-academic-column .compact-academic-picker{flex:1 1 auto!important}
+ .overview-top-grid .overview-deadline-column{display:flex!important;flex-direction:column!important;min-height:0!important;overflow:hidden!important}
+ .overview-top-grid .overview-deadline-column .deadline-preview{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important}
+ .overview-top-grid .overview-deadline-column .preview-deadlines{height:0!important;min-height:0!important;max-height:none!important;flex:1 1 auto!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+}
