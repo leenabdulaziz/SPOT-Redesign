@@ -1180,3 +1180,21 @@ html[data-theme="dark"] .weighting-item .assessment-soon-tag{color:#f2d8a9!impor
  .overview-top-grid .overview-deadline-column .deadline-preview{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important}
  .overview-top-grid .overview-deadline-column .preview-deadlines{height:0!important;min-height:0!important;max-height:none!important;flex:1 1 auto!important;overflow-y:auto!important;overscroll-behavior:contain!important}
 }
+
+/* Recent updates: quiet, compact overview activity feed. */
+.spot-recent-updates{border:1px solid var(--border,#e9e1ed);border-radius:15px;background:var(--card,#fff);padding:19px 23px;margin:22px 0 28px}
+.spot-recent-heading{display:flex;align-items:flex-start;gap:12px}
+.spot-recent-heading .section-title{margin:0;font-size:22px}
+.spot-recent-heading .section-help{margin:5px 0 0}
+.spot-recent-bell{font-size:22px;color:#84639b;line-height:1.2}
+.spot-recent-list{margin-top:14px}
+.spot-recent-item{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid rgba(142,116,155,.15)}
+.spot-recent-item strong{font-size:14px;color:var(--text,#352b40)}
+.spot-recent-item p{font-size:13px;margin:4px 0;color:var(--muted,#82768b)}
+.spot-recent-item small{font-size:11px;color:var(--muted,#82768b)}
+.spot-recent-dot{width:8px;height:8px;flex:none;border-radius:50%;background:#9b79b2;margin-top:7px}
+.spot-recent-empty{margin:15px 0 0;color:var(--muted,#82768b)}
+html[data-theme="dark"] .spot-recent-updates{background:#292330;border-color:#4a3c52}
+html[data-theme="dark"] .spot-recent-item strong{color:#f2eaf5}
+html[data-theme="dark"] .spot-recent-item p,html[data-theme="dark"] .spot-recent-item small,html[data-theme="dark"] .spot-recent-empty{color:#bfb1c7}
+html[data-theme="dark"] .spot-recent-bell{color:#d1b0e6}
