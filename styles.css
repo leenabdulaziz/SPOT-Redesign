@@ -1494,3 +1494,30 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
  #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) .overview-course-name{font-size:13px!important}
  #content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td:nth-child(2),#content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td:nth-child(4){font-size:14px!important}
 }
+
+/* Mobile deadline preview: vertical scrolling, one card-height viewport; desktop unchanged. */
+@media(max-width:767px){
+ #content .overview-top-grid .overview-deadline-column .preview-deadlines{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;height:170px!important;min-height:0!important;max-height:170px!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  scroll-snap-type:y mandatory!important;scroll-padding-top:0!important;
+  padding:0!important;gap:9px!important;box-sizing:border-box!important;
+  overscroll-behavior-y:contain!important;-webkit-overflow-scrolling:touch!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-deadline{
+  flex:0 0 170px!important;width:100%!important;min-width:0!important;
+  height:170px!important;min-height:170px!important;max-height:170px!important;
+  box-sizing:border-box!important;scroll-snap-align:start!important;
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;overflow:hidden!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-detail{
+  min-width:0!important;width:100%!important;overflow:hidden!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-detail strong{
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;overflow:hidden!important;
+  overflow-wrap:anywhere!important;
+ }
+}
