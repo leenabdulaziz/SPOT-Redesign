@@ -1673,3 +1673,26 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
   border-radius:10px!important;
  }
 }
+
+/* Desktop: round the actual deadline panel and its scroll viewport, not just the outer wrapper. */
+@media(min-width:768px){
+ #content .overview-top-grid .overview-deadline-column{
+  border-radius:18px!important;overflow:hidden!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content{
+  border-radius:18px!important;overflow:hidden!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .deadline-preview{
+  border-radius:18px!important;overflow:hidden!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-deadlines{
+  border-radius:16px!important;overflow-y:auto!important;overflow-x:hidden!important;
+  clip-path:inset(0 round 16px)!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-deadline:first-child{
+  border-radius:15px 15px 0 0!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .preview-deadline:last-child{
+  border-radius:0 0 15px 15px!important;
+ }
+}
