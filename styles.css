@@ -1134,3 +1134,14 @@ html[data-theme="dark"] .overview-top-grid .compact-academic-picker .spot-course
  .overview-top-grid .overview-deadline-column .deadline-preview{display:block!important;flex:none!important}
 }
 .overview-top-grid .overview-deadline-column .preview-deadlines{max-height:224px!important;overflow-y:auto!important;overscroll-behavior:contain!important}
+
+/* Equal-height overview columns: keep the deadline viewport independently scrollable.
+   The academic card fills only the remaining height, even as module counts vary. */
+@media(min-width:1251px){
+ .overview-top-grid{align-items:stretch!important}
+ .overview-top-grid .overview-academic-column{display:flex!important;flex-direction:column!important;min-height:0!important}
+ .overview-top-grid .overview-academic-column .compact-academic-picker{flex:1 1 auto!important}
+ .overview-top-grid .overview-deadline-column{display:block!important;min-height:0!important}
+ .overview-top-grid .overview-deadline-column .deadline-preview{display:block!important;flex:none!important}
+ .overview-top-grid .overview-deadline-column .preview-deadlines{height:224px!important;max-height:224px!important;overflow-y:auto!important;flex:none!important}
+}
