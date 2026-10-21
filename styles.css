@@ -1600,3 +1600,35 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
  }
  #content .overview-deadline-column .mobile-deadlines-toggle{border-radius:16px!important}
 }
+
+/* Phone-only: align both accordion counts and chevrons on the same right-hand grid. */
+@media(max-width:767px){
+ #content .overview-course-toggle,
+ #content .overview-deadline-column .mobile-deadlines-toggle{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 110px 18px!important;
+  align-items:center!important;column-gap:10px!important;
+ }
+ #content .overview-course-toggle>span:first-child,
+ #content .overview-deadline-column .mobile-deadlines-toggle>span:first-child{
+  min-width:0!important;
+ }
+ #content .overview-course-toggle .overview-course-count{
+  grid-column:2!important;margin:0!important;text-align:right!important;
+  font-size:12px!important;font-weight:400!important;white-space:nowrap!important;
+ }
+ #content .overview-course-toggle .overview-course-chevron{
+  grid-column:3!important;margin:0!important;text-align:center!important;
+  font-size:17px!important;line-height:1!important;
+ }
+ #content .overview-deadline-column .mobile-deadlines-toggle-right{
+  display:contents!important;
+ }
+ #content .overview-deadline-column .mobile-deadlines-toggle-right{
+  font-size:12px!important;font-weight:400!important;
+ }
+ #content .overview-deadline-column .mobile-deadlines-toggle-right{white-space:nowrap!important}
+ #content .overview-deadline-column .mobile-deadlines-toggle-right>span{
+  grid-column:3!important;text-align:center!important;
+  font-size:17px!important;line-height:1!important;
+ }
+}
