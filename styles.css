@@ -1780,3 +1780,11 @@ html[data-theme="dark"] #content .spot-section .overview-results-table .total-ro
   white-space:nowrap!important;text-decoration:none!important;
  }
 }
+
+/* Align mobile View all vertically with the header label and chevron. */
+@media(max-width:767px){
+ #content .overview-top-grid .overview-deadline-column button.mobile-deadlines-view-all{
+  top:27px!important;
+  transform:translateY(-50%)!important;
+ }
+}
