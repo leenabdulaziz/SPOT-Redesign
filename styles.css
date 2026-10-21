@@ -1217,3 +1217,27 @@ html[data-theme="dark"] .spot-recent-mini-bell{color:#c6a2df}
 html[data-theme="dark"] .spot-recent-count{color:#e0c2f2;background:#41324e}
 html[data-theme="dark"] .spot-recent-compact-item strong{color:#eee5f2}
 html[data-theme="dark"] .spot-recent-compact-body,html[data-theme="dark"] .spot-recent-compact-item small{color:#bfb2c7}
+
+/* Header-only notifications: small bell, floating popover, zero overview footprint. */
+#spot-notification-holder{position:relative;display:flex;align-items:center;flex:none}
+.spot-notification{position:relative;display:block}
+.spot-notification>summary{list-style:none;position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;cursor:pointer;color:#9272a7}
+.spot-notification>summary::-webkit-details-marker{display:none}
+.spot-notification>summary:hover{background:rgba(155,119,179,.12)}
+.spot-notification>summary svg{width:20px;height:20px}
+.spot-notification-dot{position:absolute;top:5px;right:5px;width:8px;height:8px;border-radius:50%;background:#aa75cb;box-shadow:0 0 0 2px var(--card,#fff)}
+.spot-notification-popover{position:absolute;z-index:999;top:calc(100% + 9px);right:0;width:min(320px,calc(100vw - 32px));padding:15px 16px;border:1px solid #dfd3e7;border-radius:13px;background:#fff;box-shadow:0 12px 34px rgba(36,21,46,.15);color:#392c43}
+.spot-notification-title{display:block;font-size:14px;margin-bottom:9px}
+.spot-notification-item{display:flex;flex-direction:column;gap:5px;border-top:1px solid #eee7f1;padding:11px 0 2px;font-size:12px;line-height:1.5}
+.spot-notification-item strong{color:#513762}
+.spot-notification-item span{color:#65596e}
+.spot-notification-item small{color:#82748c;font-size:10px}
+.spot-notification-popover p{font-size:12px;color:#65596e;margin:0}
+html[data-theme="dark"] .spot-notification>summary{color:#d2b0e7}
+html[data-theme="dark"] .spot-notification>summary:hover{background:#41334a}
+html[data-theme="dark"] .spot-notification-dot{box-shadow:0 0 0 2px #292330}
+html[data-theme="dark"] .spot-notification-popover{background:#2b2431;border-color:#55445f;box-shadow:0 14px 34px rgba(0,0,0,.3);color:#f0e7f5}
+html[data-theme="dark"] .spot-notification-item{border-color:#4b3c54}
+html[data-theme="dark"] .spot-notification-item strong{color:#ead5f5}
+html[data-theme="dark"] .spot-notification-item span,html[data-theme="dark"] .spot-notification-popover p{color:#d0c2d8}
+html[data-theme="dark"] .spot-notification-item small{color:#b5a4be}
