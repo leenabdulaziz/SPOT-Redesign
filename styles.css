@@ -1318,3 +1318,19 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
 
 /* Single module description spans the available content width. */
 .course-hub-extras{grid-template-columns:minmax(0,1fr)}
+
+/* Minimal table option: quieter course results, same content and interactions. */
+#content .overview-results-table{border-collapse:collapse;width:100%}
+#content .overview-results-table thead th{font-size:11px!important;letter-spacing:.035em;font-weight:600!important;text-transform:none;padding:15px 22px!important}
+#content .overview-results-table tbody tr:not(.semester-divider-row):not(.total-row) td{padding:17px 22px!important;vertical-align:middle;border-bottom:1px solid rgba(145,122,156,.16)!important}
+#content .overview-results-table .semester-divider-row td{padding:12px 22px!important;background:rgba(142,109,161,.07)!important}
+#content .overview-results-table .semester-divider-row span{font-size:11px!important;letter-spacing:.08em;font-weight:650!important}
+#content .overview-results-table .overview-course-name{font-size:12px!important;margin-top:3px!important}
+#content .overview-results-table .table-course-link{font-size:13px!important}
+#content .overview-results-table .split-cell{max-width:310px!important;gap:5px!important}
+#content .overview-results-table .split-parts{font-size:12px!important}
+#content .overview-results-table .split-track{height:6px!important;border-radius:10px!important}
+#content .overview-results-table .split-results{font-size:11px!important;gap:13px!important}
+#content .overview-results-table .released-mark{font-size:15px!important;font-weight:600!important}
+#content .overview-results-table td:last-child,#content .overview-results-table th:last-child{text-align:center!important}
+@media(max-width:680px){#content .overview-results-table thead th,#content .overview-results-table tbody tr:not(.semester-divider-row) td{padding-left:12px!important;padding-right:12px!important}}
