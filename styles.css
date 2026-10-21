@@ -1042,3 +1042,26 @@ html[data-theme="dark"] .spot-calendar-day.has-deadline .spot-calendar-number{co
 html[data-theme="dark"] .spot-calendar-dot{background:#c7a0e3}
 html[data-theme="dark"] .spot-calendar-detail strong{color:#d1afea}
 @media(max-width:700px){.spot-calendar{padding:12px!important}.spot-calendar-day,.spot-calendar-blank{min-height:40px!important;height:40px!important}.spot-calendar-detail{flex-direction:column;gap:4px}.spot-calendar-header h2{min-width:0!important}}
+
+/* Refined full-month calendar: quiet empty days, events visible in-place.
+   Rows grow only when assessments need space. */
+.spot-calendar{padding:22px 24px!important}
+.spot-calendar-header{margin-bottom:14px!important}
+.spot-calendar-grid{gap:5px!important;align-items:stretch}
+.spot-calendar-weekday{padding:7px 0 10px!important}
+.spot-calendar-day,.spot-calendar-blank{height:auto!important;min-height:70px!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:0!important;padding:9px!important;border:1px solid #eee8ef!important;border-radius:9px!important;background:#fff!important;box-shadow:none!important;cursor:default!important}
+.spot-calendar-blank{border-color:transparent!important;background:transparent!important}
+.spot-calendar-day:hover{background:#fff!important}
+.spot-calendar-day.has-deadline,.spot-calendar-day.has-deadline:hover{background:#fcf9fe!important;border-color:#e7d9ed!important}
+.spot-calendar-number{display:block!important;align-self:flex-start!important;font-size:12px!important;line-height:1.3!important;font-weight:500!important;color:#898090!important;margin:0 0 6px!important}
+.spot-calendar-day.has-deadline .spot-calendar-number{color:#6d4a86!important;font-weight:700!important}
+.spot-calendar-event{display:block!important;background:#f0e6f6!important;border-left:2px solid #a47abf!important;border-radius:5px!important;color:#5b3c73!important;padding:6px 7px!important;margin:3px 0!important;font-size:10px!important;line-height:1.35!important;overflow-wrap:anywhere}
+.spot-calendar-event strong{display:block!important;font-size:10px!important;font-weight:700!important;margin-bottom:2px}
+.spot-calendar-event span{display:block!important}
+html[data-theme="dark"] .spot-calendar-day,html[data-theme="dark"] .spot-calendar-day:hover{background:#2d2636!important;border-color:#493b53!important}
+html[data-theme="dark"] .spot-calendar-blank{background:transparent!important;border-color:transparent!important}
+html[data-theme="dark"] .spot-calendar-day.has-deadline,html[data-theme="dark"] .spot-calendar-day.has-deadline:hover{background:#382c43!important;border-color:#675077!important}
+html[data-theme="dark"] .spot-calendar-number{color:#b9aac4!important}
+html[data-theme="dark"] .spot-calendar-day.has-deadline .spot-calendar-number{color:#dfc6ef!important}
+html[data-theme="dark"] .spot-calendar-event{background:#4b395b!important;border-left-color:#c09adb!important;color:#f0e4f7!important}
+@media(max-width:700px){.spot-calendar{padding:10px!important}.spot-calendar-grid{gap:3px!important}.spot-calendar-day,.spot-calendar-blank{min-height:52px!important;padding:5px!important;border-radius:6px!important}.spot-calendar-number{font-size:11px!important;margin-bottom:3px!important}.spot-calendar-event{padding:4px!important;font-size:9px!important;margin:2px 0!important}.spot-calendar-event strong{font-size:9px!important}.spot-calendar-event span{display:block!important;font-size:9px!important;line-height:1.25!important}}
