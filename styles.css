@@ -1270,3 +1270,8 @@ html[data-theme="dark"] #content .inline-course-two-line .course-fact strong{col
 #content .inline-course-two-line .course-fact,#content .inline-course-two-line .course-fact:nth-child(odd),#content .inline-course-two-line .course-fact:nth-child(4){padding:0 22px!important;border-left:0!important;align-items:center!important;text-align:center!important}
 #content .inline-course-two-line .course-fact + .course-fact{border-left:1px solid rgba(158,129,174,.5)!important}
 @media(max-width:560px){#content .inline-course-two-line .course-facts{max-width:330px!important}#content .inline-course-two-line .course-fact{padding:0 12px!important}}
+
+/* Fix: the earlier full-width grid and margin:0 override displaced the two facts. */
+#content .inline-course-two-line .course-heading-centered .course-facts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:min(100%,440px)!important;max-width:440px!important;margin:0 auto!important;justify-content:center!important;justify-items:stretch!important;align-items:center!important}
+#content .inline-course-two-line .course-heading-centered .course-fact{box-sizing:border-box!important;min-width:0!important;padding:0 20px!important;border-left:0!important;align-items:center!important}
+#content .inline-course-two-line .course-heading-centered .course-fact:nth-child(2){border-left:1px solid rgba(158,129,174,.5)!important}
