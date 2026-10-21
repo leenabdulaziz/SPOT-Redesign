@@ -1584,3 +1584,19 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
  #content .overview-deadlines-content .deadline-preview>.section-help{display:none!important}
  #content .overview-deadlines-content .deadline-preview{margin:0!important}
 }
+
+/* Rounded Upcoming Deadlines panel on both desktop and mobile, including dark mode. */
+#content .overview-deadline-column .deadline-preview{
+ border-radius:18px!important;
+ overflow:hidden!important;
+}
+#content .overview-deadline-column .deadline-preview .preview-deadlines{
+ border-radius:14px!important;
+}
+@media(max-width:767px){
+ #content .overview-deadline-column .overview-deadlines-content.mobile-expanded .deadline-preview{
+  border-radius:16px!important;
+  overflow:hidden!important;
+ }
+ #content .overview-deadline-column .mobile-deadlines-toggle{border-radius:16px!important}
+}
