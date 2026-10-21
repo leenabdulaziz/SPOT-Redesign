@@ -1762,3 +1762,21 @@ html[data-theme="dark"] #content .spot-section .overview-results-table .total-ro
   font-size:13px!important;line-height:1.4!important;
  }
 }
+
+/* Mobile: View all is a tiny text link beside the accordion chevron, not a button pill. */
+@media(max-width:767px){
+ #content .overview-top-grid .overview-deadline-column button.mobile-deadlines-view-all{
+  appearance:none!important;-webkit-appearance:none!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  position:absolute!important;top:50px!important;right:42px!important;
+  transform:translateY(-50%)!important;
+  width:auto!important;min-width:0!important;height:auto!important;min-height:0!important;
+  max-width:max-content!important;
+  margin:0!important;padding:0!important;
+  background:none!important;background-color:transparent!important;background-image:none!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;outline-offset:3px!important;
+  color:#b995d3!important;font-family:inherit!important;font-size:12px!important;
+  font-weight:650!important;line-height:1.2!important;letter-spacing:0!important;
+  white-space:nowrap!important;text-decoration:none!important;
+ }
+}
