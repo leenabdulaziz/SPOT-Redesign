@@ -1157,3 +1157,15 @@ html[data-theme="dark"] .overview-top-grid .compact-academic-picker .spot-course
 .overview-top-grid .overview-course-accordion .semester-clusters:not([hidden]){display:flex!important;width:100%!important;margin-top:12px;padding-top:12px;border-top:1px solid rgba(160,136,170,.18)}
 .overview-top-grid .overview-course-accordion .course-strip-preview{display:none!important}
 @media(min-width:1251px){.overview-top-grid{align-items:start!important}.overview-top-grid .overview-academic-column .compact-academic-picker{flex:none!important}}
+
+/* Dark mode contrast: deadline course names and assessment weighting cards. */
+html[data-theme="dark"] .deadlines-table-wrap .deadline-module-name .table-course-link,
+html[data-theme="dark"] .deadlines-table-wrap .deadline-module-name .table-course-link strong{color:#d8b6f1!important}
+html[data-theme="dark"] .deadlines-table-wrap .deadline-module-name>span{color:#c3b8cc!important}
+html[data-theme="dark"] .weighting-item .weighting-item-heading span{color:#e5dce9!important}
+html[data-theme="dark"] .weighting-item>strong{color:#d7b6ed!important}
+html[data-theme="dark"] .weighting-item>strong small{color:#c3b6cc!important}
+html[data-theme="dark"] .weighting-item .weighting-due{color:#c7b8d2!important}
+html[data-theme="dark"] .weighting-item .weight-track{background:#4a3a55!important}
+html[data-theme="dark"] .weighting-item .weight-track>div{background:#b998d3!important}
+html[data-theme="dark"] .weighting-item .assessment-soon-tag{color:#f2d8a9!important}
