@@ -1122,5 +1122,15 @@ html[data-theme="dark"] .overview-top-grid .compact-academic-picker .spot-course
  .overview-top-grid .overview-academic-column .compact-academic-picker{flex:1 1 auto!important}
  .overview-top-grid .overview-deadline-column{display:flex!important;flex-direction:column!important;min-height:0!important}
  .overview-top-grid .overview-deadline-column .deadline-preview{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;margin-top:0!important}
- .overview-top-grid .overview-deadline-column .preview-deadlines{flex:1 1 auto!important;max-height:none!important;min-height:0!important;overflow-y:visible!important}
+ .overview-top-grid .overview-deadline-column .preview-deadlines{flex:0 0 auto!important;max-height:224px!important;min-height:0!important;overflow-y:auto!important;overscroll-behavior:contain!important}
 }
+
+/* Keep deadline preview at two visible items, scroll for the third; don't stretch the academic card to deadline height. */
+@media(min-width:1251px){
+ .overview-top-grid{align-items:start!important}
+ .overview-top-grid .overview-academic-column{display:block!important}
+ .overview-top-grid .overview-academic-column .compact-academic-picker{flex:none!important}
+ .overview-top-grid .overview-deadline-column{display:block!important}
+ .overview-top-grid .overview-deadline-column .deadline-preview{display:block!important;flex:none!important}
+}
+.overview-top-grid .overview-deadline-column .preview-deadlines{max-height:224px!important;overflow-y:auto!important;overscroll-behavior:contain!important}
