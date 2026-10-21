@@ -1343,3 +1343,18 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
   #content .overview-deadline-column .preview-deadlines{display:block!important;height:auto!important;min-height:0!important;max-height:240px!important;overflow-y:auto!important;flex:none!important}
   #content .overview-deadline-column .preview-deadline{height:auto!important;min-height:0!important;padding-top:14px!important;padding-bottom:14px!important}
 }
+
+/* Mobile and tablet: override desktop equal-height flex layout at its actual 1050px breakpoint. */
+@media(max-width:1050px){
+  #content .overview-top-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-items:start!important}
+  #content .overview-top-grid .overview-deadline-column,
+  #content .overview-top-grid .overview-deadline-column .deadline-preview{display:block!important;flex:none!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important}
+  #content .overview-top-grid .overview-deadline-column .preview-deadlines{display:block!important;flex:none!important;height:auto!important;min-height:0!important;max-height:260px!important;overflow-y:auto!important}
+  #content .overview-top-grid .overview-deadline-column .preview-deadline{display:flex!important;flex:none!important;height:auto!important;min-height:0!important;justify-content:flex-start!important;align-items:flex-start!important;gap:7px!important;padding:13px 15px!important}
+  #content .overview-top-grid .overview-deadline-column .preview-date,
+  #content .overview-top-grid .overview-deadline-column .preview-detail,
+  #content .overview-top-grid .overview-deadline-column .days-pill{flex:0 0 auto!important;min-height:0!important}
+}
+@media(max-width:600px){
+  #content .overview-top-grid .overview-deadline-column .preview-deadline{flex-direction:column!important;align-items:stretch!important}
+}
