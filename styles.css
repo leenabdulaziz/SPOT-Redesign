@@ -1788,3 +1788,18 @@ html[data-theme="dark"] #content .spot-section .overview-results-table .total-ro
   transform:translateY(-50%)!important;
  }
 }
+
+/* Mobile: vertically center both accordion chevrons beside their labels. */
+@media(max-width:767px){
+ #content .overview-course-toggle .overview-course-chevron,
+ #content .overview-deadline-column .mobile-deadlines-toggle-right>span{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  align-self:center!important;justify-self:center!important;
+  height:20px!important;min-height:20px!important;
+  line-height:20px!important;vertical-align:middle!important;
+  transform:translateY(-2px)!important;
+ }
+ #content .overview-deadline-column .mobile-deadlines-toggle-right{
+  align-self:center!important;
+ }
+}
