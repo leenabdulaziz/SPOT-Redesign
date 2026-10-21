@@ -1315,3 +1315,6 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
 .course-hub-extras a:hover{text-decoration:underline}
 .course-hub-extras .course-hub-note{font-size:12px;margin-top:16px}
 @media(max-width:760px){.course-hub-extras{grid-template-columns:1fr}}
+
+/* Single module description spans the available content width. */
+.course-hub-extras{grid-template-columns:minmax(0,1fr)}
