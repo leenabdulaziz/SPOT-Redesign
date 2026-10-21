@@ -1803,3 +1803,25 @@ html[data-theme="dark"] #content .spot-section .overview-results-table .total-ro
   align-self:center!important;
  }
 }
+
+/* Mobile: draw chevrons geometrically instead of relying on low-sitting font glyphs. */
+@media(max-width:767px){
+ #content .overview-course-toggle .overview-course-chevron,
+ #content .overview-deadline-column .mobile-deadlines-toggle-right>span{
+  position:relative!important;display:inline-flex!important;align-items:center!important;
+  justify-content:center!important;align-self:center!important;justify-self:center!important;
+  width:18px!important;height:18px!important;min-height:18px!important;
+  font-size:0!important;line-height:0!important;transform:none!important;
+  color:transparent!important;
+ }
+ #content .overview-course-toggle .overview-course-chevron::after,
+ #content .overview-deadline-column .mobile-deadlines-toggle-right>span::after{
+  content:""!important;position:absolute!important;top:5px!important;left:5px!important;
+  width:8px!important;height:8px!important;border-right:2px solid #b995d3!important;
+  border-bottom:2px solid #b995d3!important;transform:rotate(45deg)!important;
+ }
+ #content .overview-course-toggle[aria-expanded="true"] .overview-course-chevron::after,
+ #content .overview-deadline-column .mobile-deadlines-toggle[aria-expanded="true"] .mobile-deadlines-toggle-right>span::after{
+  top:8px!important;transform:rotate(225deg)!important;
+ }
+}
