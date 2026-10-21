@@ -1334,3 +1334,12 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
 #content .overview-results-table .released-mark{font-size:15px!important;font-weight:600!important}
 #content .overview-results-table td:last-child,#content .overview-results-table th:last-child{text-align:center!important}
 @media(max-width:680px){#content .overview-results-table thead th,#content .overview-results-table tbody tr:not(.semester-divider-row) td{padding-left:12px!important;padding-right:12px!important}}
+
+/* Mobile-only: upcoming deadlines should size to their content, not stretch to match the academic column. */
+@media(max-width:767px){
+  #content .overview-top-grid{align-items:start!important}
+  #content .overview-deadline-column{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;flex:none!important}
+  #content .overview-deadline-column .deadline-preview{display:block!important;height:auto!important;min-height:0!important;max-height:none!important;flex:none!important}
+  #content .overview-deadline-column .preview-deadlines{display:block!important;height:auto!important;min-height:0!important;max-height:240px!important;overflow-y:auto!important;flex:none!important}
+  #content .overview-deadline-column .preview-deadline{height:auto!important;min-height:0!important;padding-top:14px!important;padding-bottom:14px!important}
+}
