@@ -1014,3 +1014,31 @@ html[data-theme="dark"] .component-track>span{background:#9d79b9!important}
 #content .inline-course-panel .course-facts span:nth-child(3){
  font-family:"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif!important;
 }
+
+/* Compact, quiet calendar — dates only until a day is selected. */
+.spot-calendar{padding:20px 24px!important}
+.spot-calendar-header{margin-bottom:12px!important}
+.spot-calendar-grid{gap:4px!important}
+.spot-calendar-weekday{padding:5px 0 9px!important}
+.spot-calendar-day,.spot-calendar-blank{min-height:48px!important;height:48px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:4px!important;border:1px solid transparent!important;border-radius:8px!important;background:transparent!important;box-shadow:none!important}
+.spot-calendar-day{cursor:pointer;font:inherit;color:var(--ink);transition:background .15s ease}
+.spot-calendar-day:hover{background:#f5f0f8!important}
+.spot-calendar-day.has-deadline{background:#f6effa!important}
+.spot-calendar-day.is-selected{background:#e9ddf1!important;border-color:#c7a9dc!important}
+.spot-calendar-number{margin:0!important;font-size:13px!important;color:inherit!important;line-height:1.2}
+.spot-calendar-day.has-deadline .spot-calendar-number{font-weight:750;color:#64447c!important}
+.spot-calendar-dot{height:5px;width:5px;border-radius:50%;background:#9770b2;flex-shrink:0}
+.spot-calendar-details{border-top:1px solid var(--border);margin-top:16px;padding-top:16px}
+.spot-calendar-details-heading{font:500 18px Georgia,serif;color:var(--ink);margin-bottom:10px}
+.spot-calendar-detail{display:flex;gap:12px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--border);font-size:13px;color:var(--ink)}
+.spot-calendar-detail:last-child{border-bottom:0}
+.spot-calendar-detail strong{color:#805a9a;min-width:90px}
+.spot-calendar-details p{color:var(--muted);font-size:13px;margin:0}
+html[data-theme="dark"] .spot-calendar-day{color:#e9e0ef!important}
+html[data-theme="dark"] .spot-calendar-day:hover{background:#372b42!important}
+html[data-theme="dark"] .spot-calendar-day.has-deadline{background:#42314f!important}
+html[data-theme="dark"] .spot-calendar-day.is-selected{background:#5c436e!important;border-color:#9c7db3!important}
+html[data-theme="dark"] .spot-calendar-day.has-deadline .spot-calendar-number{color:#f0ddfa!important}
+html[data-theme="dark"] .spot-calendar-dot{background:#c7a0e3}
+html[data-theme="dark"] .spot-calendar-detail strong{color:#d1afea}
+@media(max-width:700px){.spot-calendar{padding:12px!important}.spot-calendar-day,.spot-calendar-blank{min-height:40px!important;height:40px!important}.spot-calendar-detail{flex-direction:column;gap:4px}.spot-calendar-header h2{min-width:0!important}}
