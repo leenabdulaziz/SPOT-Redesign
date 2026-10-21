@@ -1358,3 +1358,6 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
 @media(max-width:600px){
   #content .overview-top-grid .overview-deadline-column .preview-deadline{flex-direction:column!important;align-items:stretch!important}
 }
+
+/* Hide overview deadline preview only on mobile while an overview course is expanded. */
+@media(max-width:767px){#content .overview-deadline-column.mobile-hide-when-course-open{display:none!important}}
