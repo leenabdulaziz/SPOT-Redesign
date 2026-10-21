@@ -974,3 +974,32 @@ html[data-theme="dark"] .spot-calendar-day.has-deadline{background:#382b44;borde
 html[data-theme="dark"] .spot-calendar-event{background:#554168;color:#f0e3f8}
 html[data-theme="dark"] .spot-calendar-number{color:#d6c5e2}
 @media(max-width:700px){.spot-calendar{padding:10px}.spot-calendar-grid{gap:3px}.spot-calendar-day,.spot-calendar-blank{min-height:62px;padding:4px}.spot-calendar-event{font-size:9px;padding:3px}.spot-calendar-event span{display:none}.spot-calendar-weekday{font-size:10px}.spot-calendar-header h2{font-size:20px}}
+
+/* Dark-mode contrast repairs for course assessment and grade dashboard. */
+html[data-theme="dark"] .component-summary h2,
+html[data-theme="dark"] .assessment-component-title h2,
+html[data-theme="dark"] .grade-compact-title h2,
+html[data-theme="dark"] .grade-module-breakdown h3,
+html[data-theme="dark"] .progress-target-panel h2,
+html[data-theme="dark"] .progress-panel h2,
+html[data-theme="dark"] .progress-panel h3{color:#f1e9f5!important}
+html[data-theme="dark"] .component-summary p,
+html[data-theme="dark"] .grade-compact-title p,
+html[data-theme="dark"] .grade-module-breakdown>p,
+html[data-theme="dark"] .progress-panel>p,
+html[data-theme="dark"] .progress-target-panel>div>p{color:#bdb0c8!important}
+html[data-theme="dark"] .component-stat span,
+html[data-theme="dark"] .component-stat small,
+html[data-theme="dark"] .grade-year-chip span{color:#c5b5d0!important}
+html[data-theme="dark"] .component-stat strong,
+html[data-theme="dark"] .grade-year-chip strong{color:#e5c6f5!important}
+html[data-theme="dark"] .grade-module-bar-name strong{color:#cda9ec!important}
+html[data-theme="dark"] .grade-module-bar-name span{color:#bcb0c7!important}
+html[data-theme="dark"] .grade-module-bar-row>b{color:#e0cce9!important}
+html[data-theme="dark"] .grade-compact-summary{border-color:#55465e!important}
+html[data-theme="dark"] .grade-delta.up{color:#7ed3aa!important}
+html[data-theme="dark"] .grade-delta.down{color:#e9a5b5!important}
+html[data-theme="dark"] .progress-chart-track{background:#57445f!important}
+html[data-theme="dark"] .progress-chart-fill{background:#b38bd1!important}
+html[data-theme="dark"] .component-track{background:#d9cde2!important}
+html[data-theme="dark"] .component-track>span{background:#9d79b9!important}
