@@ -1076,3 +1076,12 @@ html[data-theme="dark"] .spot-calendar-event{background:#4b395b!important;border
 .spot-calendar-font-helvetica{font-family:Helvetica,Arial,sans-serif!important}
 .spot-calendar-font-nunito{font-family:"Nunito Sans",Nunito,Arial,sans-serif!important;font-weight:300!important}
 .spot-calendar-font-system{font-family:system-ui,-apple-system,sans-serif!important}
+
+/* My courses: compact module and credit counters */
+.course-stats{display:flex;gap:0;width:max-content;max-width:100%;margin:0 0 20px;border:1px solid var(--border);border-radius:12px;background:var(--paper);overflow:hidden}
+.course-stat{display:flex;align-items:center;gap:11px;min-width:155px;padding:12px 17px}
+.course-stat+.course-stat{border-left:1px solid var(--border)}
+.course-stat-icon{font-size:23px;line-height:1;color:#8b68a8}
+.course-stat strong{display:block;color:var(--ink);font-size:20px;line-height:1.15;font-weight:700}
+.course-stat small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+@media(max-width:480px){.course-stats{width:100%}.course-stat{flex:1;min-width:0;padding:11px 12px;gap:8px}.course-stat-icon{font-size:19px}}
