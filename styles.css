@@ -1705,3 +1705,20 @@ html[data-theme="dark"] .course-hub-main>p,html[data-theme="dark"] .course-hub-f
  .topbar .breadcrumb #breadcrumb-current{display:inline-block!important;font-size:15px!important;line-height:1.3!important;font-weight:650!important;white-space:nowrap!important}
  .topbar .top-left{min-width:0!important;gap:10px!important}
 }
+
+/* Mac/desktop only: inset the Upcoming Deadlines heading from the rounded panel edges. */
+@media(min-width:768px){
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content .deadline-preview{
+  box-sizing:border-box!important;
+  padding:20px 22px 18px!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content .deadline-preview .section-head{
+  margin:0 0 8px!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content .deadline-preview .section-title{
+  margin:0!important;
+ }
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content .deadline-preview .section-help{
+  margin:0 0 13px!important;
+ }
+}
