@@ -1101,3 +1101,26 @@ html[data-theme="dark"] .spot-calendar-event{background:#4b395b!important;border
 .course-stat-icon{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;flex-shrink:0}
 .course-stat-icon svg{display:block;width:24px;height:24px}
 @media(max-width:700px){.compact-academic-picker{padding:12px!important}.compact-academic-picker .spot-course-strip{flex-wrap:wrap!important;gap:7px!important}.compact-academic-picker .spot-course-strip>.strip-label{flex:0 0 100%!important;margin:0!important}.compact-academic-picker .spot-course-strip .semester-clusters{width:100%!important;flex:1 1 100%!important}.compact-academic-picker .spot-course-strip .course-semester-cluster{grid-template-columns:84px minmax(0,1fr)!important;gap:5px!important}.compact-academic-picker .spot-course-strip .course-semester-tabs .course-tab{padding:6px!important;font-size:10px!important}}
+
+/* Overview option 02: minimal course links, scalable to any module count. */
+.overview-top-grid .compact-academic-picker .spot-course-strip .course-semester-tabs{display:flex!important;flex-wrap:wrap!important;gap:6px 17px!important;align-items:baseline!important;min-width:0!important}
+.overview-top-grid .compact-academic-picker .spot-course-strip .course-tab.course-code-link,
+html[data-theme="dark"] .overview-top-grid .compact-academic-picker .spot-course-strip .course-tab.course-code-link{appearance:none!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:3px 0!important;margin:0!important;min-height:0!important;line-height:1.5!important;transform:none!important;font-size:12px!important;font-weight:650!important;white-space:nowrap!important;cursor:pointer!important;color:#76538d!important}
+.overview-top-grid .compact-academic-picker .spot-course-strip .course-tab.course-code-link:hover,
+.overview-top-grid .compact-academic-picker .spot-course-strip .course-tab.course-code-link:focus-visible{color:#3c2652!important;text-decoration:underline!important;text-underline-offset:4px!important}
+.overview-top-grid .compact-academic-picker .spot-course-strip .course-tab.course-code-link.selected{text-decoration:underline!important;text-decoration-thickness:2px!important;text-underline-offset:4px!important}
+html[data-theme="dark"] .overview-top-grid .compact-academic-picker .spot-course-strip .course-tab.course-code-link{color:#d5b5e9!important}
+html[data-theme="dark"] .overview-top-grid .compact-academic-picker .spot-course-strip .course-tab.course-code-link:hover,
+html[data-theme="dark"] .overview-top-grid .compact-academic-picker .spot-course-strip .course-tab.course-code-link:focus-visible{color:#f1dcfc!important}
+.overview-top-grid .compact-academic-picker .spot-course-strip .course-semester-cluster{grid-template-columns:92px minmax(0,1fr)!important;align-items:baseline!important}
+@media(max-width:700px){.overview-top-grid .compact-academic-picker .spot-course-strip .course-semester-cluster{grid-template-columns:1fr!important}.overview-top-grid .compact-academic-picker .spot-course-strip .course-semester-tabs{gap:5px 14px!important}}
+
+/* Align the bottoms of the two overview columns without fixed student-specific heights. */
+@media(min-width:1251px){
+ .overview-top-grid{align-items:stretch!important}
+ .overview-top-grid .overview-academic-column{display:flex!important;flex-direction:column!important;min-height:0!important}
+ .overview-top-grid .overview-academic-column .compact-academic-picker{flex:1 1 auto!important}
+ .overview-top-grid .overview-deadline-column{display:flex!important;flex-direction:column!important;min-height:0!important}
+ .overview-top-grid .overview-deadline-column .deadline-preview{display:flex!important;flex-direction:column!important;flex:1 1 auto!important;min-height:0!important;margin-top:0!important}
+ .overview-top-grid .overview-deadline-column .preview-deadlines{flex:1 1 auto!important;max-height:none!important;min-height:0!important;overflow-y:visible!important}
+}
