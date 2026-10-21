@@ -1279,3 +1279,6 @@ html[data-theme="dark"] #content .inline-course-two-line .course-fact strong{col
 /* Keep programme and year legible on the overview card in dark mode. */
 html[data-theme="dark"] .overview-profile-card .compact-profile-info span{color:#d4c4df!important;opacity:1!important}
 html[data-theme="dark"] .overview-profile-card .compact-profile-info strong{color:#f3eaf8!important}
+
+/* Keep Git tag and temporary copy confirmation lightweight. */
+.git-tag,.git-tag-wrap .git-tag{font-weight:400!important}
