@@ -1963,4 +1963,4 @@ html[data-theme="dark"] .spot-table .assessment-deadline-value{text-decoration-c
 .spot-table .assessment-grade-max small{font-weight:500!important}
 
 /* Grade label only: semibold 'out of'. */
-.spot-table .assessment-grade-max small{font-weight:700!important}
+.spot-table .assessment-grade-max small{font-weight:900!important}
