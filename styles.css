@@ -1958,3 +1958,6 @@ html[data-theme="dark"] .spot-table .assessment-deadline-value{text-decoration-c
 .spot-table .assessment-grade-max strong,
 .spot-table .assessment-grade-display .assessment-grade-ring,
 .spot-table .assessment-grade-display .assessment-grade-ring>span{font-weight:400!important}
+
+/* Slightly emphasize only the 'out of' grade label; leave all other values unchanged. */
+.spot-table .assessment-grade-max small{font-weight:500!important}
