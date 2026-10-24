@@ -1949,3 +1949,12 @@ html[data-theme="dark"] .spot-table .assessment-deadline-value{text-decoration-c
 .spot-table .assessment-grade-max small,
 .spot-table .assessment-grade-max strong{font-weight:600!important}
 .spot-table .assessment-deadline-value{text-decoration:none!important}
+
+/* Keep all coursework table values regular weight, including grade labels. */
+.spot-table .assessment-weight-value,
+.spot-table .assessment-deadline-value,
+.spot-table .assessment-grade-max,
+.spot-table .assessment-grade-max small,
+.spot-table .assessment-grade-max strong,
+.spot-table .assessment-grade-display .assessment-grade-ring,
+.spot-table .assessment-grade-display .assessment-grade-ring>span{font-weight:400!important}
