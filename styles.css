@@ -1967,3 +1967,7 @@ html[data-theme="dark"] .spot-table .assessment-deadline-value{text-decoration-c
 
 /* Only the maximum grade number gets a gentle semibold emphasis. */
 .spot-table .assessment-grade-max strong{font-weight:600!important}
+
+/* Match the earned grade's numeral weight to the maximum grade numeral. */
+.spot-table .assessment-grade-display .assessment-grade-ring,
+.spot-table .assessment-grade-display .assessment-grade-ring>span{font-weight:600!important}
