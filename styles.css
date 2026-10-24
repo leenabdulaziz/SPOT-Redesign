@@ -1881,7 +1881,7 @@ html[data-theme="dark"] #content .spot-section .overview-results-table .total-ro
 .assessment-grade-ring::before{content:"";position:absolute;inset:4px;background:#fff;border-radius:50%}
 .assessment-grade-ring>span{position:relative;z-index:1}
 .assessment-grade-ring.is-unmarked{color:#918a9d}
-.assessment-grade-max{font-size:12px;color:#9c95aa;font-variant-numeric:tabular-nums}
+.assessment-grade-max{font-size:12px;color:#000000;font-variant-numeric:tabular-nums}
 html[data-theme="dark"] .assessment-grade-ring{background:conic-gradient(#bba2db var(--grade-progress),#50475b var(--grade-progress));color:#f3ebfc}
 html[data-theme="dark"] .assessment-grade-ring::before{background:#282330}
-html[data-theme="dark"] .assessment-grade-max{color:#b9acc7}
+html[data-theme="dark"] .assessment-grade-max{color:#ffffff}
