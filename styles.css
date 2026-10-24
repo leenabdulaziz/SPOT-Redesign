@@ -1890,7 +1890,7 @@ html[data-theme="dark"] .assessment-grade-max{color:#ffffff}
 .git-tag,.git-tag-wrap .git-tag{border-radius:999px!important;padding:6px 13px!important;line-height:1.25!important;white-space:nowrap!important}
 
 /* Coursework titles only: semibold, without changing other table columns. */
-.spot-table tbody td:first-child{font-weight:600!important}
+.spot-table tbody td:first-child{font-weight:500!important}
 
 /* Consistent numeric weight across grade rings and their denominators. */
 .assessment-grade-display .assessment-grade-ring,.assessment-grade-display .assessment-grade-ring>span,.assessment-grade-display .assessment-grade-max{font-weight:700!important;font-family:inherit!important}
