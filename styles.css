@@ -1921,3 +1921,8 @@ html[data-theme="dark"] .spot-table .coursework-weight-pill{background:#43334f;b
 .spot-table .coursework-weight-accent::before{content:"";display:block;width:3px;height:21px;flex:none;border-radius:99px;background:#9d7abb}
 html[data-theme="dark"] .spot-table .coursework-weight-accent{color:#e4d3f3}
 html[data-theme="dark"] .spot-table .coursework-weight-accent::before{background:#b99bd3}
+
+/* Accent now belongs to the coursework title, not its weighting. */
+.spot-table .coursework-name-accent{display:inline-flex;align-items:center;gap:10px;vertical-align:middle}
+.spot-table .coursework-name-accent::before{content:"";display:inline-block;width:3px;height:22px;flex:none;border-radius:99px;background:#9d7abb}
+html[data-theme="dark"] .spot-table .coursework-name-accent::before{background:#b99bd3}
