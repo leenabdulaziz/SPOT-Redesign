@@ -1898,3 +1898,20 @@ html[data-theme="dark"] .assessment-grade-max{color:#ffffff}
 /* Compact soft-lavender coursework weighting pills. */
 .spot-table .coursework-weight-pill{display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:5px 12px;border:1px solid #ddc8ed;border-radius:999px;background:#f1e9f7;color:#63477d;font-size:13px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
 html[data-theme="dark"] .spot-table .coursework-weight-pill{background:#43334f;border-color:#6c547d;color:#e6d4f4}
+
+/* Gentle fill-in when a coursework grade ring enters the course details view. */
+@property --grade-progress {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
+@keyframes spot-grade-ring-reveal {
+  from { --grade-progress: 0%; }
+  to { --grade-progress: var(--grade-target); }
+}
+.spot-table .assessment-grade-ring:not(.is-unmarked) {
+  animation: spot-grade-ring-reveal 850ms cubic-bezier(.22,.7,.25,1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spot-table .assessment-grade-ring { animation: none !important; }
+}
