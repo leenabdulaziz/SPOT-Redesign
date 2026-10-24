@@ -1885,3 +1885,6 @@ html[data-theme="dark"] #content .spot-section .overview-results-table .total-ro
 html[data-theme="dark"] .assessment-grade-ring{background:conic-gradient(#bba2db var(--grade-progress),#50475b var(--grade-progress));color:#f3ebfc}
 html[data-theme="dark"] .assessment-grade-ring::before{background:#282330}
 html[data-theme="dark"] .assessment-grade-max{color:#ffffff}
+
+/* Consistent rounded Git tag chips throughout SPOT. */
+.git-tag,.git-tag-wrap .git-tag{border-radius:999px!important;padding:6px 13px!important;line-height:1.25!important;white-space:nowrap!important}
