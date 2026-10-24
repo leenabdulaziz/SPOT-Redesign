@@ -1943,3 +1943,9 @@ html[data-theme="dark"] .spot-table .assessment-deadline-value{text-decoration-c
 .spot-table .assessment-weight-value{font-weight:400!important}
 .spot-table .assessment-grade-display .assessment-grade-ring,
 .spot-table .assessment-grade-display .assessment-grade-ring>span{font-weight:500!important}
+
+/* Final coursework table refinements: moderately bold maximum, plain dates. */
+.spot-table .assessment-grade-max,
+.spot-table .assessment-grade-max small,
+.spot-table .assessment-grade-max strong{font-weight:600!important}
+.spot-table .assessment-deadline-value{text-decoration:none!important}
