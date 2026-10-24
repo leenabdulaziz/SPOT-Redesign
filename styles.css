@@ -1926,3 +1926,15 @@ html[data-theme="dark"] .spot-table .coursework-weight-accent::before{background
 .spot-table .coursework-name-accent{display:inline-flex;align-items:center;gap:10px;vertical-align:middle}
 .spot-table .coursework-name-accent::before{content:"";display:inline-block;width:3px;height:22px;flex:none;border-radius:99px;background:#9d7abb}
 html[data-theme="dark"] .spot-table .coursework-name-accent::before{background:#b99bd3}
+
+/* Coursework grade: a clear 'out of' label beside the unchanged ring. */
+.spot-table .assessment-grade-max{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;line-height:1.1;color:#30243c;font-size:15px;font-weight:600!important}
+.spot-table .assessment-grade-max small{font:inherit;font-size:10px;font-weight:500;color:#9585a5;letter-spacing:.015em;white-space:nowrap}
+.spot-table .assessment-grade-max strong{font:inherit;font-size:16px;font-weight:700}
+html[data-theme="dark"] .spot-table .assessment-grade-max{color:#f1e8fa}
+html[data-theme="dark"] .spot-table .assessment-grade-max small{color:#b9a8c9}
+/* Distinct emphasis without competing badges: numeric weight and quiet deadline underline. */
+.spot-table .assessment-weight-value{font-weight:650;color:#493557;font-variant-numeric:tabular-nums}
+.spot-table .assessment-deadline-value{display:inline-block;font-weight:500;color:inherit;text-decoration:underline;text-decoration-color:#d8c9e5;text-decoration-thickness:1px;text-underline-offset:5px;white-space:nowrap}
+html[data-theme="dark"] .spot-table .assessment-weight-value{color:#e3d3ef}
+html[data-theme="dark"] .spot-table .assessment-deadline-value{text-decoration-color:#75618a}
