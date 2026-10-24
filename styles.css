@@ -1894,3 +1894,7 @@ html[data-theme="dark"] .assessment-grade-max{color:#ffffff}
 
 /* Consistent numeric weight across grade rings and their denominators. */
 .assessment-grade-display .assessment-grade-ring,.assessment-grade-display .assessment-grade-ring>span,.assessment-grade-display .assessment-grade-max{font-weight:700!important;font-family:inherit!important}
+
+/* Compact soft-lavender coursework weighting pills. */
+.spot-table .coursework-weight-pill{display:inline-flex;align-items:center;justify-content:center;min-width:52px;padding:5px 12px;border:1px solid #ddc8ed;border-radius:999px;background:#f1e9f7;color:#63477d;font-size:13px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums;white-space:nowrap}
+html[data-theme="dark"] .spot-table .coursework-weight-pill{background:#43334f;border-color:#6c547d;color:#e6d4f4}
