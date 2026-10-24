@@ -1891,3 +1891,6 @@ html[data-theme="dark"] .assessment-grade-max{color:#ffffff}
 
 /* Coursework titles only: semibold, without changing other table columns. */
 .spot-table tbody td:first-child{font-weight:600!important}
+
+/* Consistent numeric weight across grade rings and their denominators. */
+.assessment-grade-display .assessment-grade-ring,.assessment-grade-display .assessment-grade-ring>span,.assessment-grade-display .assessment-grade-max{font-weight:700!important;font-family:inherit!important}
