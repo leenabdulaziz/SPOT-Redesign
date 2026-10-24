@@ -231,7 +231,7 @@ END FONT PLAYGROUND */
  try{dark=localStorage.getItem('spot-theme')==='dark';}catch(e){}
  function setTheme(value){
   document.documentElement.dataset.theme=value?'dark':'light';
-  toggle.innerHTML=value?'&#x2600;&#xFE0E;':'&#x263E;&#xFE0E;';
+  toggle.innerHTML=value?'&#x2600;&#xFE0E;':'<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="currentColor" style="display:block;flex-shrink:0"><path d="M20.8 15.3A8.5 8.5 0 0 1 8.7 3.2 8.7 8.7 0 1 0 20.8 15.3Z"/></svg>';
   toggle.setAttribute('aria-pressed',String(value));
   toggle.setAttribute('aria-label',value?'Switch to light mode':'Switch to dark mode');
   const meta=document.querySelector('meta[name="theme-color"]');
