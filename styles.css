@@ -1938,3 +1938,8 @@ html[data-theme="dark"] .spot-table .assessment-grade-max small{color:#b9a8c9}
 .spot-table .assessment-deadline-value{display:inline-block;font-weight:500;color:inherit;text-decoration:underline;text-decoration-color:#d8c9e5;text-decoration-thickness:1px;text-underline-offset:5px;white-space:nowrap}
 html[data-theme="dark"] .spot-table .assessment-weight-value{color:#e3d3ef}
 html[data-theme="dark"] .spot-table .assessment-deadline-value{text-decoration-color:#75618a}
+
+/* Lighter numeric hierarchy: weight and score inside the grade ring. */
+.spot-table .assessment-weight-value{font-weight:400!important}
+.spot-table .assessment-grade-display .assessment-grade-ring,
+.spot-table .assessment-grade-display .assessment-grade-ring>span{font-weight:500!important}
