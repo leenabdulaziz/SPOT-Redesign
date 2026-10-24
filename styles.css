@@ -1915,3 +1915,9 @@ html[data-theme="dark"] .spot-table .coursework-weight-pill{background:#43334f;b
 @media (prefers-reduced-motion: reduce) {
   .spot-table .assessment-grade-ring { animation: none !important; }
 }
+
+/* Coursework weighting: restrained vertical purple accent, not a pill. */
+.spot-table .coursework-weight-accent{display:inline-flex;align-items:center;gap:9px;font-weight:600;color:#604875;white-space:nowrap;font-variant-numeric:tabular-nums}
+.spot-table .coursework-weight-accent::before{content:"";display:block;width:3px;height:21px;flex:none;border-radius:99px;background:#9d7abb}
+html[data-theme="dark"] .spot-table .coursework-weight-accent{color:#e4d3f3}
+html[data-theme="dark"] .spot-table .coursework-weight-accent::before{background:#b99bd3}
