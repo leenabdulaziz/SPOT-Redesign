@@ -26,3 +26,9 @@
 .inline-course-panel .spot-table td.fp-submit-cell .fp-platform-separator{opacity:.32;font-size:11px}
 .inline-course-panel .spot-table td.fp-submit-cell .fp-platform-logo{width:16px;height:16px}
 @media(max-width:1100px){.inline-course-panel .spot-table th.fp-submit-heading,.inline-course-panel .spot-table td.fp-submit-cell{min-width:190px;padding-left:16px;padding-right:16px}}
+
+/* Keep Git tag help within the course panel viewport, rather than clipping above it. */
+.inline-course-panel .git-tag-tooltip{bottom:auto;top:calc(100% + 12px);left:0;right:auto;transform:none;width:max-content;max-width:min(310px,calc(100vw - 60px));min-width:235px;box-sizing:border-box;z-index:100}
+.inline-course-panel .git-tag-tooltip:after{top:auto;bottom:100%;left:26px;margin-left:0;border-color:transparent;border-bottom-color:#28232e;border-top-color:transparent}
+.inline-course-panel .git-tag-wrap{isolation:isolate}
+.inline-course-panel .git-tag-wrap:hover,.inline-course-panel .git-tag-wrap:focus-within{z-index:101}
