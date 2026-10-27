@@ -49,7 +49,8 @@ function enhance(){
    const name=cells[0].textContent.toLowerCase();
    // Demonstration labels only; no platform is inferred as an official submission instruction.
    const platforms=name.includes("git")||name.includes("offline")?["Canvas","GitLab"]:name.includes("questionnaire")?["Canvas","Gradescope"]:["Canvas"];
-   td.innerHTML='<span class="fp-platforms">'+platforms.map(p=>'<span class="fp-platform">'+esc(p)+'</span>').join('')+'</span>';
+   const destinations={Canvas:'https://canvas.manchester.ac.uk/',Gradescope:'https://www.gradescope.com/',GitLab:'https://gitlab.cs.manchester.ac.uk/'};
+   const symbols={Canvas:'◉',Gradescope:'▥',GitLab:'◆'};\n   td.innerHTML='<span class="fp-platforms">'+platforms.map(p=>'<a class="fp-platform" href="'+destinations[p]+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+esc(p)+' in a new tab"><span class="fp-platform-icon" aria-hidden="true">'+symbols[p]+'</span>'+esc(p)+'</a>').join('<span class="fp-platform-separator" aria-hidden="true">|</span>')+'</span>';
    td.title="Example only — verify the actual submission platform in the assessment instructions.";
    cells[3].before(td);
   });
