@@ -2068,3 +2068,36 @@ html[data-theme="dark"] .spot-table .submission-location{
   .overview-course-accordion .semester-clusters{grid-template-columns:1fr}
   .overview-course-accordion .course-tab{padding:10px 29px 10px 11px}
 }
+
+
+/* Future module planner. */
+.future-planner{margin-top:28px;padding:24px}
+.future-planner-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:18px}
+.future-planner .eyebrow{margin-bottom:4px}
+.future-planner-head p:not(.eyebrow){margin:6px 0 0;color:var(--muted);font-size:12px}
+.planner-year-tabs{display:flex;gap:7px;flex-shrink:0}
+.planner-selection-summary{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 15px;padding:12px 14px;border:1px solid #ebe3ef;border-radius:10px;background:#fbf9fc;color:#5a4b63;font-size:12px}
+.planner-selection-summary>div{display:flex;flex-wrap:wrap;gap:6px}
+.planner-selection-summary span{padding:3px 7px;border-radius:999px;background:#e9ddf0;color:#654478;font-size:10px;font-weight:750}
+.planner-selection-summary p{margin:0;color:#7e7186}
+.future-course-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.future-course-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:138px;padding:14px;border:1px solid #e8e1ea;border-radius:11px;background:#fff;color:var(--ink);text-align:left}
+.future-course-card:hover{border-color:#a987ba;background:#fdfbfe}
+.future-course-card.is-saved{border-color:#7b5792;background:#fbf8fd;box-shadow:inset 3px 0 0 #7b5792}
+.future-course-card.is-required{border-color:#d0ad68;background:#fffaf0;box-shadow:inset 3px 0 0 #c5a36a}
+.future-course-code{color:#785693;font-size:10px;font-weight:800;letter-spacing:1px}
+.future-course-card strong{margin:6px 0 5px;font-size:13px;line-height:1.3}
+.future-course-card small{color:#807786;font-size:10px}
+.future-course-action{margin-top:auto;padding-top:10px;color:#6e4e83;font-size:11px;font-weight:750}
+.future-course-card.is-required .future-course-action{color:#9b7639}
+html[data-theme="dark"] .future-planner{background:#282330}
+html[data-theme="dark"] .planner-selection-summary{background:#322a3b;border-color:#50425c;color:#eadff0}
+html[data-theme="dark"] .future-course-card{background:#302937;border-color:#4b3f54;color:#f2eaf6}
+html[data-theme="dark"] .future-course-card.is-saved{background:#392d44}
+html[data-theme="dark"] .future-course-card.is-required{background:#3b3327;border-color:#846d3f}
+@media(max-width:760px){
+ .future-planner{padding:18px}
+ .future-planner-head{flex-direction:column}
+ .future-course-grid{grid-template-columns:1fr}
+ .planner-selection-summary{align-items:flex-start;flex-direction:column}
+}
