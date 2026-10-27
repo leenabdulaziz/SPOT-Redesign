@@ -16,3 +16,13 @@
 
 /* Submission links: authentic platform favicons, centered column with balanced wrapping. */
 .spot-table th.fp-submit-heading,.spot-table td.fp-submit-cell{text-align:center;vertical-align:middle;min-width:170px}.fp-submit-cell .fp-platforms{display:flex;justify-content:center;align-items:center;gap:8px 12px;flex-wrap:wrap;width:100%}.fp-submit-cell .fp-platform{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.fp-platform-logo,.course-submit-logo{width:17px;height:17px;object-fit:contain;flex-shrink:0}.fp-platform-separator{color:var(--muted);opacity:.5}.course-submit-links{justify-content:flex-start}.course-submit-links a{display:inline-flex;align-items:center;gap:6px}
+
+/* Assessment table polish: generous horizontal padding and a visually grouped destination cell. */
+.inline-course-panel .spot-table th.fp-submit-heading,
+.inline-course-panel .spot-table td.fp-submit-cell{min-width:205px;padding-left:22px;padding-right:22px;text-align:center;vertical-align:middle}
+.inline-course-panel .spot-table th.fp-submit-heading{white-space:nowrap}
+.inline-course-panel .spot-table td.fp-submit-cell .fp-platforms{display:flex;align-items:center;justify-content:center;flex-wrap:nowrap;gap:8px;width:100%}
+.inline-course-panel .spot-table td.fp-submit-cell .fp-platform{display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:12px}
+.inline-course-panel .spot-table td.fp-submit-cell .fp-platform-separator{opacity:.32;font-size:11px}
+.inline-course-panel .spot-table td.fp-submit-cell .fp-platform-logo{width:16px;height:16px}
+@media(max-width:1100px){.inline-course-panel .spot-table th.fp-submit-heading,.inline-course-panel .spot-table td.fp-submit-cell{min-width:190px;padding-left:16px;padding-right:16px}}
