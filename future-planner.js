@@ -51,7 +51,7 @@ function enhance(){
    const platforms=name.includes("git")||name.includes("offline")?["Canvas","GitLab"]:name.includes("questionnaire")?["Canvas","Gradescope"]:["Canvas"];
    const destinations={Canvas:'https://canvas.manchester.ac.uk/',Gradescope:'https://www.gradescope.com/',GitLab:'https://gitlab.cs.manchester.ac.uk/'};
    const logos={Canvas:'https://www.google.com/s2/favicons?domain=canvas.instructure.com&sz=64',Gradescope:'https://www.google.com/s2/favicons?domain=gradescope.com&sz=64',GitLab:'https://www.google.com/s2/favicons?domain=gitlab.com&sz=64'};
-   td.innerHTML='<span class="fp-platforms">'+platforms.map(p=>'<a class="fp-platform" href="'+destinations[p]+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+esc(p)+' in a new tab"><span class="fp-platform-icon" aria-hidden="true">'+symbols[p]+'</span>'+esc(p)+'</a>').join('<span class="fp-platform-separator" aria-hidden="true">|</span>')+'</span>';
+   td.innerHTML='<span class="fp-platforms">'+platforms.map(p=>'<a class="fp-platform" href="'+destinations[p]+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+esc(p)+' in a new tab"><span class="fp-platform-icon" aria-hidden="true">'+logos[p]+'</span>'+esc(p)+'</a>').join('<span class="fp-platform-separator" aria-hidden="true">|</span>')+'</span>';
    
    cells[3].before(td);
   });
