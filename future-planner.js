@@ -1,0 +1,73 @@
+/* SPOT prototype enhancements: illustrative submission locations and future module planning.
+   Planner catalogue and prerequisite relationships are DEMO examples, not official regulations. */
+(() => {
+"use strict";
+const catalogue=[
+ {code:"COMP16321",name:"Introduction to Programming 1",year:1,prereqs:[]},
+ {code:"COMP16412",name:"Introduction to Programming 2",year:1,prereqs:["COMP16321"]},
+ {code:"COMP11120",name:"Mathematical Techniques for Computer Science",year:1,prereqs:[]},
+ {code:"COMP18112",name:"Fundamentals of Distributed Systems",year:1,prereqs:[]},
+ {code:"COMP23111",name:"Databases",year:2,prereqs:["COMP16321"]},
+ {code:"COMP24112",name:"Machine Learning",year:2,prereqs:["COMP11120"]},
+ {code:"COMP28112",name:"Data Science",year:2,prereqs:["COMP11120"]},
+ {code:"COMP26120",name:"Algorithms and Data Structures",year:2,prereqs:["COMP16412"]},
+ {code:"COMP34711",name:"Natural Language Processing",year:3,prereqs:["COMP24112","COMP28112"]},
+ {code:"COMP38311",name:"Advanced Distributed Systems",year:3,prereqs:["COMP18112"]},
+ {code:"COMP37111",name:"Computer Graphics",year:3,prereqs:["COMP11120"]},
+ {code:"COMP31311",name:"Giving Meaning to Programs",year:3,prereqs:["COMP16412"]},
+ {code:"COMP33511",name:"User Experience",year:3,prereqs:[]},
+ {code:"COMP34111",name:"AI and Games",year:3,prereqs:["COMP26120"]}
+];
+const byCode=new Map(catalogue.map(m=>[m.code,m]));
+const key="spot-future-course-plan-v1";
+let selected=new Set(),completed=new Set(),year=3,query="";
+try{const saved=JSON.parse(localStorage.getItem(key)||"{}");selected=new Set((saved.selected||[]).filter(c=>byCode.has(c)));completed=new Set((saved.completed||[]).filter(c=>byCode.has(c)));}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){try{localStorage.setItem(key,JSON.stringify({selected:[...selected],completed:[...completed]}));}catch(e){}}
+function required(){const found=new Set();function visit(code){for(const pre of byCode.get(code)?.prereqs||[]){if(found.has(pre))continue;found.add(pre);visit(pre);}}selected.forEach(visit);return found;}
+function launch(){const root=document.getElementById("content");if(!root)return;root.dataset.futurePlanner="open";render();}
+function render(){
+ const root=document.getElementById("content");if(!root||root.dataset.futurePlanner!=="open")return;
+ const req=required(),missing=[...req].filter(c=>!completed.has(c));
+ const visible=catalogue.filter(m=>m.year===year&&(m.name+" "+m.code).toLowerCase().includes(query.toLowerCase()));
+ root.innerHTML='<div class="future-planner"><button type="button" class="back-button" data-fp-back>← My courses</button><div class="page-header"><p class="eyebrow">ACADEMIC PLANNING</p><h1 class="page-title">Plan future courses</h1><p class="subtitle">Explore modules across all three years and see how your choices depend on earlier study.</p></div><div class="fp-notice">Interactive prototype: module availability and prerequisite links are illustrative, not verified university requirements. Always consult the official course catalogue before making selections.</div><div class="fp-summary"><div><strong>'+selected.size+'</strong><span>Modules saved</span></div><div><strong>'+req.size+'</strong><span>Prerequisites identified</span></div><div><strong>'+missing.length+'</strong><span>Not marked completed</span></div></div><section class="fp-section"><div class="fp-section-header"><h2>Explore modules</h2><input class="search" data-fp-search type="search" placeholder="Search code or title" aria-label="Search modules" value="'+esc(query)+'"></div><div class="fp-year-tabs">'+[1,2,3].map(n=>'<button type="button" data-fp-year="'+n+'" class="'+(year===n?'active':'')+'">Year '+n+'</button>').join('')+'</div><div class="fp-grid">'+(visible.length?visible.map(m=>{const isSelected=selected.has(m.code),isRequired=req.has(m.code);return '<article class="fp-module '+(isSelected?'fp-saved ':'')+(isRequired?'fp-required':'')+'"><div class="fp-module-top"><span class="course-code">'+esc(m.code)+'</span>'+(isRequired?'<span class="fp-chip">Prerequisite</span>':'')+'</div><h3>'+esc(m.name)+'</h3><p>'+(m.prereqs.length?'Requires: '+m.prereqs.map(esc).join(', '):'No prerequisites listed in this demo')+'</p><button type="button" data-fp-select="'+esc(m.code)+'" aria-pressed="'+isSelected+'">'+(isSelected?'✓ Saved to plan':'+ Save to plan')+'</button></article>';}).join(''):'<p>No matching modules.</p>')+'</div></section><section class="fp-section"><h2>My future course plan</h2>'+(selected.size?'<div class="fp-plan-list">'+[...selected].map(code=>{const m=byCode.get(code);return '<div class="fp-plan-row"><div><strong>'+esc(m.name)+'</strong><span>'+esc(code)+' · Year '+m.year+'</span></div><button type="button" data-fp-select="'+esc(code)+'">Remove</button></div>';}).join('')+'</div>':'<p class="fp-muted">Save a module above to start planning.</p>')+'</section><section class="fp-section"><h2>Prerequisite pathway</h2><p class="fp-muted">Prerequisites are highlighted automatically when you save a future module. Mark a module completed only if you have actually passed it.</p>'+(req.size?'<div class="fp-plan-list">'+[...req].sort((a,b)=>(byCode.get(a)?.year||0)-(byCode.get(b)?.year||0)).map(code=>{const m=byCode.get(code);return '<label class="fp-prereq"><input type="checkbox" data-fp-complete="'+esc(code)+'" '+(completed.has(code)?'checked':'')+'><span><strong>'+esc(m?.name||code)+'</strong><small>'+esc(code)+' · Year '+(m?.year||'?')+' · '+(completed.has(code)?'Marked completed':'Needed for your plan')+'</small></span></label>';}).join('')+'</div>':'<p class="fp-muted">Your required modules will appear here automatically.</p>')+'</section></div>';
+}
+function enhance(){
+ const root=document.getElementById("content");if(!root||root.dataset.futurePlanner==="open")return;
+ const title=root.querySelector(".page-title");
+ if(title?.textContent.trim()==="My courses"&&!root.querySelector(".fp-entry")){
+  const box=document.createElement("div");box.className="fp-entry";box.innerHTML='<div><strong>Planning ahead?</strong><span>Explore future modules and their prerequisite pathways.</span></div><button type="button" data-fp-open>Plan future courses →</button>';
+  title.closest(".page-header")?.after(box);
+ }
+ root.querySelectorAll(".inline-course-panel .spot-table").forEach(table=>{
+  if(table.dataset.locationsAdded)return;
+  const ths=table.querySelectorAll("thead th");if(ths.length!==5)return;
+  const th=document.createElement("th");th.textContent="Submit via";ths[3].before(th);
+  table.querySelectorAll("tbody tr").forEach((tr,i)=>{
+   const cells=tr.querySelectorAll("td");if(cells.length!==5)return;
+   const td=document.createElement("td");
+   const name=cells[0].textContent.toLowerCase();
+   // Demonstration labels only; no platform is inferred as an official submission instruction.
+   const platforms=name.includes("git")||name.includes("offline")?["Canvas","GitLab"]:name.includes("questionnaire")?["Canvas","Gradescope"]:["Canvas"];
+   td.innerHTML='<span class="fp-platforms">'+platforms.map(p=>'<span class="fp-platform">'+esc(p)+'</span>').join('')+'</span>';
+   td.title="Example only — verify the actual submission platform in the assessment instructions.";
+   cells[3].before(td);
+  });
+  table.dataset.locationsAdded="1";
+  if(!table.closest(".inline-course-panel")?.querySelector(".fp-location-note")){
+   const note=document.createElement("p");note.className="fp-location-note";note.textContent="Submission platforms shown are illustrative. Check the official assessment instructions before submitting.";
+   table.closest(".table-scroll")?.after(note);
+  }
+ });
+}
+document.addEventListener("click",e=>{
+ const open=e.target.closest("[data-fp-open]");if(open){launch();return;}
+ if(e.target.closest("[data-fp-back]")){document.getElementById("content").dataset.futurePlanner="";document.querySelector('[data-view="courses"]')?.click();return;}
+ const y=e.target.closest("[data-fp-year]");if(y){year=Number(y.dataset.fpYear);render();return;}
+ const s=e.target.closest("[data-fp-select]");if(s){const code=s.dataset.fpSelect;selected.has(code)?selected.delete(code):selected.add(code);save();render();}
+});
+document.addEventListener("input",e=>{if(e.target.matches("[data-fp-search]")){query=e.target.value;const pos=e.target.selectionStart;render();const el=document.querySelector("[data-fp-search]");el?.focus();el?.setSelectionRange(pos,pos);}});
+document.addEventListener("change",e=>{if(e.target.matches("[data-fp-complete]")){const code=e.target.dataset.fpComplete;e.target.checked?completed.add(code):completed.delete(code);save();render();}});
+const root=document.getElementById("content");
+if(root){new MutationObserver(()=>{if(root.dataset.futurePlanner==="open"){if(!root.querySelector(".future-planner"))render();}else enhance();}).observe(root,{childList:true,subtree:false});enhance();}
+})();
