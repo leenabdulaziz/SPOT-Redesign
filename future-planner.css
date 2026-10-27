@@ -32,3 +32,10 @@
 .inline-course-panel .git-tag-tooltip:after{top:auto;bottom:100%;left:26px;margin-left:0;border-color:transparent;border-bottom-color:#28232e;border-top-color:transparent}
 .inline-course-panel .git-tag-wrap{isolation:isolate}
 .inline-course-panel .git-tag-wrap:hover,.inline-course-panel .git-tag-wrap:focus-within{z-index:101}
+
+/* Vertically stacked submission destinations: compact column without horizontal overflow. */
+.inline-course-panel .spot-table th.fp-submit-heading,.inline-course-panel .spot-table td.fp-submit-cell{min-width:112px;width:112px;padding-left:10px;padding-right:10px;text-align:center}
+.inline-course-panel .spot-table td.fp-submit-cell .fp-platforms{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;width:max-content;max-width:100%;margin:0 auto}
+.inline-course-panel .spot-table td.fp-submit-cell .fp-platform{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;white-space:nowrap;font-size:12px;padding:0}
+.inline-course-panel .spot-table td.fp-submit-cell .fp-platform-separator{display:none}
+.inline-course-panel .spot-table td.fp-submit-cell .fp-platform-logo{width:16px;height:16px}
