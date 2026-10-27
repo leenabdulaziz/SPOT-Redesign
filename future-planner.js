@@ -42,15 +42,15 @@ function enhance(){
  root.querySelectorAll(".inline-course-panel .spot-table").forEach(table=>{
   if(table.dataset.locationsAdded)return;
   const ths=table.querySelectorAll("thead th");if(ths.length!==5)return;
-  const th=document.createElement("th");th.textContent="Submit via";ths[3].before(th);
+  const th=document.createElement("th");th.textContent="Submit via";th.className="fp-submit-heading";ths[3].before(th);
   table.querySelectorAll("tbody tr").forEach((tr,i)=>{
    const cells=tr.querySelectorAll("td");if(cells.length!==5)return;
-   const td=document.createElement("td");
+   const td=document.createElement("td");td.className="fp-submit-cell";
    const name=cells[0].textContent.toLowerCase();
    // Demonstration labels only; no platform is inferred as an official submission instruction.
    const platforms=name.includes("git")||name.includes("offline")?["Canvas","GitLab"]:name.includes("questionnaire")?["Canvas","Gradescope"]:["Canvas"];
    const destinations={Canvas:'https://canvas.manchester.ac.uk/',Gradescope:'https://www.gradescope.com/',GitLab:'https://gitlab.cs.manchester.ac.uk/'};
-   const symbols={Canvas:'◉',Gradescope:'▥',GitLab:'◆'};
+   const logos={Canvas:'https://www.google.com/s2/favicons?domain=canvas.instructure.com&sz=64',Gradescope:'https://www.google.com/s2/favicons?domain=gradescope.com&sz=64',GitLab:'https://www.google.com/s2/favicons?domain=gitlab.com&sz=64'};
    td.innerHTML='<span class="fp-platforms">'+platforms.map(p=>'<a class="fp-platform" href="'+destinations[p]+'" target="_blank" rel="noopener noreferrer" aria-label="Open '+esc(p)+' in a new tab"><span class="fp-platform-icon" aria-hidden="true">'+symbols[p]+'</span>'+esc(p)+'</a>').join('<span class="fp-platform-separator" aria-hidden="true">|</span>')+'</span>';
    td.title="Example only — verify the actual submission platform in the assessment instructions.";
    cells[3].before(td);
