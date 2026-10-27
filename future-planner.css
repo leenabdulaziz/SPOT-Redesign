@@ -39,3 +39,19 @@
 .inline-course-panel .spot-table td.fp-submit-cell .fp-platform{display:inline-flex;align-items:center;justify-content:flex-start;gap:7px;white-space:nowrap;font-size:12px;padding:0}
 .inline-course-panel .spot-table td.fp-submit-cell .fp-platform-separator{display:none}
 .inline-course-panel .spot-table td.fp-submit-cell .fp-platform-logo{width:16px;height:16px}
+
+/* Desktop assessment table: fit all six columns within the available width. */
+@media(min-width:900px){
+.inline-course-panel .table-scroll{overflow-x:visible!important;width:100%;max-width:100%}
+.inline-course-panel .spot-table{width:100%!important;min-width:0!important;table-layout:fixed!important;white-space:normal!important}
+.inline-course-panel .spot-table th,.inline-course-panel .spot-table td{box-sizing:border-box;padding:13px 9px!important;min-width:0!important;max-width:none;vertical-align:middle}
+.inline-course-panel .spot-table th:nth-child(1),.inline-course-panel .spot-table td:nth-child(1){width:36%;overflow-wrap:anywhere}
+.inline-course-panel .spot-table th:nth-child(2),.inline-course-panel .spot-table td:nth-child(2){width:8%;white-space:nowrap}
+.inline-course-panel .spot-table th:nth-child(3),.inline-course-panel .spot-table td:nth-child(3){width:14%;white-space:normal}
+.inline-course-panel .spot-table th:nth-child(4),.inline-course-panel .spot-table td:nth-child(4){width:12%;white-space:normal}
+.inline-course-panel .spot-table th:nth-child(5),.inline-course-panel .spot-table td:nth-child(5){width:20%;white-space:normal;overflow-wrap:break-word}
+.inline-course-panel .spot-table th:nth-child(6),.inline-course-panel .spot-table td:nth-child(6){width:10%;white-space:normal}
+.inline-course-panel .spot-table td.fp-submit-cell .fp-platforms{width:max-content;max-width:100%;margin:0 auto;align-items:flex-start}
+.inline-course-panel .spot-table td.fp-submit-cell .fp-platform{font-size:11px;gap:5px}
+.inline-course-panel .spot-table td.fp-submit-cell .fp-platform-logo{width:15px;height:15px}
+}
