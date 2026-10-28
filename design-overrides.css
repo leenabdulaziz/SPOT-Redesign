@@ -26,3 +26,23 @@ html[data-theme="dark"] .planner-remaining-list li{background:#382e42;border-col
 .planner-remaining-inline{font-weight:500}
 .planner-remaining-inline small{font-size:inherit;opacity:.7}
 .planner-remaining-separator{padding:0 5px;opacity:.55}
+
+/* Academic overview assessment detail: balanced six-column layout, no horizontal scroll on desktop. */
+.inline-course-panel .table-scroll{overflow:visible!important}
+.inline-course-panel .spot-table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+.inline-course-panel .spot-table th,.inline-course-panel .spot-table td{box-sizing:border-box;vertical-align:middle!important;padding:11px 8px!important;overflow-wrap:anywhere}
+.inline-course-panel .spot-table th:nth-child(1){width:32%}
+.inline-course-panel .spot-table th:nth-child(2){width:9%}
+.inline-course-panel .spot-table th:nth-child(3){width:15%}
+.inline-course-panel .spot-table th:nth-child(4){width:10%}
+.inline-course-panel .spot-table th:nth-child(5){width:20%}
+.inline-course-panel .spot-table th:nth-child(6){width:14%}
+.inline-course-panel .spot-table th:nth-child(4),.inline-course-panel .spot-table td:nth-child(4){text-align:center!important}
+.inline-course-panel .spot-table td:nth-child(5){white-space:normal!important}
+.submit-platforms{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.submit-platform{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:5px;line-height:1;text-decoration:none}
+.submit-platform img{display:block;width:19px;height:19px;object-fit:contain}
+.submit-platform-fallback{font-size:12px;font-weight:750;color:var(--purple)}
+.submit-platform:hover{background:rgba(145,105,172,.14);outline:1px solid rgba(145,105,172,.3)}
+html[data-theme="dark"] .submit-platform-fallback{color:#e2c3f2}
+@media(max-width:720px){.inline-course-panel .table-scroll{overflow-x:auto!important}.inline-course-panel .spot-table{min-width:710px!important}}
