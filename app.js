@@ -169,7 +169,8 @@ function showSpotHint(el){hideSpotHint();const hint=el.getAttribute('data-hint')
 document.addEventListener('mouseover',e=>{const el=e.target.closest?.('[data-hint]');if(el&&(!spotHint||spotHint.dataset.source!==el.getAttribute('data-hint'))){showSpotHint(el);spotHint.dataset.source=el.getAttribute('data-hint');}});
 document.addEventListener('mouseout',e=>{const el=e.target.closest?.('[data-hint]');if(el&&!el.contains(e.relatedTarget))hideSpotHint();});
 document.addEventListener('focusin',e=>{const el=e.target.closest?.('[data-hint]');if(el)showSpotHint(el);});
-document.addEventListener('focusout',e=>{if(e.target.closest?.('[data-hint]'))hideSpotHint();});\ndocument.addEventListener('click',e=>{const el=e.target.closest?.('[data-hint]');if(el){showSpotHint(el);spotHint.dataset.source=el.getAttribute('data-hint');}});
+document.addEventListener('focusout',e=>{if(e.target.closest?.('[data-hint]'))hideSpotHint();});
+document.addEventListener('click',e=>{const el=e.target.closest?.('[data-hint]');if(el){showSpotHint(el);spotHint.dataset.source=el.getAttribute('data-hint');}});
 window.addEventListener('scroll',hideSpotHint,true);
 window.addEventListener('resize',hideSpotHint);
 document.addEventListener("input",e=>{if(e.target.id==="course-search"){const pos=e.target.selectionStart;state.search=e.target.value;courses();const input=document.getElementById("course-search");input.focus();input.setSelectionRange(pos,pos);}});
