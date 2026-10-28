@@ -23,3 +23,21 @@ body.dark-mode .progress-target-panel p,body.dark-mode .progress-target-panel la
 body.dark-mode .planner-assessment-row,html[data-theme="dark"] .planner-assessment-row,[data-theme="dark"] .planner-assessment-row{border-color:#5a4b61!important}
 body.dark-mode .planner-assessment-head,html[data-theme="dark"] .planner-assessment-head,[data-theme="dark"] .planner-assessment-head{border-color:#6a5972!important}
 body.dark-mode .planner-result,html[data-theme="dark"] .planner-result,[data-theme="dark"] .planner-result{color:#f2ebf6!important}
+
+/* Results table dark mode: avoid white cells against dark panels. */
+html[data-theme="dark"] .overview-results-wrap,
+html[data-theme="dark"] .overview-results-table{background:transparent!important;color:#eee7f4!important}
+html[data-theme="dark"] .overview-results-table .overview-course-result-row td{background:#282331!important;color:#e8deee!important;border-bottom-color:#493b51!important}
+html[data-theme="dark"] .overview-results-table .overview-course-result-row td:first-child{border-left-color:#493b51!important}
+html[data-theme="dark"] .overview-results-table .overview-course-result-row td:last-child{border-right-color:#493b51!important}
+html[data-theme="dark"] .overview-results-table .semester-divider-row td{background:#392e42!important;border-color:#55435f!important}
+html[data-theme="dark"] .overview-results-table .semester-divider-row td span{color:#dfc8ed!important}
+html[data-theme="dark"] .overview-results-table .overview-course-name{color:#f3eaf7!important}
+html[data-theme="dark"] .overview-results-table .overview-course-identity .table-course-link{color:#d3a8ee!important}
+html[data-theme="dark"] .overview-results-table .released-mark{color:#f1d7ff!important}
+html[data-theme="dark"] .overview-results-table .split-cell,
+html[data-theme="dark"] .overview-results-table .split-parts,
+html[data-theme="dark"] .overview-results-table .split-results{color:#e6d8ed!important}
+html[data-theme="dark"] .overview-results-table .total-row td{background:#33293d!important;color:#eee5f3!important}
+html[data-theme="dark"] .overview-results-table .total-credits-value{text-align:right!important;font-weight:750}
+.overview-results-table .total-credits-value{text-align:right!important;font-weight:750}
