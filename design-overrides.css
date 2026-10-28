@@ -16,3 +16,10 @@
 .overview-results-table .grade-pending{white-space:nowrap}
 .overview-results-table .total-row td{padding-top:18px!important}
 @media(max-width:850px){.overview-results-table .overview-course-name{font-size:15px!important}.overview-results-table .released-mark{font-size:17px!important}}
+
+/* Grade planner: dark-theme contrast and legible assessment breakdown. */
+body.dark-mode .progress-target-panel,html[data-theme="dark"] .progress-target-panel,[data-theme="dark"] .progress-target-panel{color:#f2ebf6!important}
+body.dark-mode .progress-target-panel p,body.dark-mode .progress-target-panel label,body.dark-mode .planner-assessment-row,body.dark-mode .planner-assessment-head,body.dark-mode .planner-course-info,body.dark-mode .planner-recorded-mark,html[data-theme="dark"] .progress-target-panel p,html[data-theme="dark"] .progress-target-panel label,html[data-theme="dark"] .planner-assessment-row,html[data-theme="dark"] .planner-assessment-head,html[data-theme="dark"] .planner-course-info,html[data-theme="dark"] .planner-recorded-mark,[data-theme="dark"] .progress-target-panel p,[data-theme="dark"] .progress-target-panel label,[data-theme="dark"] .planner-assessment-row,[data-theme="dark"] .planner-assessment-head,[data-theme="dark"] .planner-course-info,[data-theme="dark"] .planner-recorded-mark{color:#e5dbe9!important;opacity:1!important}
+body.dark-mode .planner-assessment-row,html[data-theme="dark"] .planner-assessment-row,[data-theme="dark"] .planner-assessment-row{border-color:#5a4b61!important}
+body.dark-mode .planner-assessment-head,html[data-theme="dark"] .planner-assessment-head,[data-theme="dark"] .planner-assessment-head{border-color:#6a5972!important}
+body.dark-mode .planner-result,html[data-theme="dark"] .planner-result,[data-theme="dark"] .planner-result{color:#f2ebf6!important}
