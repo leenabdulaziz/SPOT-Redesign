@@ -68,3 +68,9 @@ html[data-theme="dark"] .submit-platform-fallback{color:#e2c3f2}
 .inline-course-panel .submit-platform-label{display:inline!important;font-size:12px!important;font-weight:550!important;color:inherit!important}
 .inline-course-panel .spot-table .assessment-grade-display{white-space:nowrap!important}
 @media(max-width:900px){.inline-course-panel .table-scroll{overflow-x:auto!important}.inline-course-panel .spot-table{min-width:930px!important}}
+
+/* Only the grade planner results summary uses Avenir. */
+.planner-result,.planner-result *{font-family:Avenir,"Avenir Next",Arial,sans-serif!important}
+.planner-missing-compact .planner-remaining-inline{display:block!important;margin-top:5px!important;font-weight:500!important;line-height:1.5!important}
+.planner-missing-compact>strong{display:block!important;margin-bottom:6px!important}
+.planner-missing-compact .planner-remaining-inline small{font-size:inherit!important;opacity:.75!important}
