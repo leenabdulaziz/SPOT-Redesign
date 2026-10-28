@@ -95,9 +95,20 @@ function grades(){
  const bars=sorted.slice(0,8).map(c=>'<div class="grade-module-bar-row"><div class="grade-module-bar-name"><strong>'+escape(c.code)+'</strong><span>'+escape(c.name)+'</span></div><div class="progress-chart-track"><div class="progress-chart-fill" style="width:'+Math.max(0,Math.min(100,c.mark))+'%"></div></div><b>'+Number(c.mark).toFixed(1)+'%</b></div>').join('');
  root.innerHTML=heading("ACADEMIC PERFORMANCE","Grades & progress","Explore your results and plan your next module target.")+
  '<section class="card progress-panel grade-overview-panel">'+yearPanel+'<div class="grade-module-breakdown"><h3>Module performance</h3><p>Compare your highest recorded marks across modules.</p>'+(bars||'<p>Module results will appear here when available.</p>')+'</div></section>'+
- '<section class="card progress-panel progress-target-panel"><h2>Module grade planner</h2><p>Select a module to see your assessment results and what you need to reach your target.</p><div class="planner-top"><label>Module<select id="planner-module"><option value="">Choose a module</option>'+data.courses.map(c=>'<option value="'+escape(c.id)+'">'+escape(c.code)+' · '+escape(c.name)+'</option>').join('')+'</select></label><div class="planner-goals" role="group" aria-label="Target module mark"><button type="button" class="planner-goal" data-planner-target="40">40%</button><button type="button" class="planner-goal" data-planner-target="60">60%</button><button type="button" class="planner-goal selected" data-planner-target="70">70%</button><button type="button" class="planner-goal" data-planner-target="80">80%+</button></div></div><div id="planner-assessments" class="planner-assessments"><p>Choose a module to view its assessments.</p></div><div id="planner-summary" aria-live="polite"></div></section>';
+ '<section class="card progress-panel progress-target-panel"><h2>Module grade planner</h2><p>Select a module to explore sample assessment marks and calculate what you need to reach your target.</p><div class="planner-top"><label>Module<select id="planner-module"><option value="">Choose a module</option>'+data.courses.map(c=>'<option value="'+escape(c.id)+'">'+escape(c.code)+' · '+escape(c.name)+'</option>').join('')+'</select></label><div class="planner-goals" role="group" aria-label="Target module mark"><button type="button" class="planner-goal" data-planner-target="40">40%</button><button type="button" class="planner-goal" data-planner-target="60">60%</button><button type="button" class="planner-goal selected" data-planner-target="70">70%</button><button type="button" class="planner-goal" data-planner-target="80">80%+</button></div></div><div id="planner-assessments" class="planner-assessments"><p>Choose a module to view its assessments.</p></div><div id="planner-summary" aria-live="polite"></div></section>';
  renderPlannerAssessments();
 }
+/* Presentation-only marks: consistent illustrative results for the grade calculator. */
+const plannerDemoEntries=course=>{
+ const parts=splitFor(course)?.split('/').map(Number), assessments=course.assessments||[];
+ if(!parts||!assessments.length)return [];
+ const entries=assessments.map((a,i)=>({name:a.name,weight:Number(a.weight)*parts[0]/100,mark:null}));
+ if(parts[1]>0)entries.push({name:"Exam",weight:parts[1],mark:null});
+ // Keep at least one assessment outstanding, so the required-mark calculation is demonstrable.
+ const count=entries.length, knownCount=Math.max(1,Math.floor(count/2));
+ entries.forEach((e,i)=>{if(i<knownCount)e.mark=[72,66,78,70,74][i%5];});
+ return entries;
+};
 let plannerTarget=70;
 function renderPlannerAssessments(){
  const holder=document.getElementById('planner-assessments'),summary=document.getElementById('planner-summary');
@@ -109,8 +120,8 @@ function renderPlannerAssessments(){
  let html='<div class="planner-course-info"><strong>'+escape(course.code)+' · '+escape(course.name)+'</strong><span>'+(parts?'Coursework '+parts[0]+'% · Exam '+parts[1]+'%':'Assessment breakdown unavailable')+'</span></div>';
  if(!assessments.length){holder.innerHTML=html+'<p>Assessment details have not been published for this module.</p>';if(summary)summary.innerHTML='';return;}
  html+='<div class="planner-assessment-head"><span>Assessment</span><span>Module weight</span><span>Result</span></div>';
- html+=assessments.map(a=>'<div class="planner-assessment-row"><span>'+escape(a.name)+'</span><span>'+(parts?(Number(a.weight)*parts[0]/100).toFixed(1)+'%':'—')+'</span><span class="planner-recorded-mark">'+(Number.isFinite(a.mark)?Number(a.mark).toFixed(1)+'%':'Awaiting mark')+'</span></div>').join('');
- if(parts&&parts[1]>0)html+='<div class="planner-assessment-row"><span>Exam</span><span>'+parts[1]+'%</span><span class="planner-recorded-mark">'+(Number.isFinite(course.examMark)?Number(course.examMark).toFixed(1)+'%':'Awaiting mark')+'</span></div>';
+ const demo=plannerDemoEntries(course);
+ html+=demo.map(a=>'<div class="planner-assessment-row"><span>'+escape(a.name)+'</span><span>'+a.weight.toFixed(1)+'%</span><span class="planner-recorded-mark">'+(a.mark===null?'Awaiting mark':a.mark.toFixed(1)+'%')+'</span></div>').join('');
  holder.innerHTML=html;updatePlanner();
 }
 function updatePlanner(){
@@ -119,8 +130,7 @@ function updatePlanner(){
  const parts=splitFor(course)?.split('/').map(Number),assessments=course.assessments||[];
  const sum=assessments.reduce((n,a)=>n+Number(a.weight||0),0);
  if(!parts||!assessments.length||Math.abs(sum-100)>0.05){output.innerHTML='<p class="planner-status">A complete assessment breakdown is needed to calculate this module.</p>';return;}
- const entries=assessments.map(a=>({name:a.name,weight:Number(a.weight)*parts[0]/100,mark:Number.isFinite(a.mark)?a.mark:null}));
- if(parts[1]>0)entries.push({name:'Exam',weight:parts[1],mark:Number.isFinite(course.examMark)?course.examMark:null});
+ const entries=plannerDemoEntries(course);
  const known=entries.filter(a=>a.mark!==null),missing=entries.filter(a=>a.mark===null);
  const points=known.reduce((n,a)=>n+a.mark*a.weight/100,0),remaining=missing.reduce((n,a)=>n+a.weight,0);
  const fmt=n=>n.toFixed(1)+'%';
