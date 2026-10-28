@@ -55,3 +55,27 @@
 .inline-course-panel .spot-table td.fp-submit-cell .fp-platform{font-size:11px;gap:5px}
 .inline-course-panel .spot-table td.fp-submit-cell .fp-platform-logo{width:15px;height:15px}
 }
+
+/* Compact course planning interface */
+.future-planner .page-header{margin-bottom:15px}
+.future-planner .fp-section{margin:18px 0 25px}
+.future-planner .fp-year-tabs{margin:8px 0 13px}
+.future-planner .fp-grid{gap:10px}
+.future-planner .fp-module{padding:15px 17px;min-height:0}
+.future-planner .fp-module h3{margin:0;font-size:18px}
+.future-planner .fp-module-title{display:flex;align-items:center;justify-content:space-between;gap:10px;background:none!important;color:var(--ink)!important;border:0;padding:10px 0 4px;text-align:left;cursor:pointer;width:100%;font-weight:400}
+.future-planner .fp-module-title span{font-size:11px;color:var(--purple);white-space:nowrap}
+.future-planner .fp-module-check{display:inline-flex;align-items:center;gap:8px;cursor:pointer;margin-top:12px;font-size:12px;font-weight:650;color:var(--purple)}
+.future-planner .fp-module-check input,.future-planner .fp-plan-choice input{width:16px;height:16px;accent-color:var(--purple);cursor:pointer}
+.future-planner .fp-reason{margin:5px 0;font-size:11px;flex:0;color:#896a37}
+.future-planner .fp-module-details{border-top:1px solid var(--border);margin-top:11px;padding-top:12px;font-size:12px}
+.future-planner .fp-module-details strong{display:block;margin:12px 0 5px}
+.future-planner .fp-module-details p{margin:5px 0;line-height:1.55}
+.future-planner .fp-detail-meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted)}
+.future-planner .fp-assessments>div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px solid var(--border)}
+.future-planner .fp-assessments span{overflow-wrap:anywhere}
+.future-planner .fp-assessments b{white-space:nowrap}
+.future-planner .fp-plan-choice{justify-content:flex-start;cursor:pointer}
+.future-planner .fp-plan-choice span{flex:1}
+.future-planner .fp-plan-choice small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.future-planner .fp-plan-count{font:600 13px Arial,sans-serif;color:var(--muted)}
