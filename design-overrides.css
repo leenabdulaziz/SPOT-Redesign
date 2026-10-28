@@ -99,3 +99,9 @@ html[data-theme="dark"] .inline-course-panel .submit-platform-label{color:#f1e8f
 .inline-course-panel .spot-table th:nth-child(6){width:16%!important}
 .inline-course-panel .spot-table td:nth-child(5){padding-left:14px!important;padding-right:4px!important}
 .inline-course-panel .spot-table td:nth-child(6),.inline-course-panel .spot-table th:nth-child(6){padding-left:6px!important}
+
+/* Improve submission status legibility in dark mode without changing light mode. */
+html[data-theme="dark"] .inline-course-panel .submission-success,
+html[data-theme="dark"] .inline-course-panel .submission-success+span{color:#69d9a3!important}
+html[data-theme="dark"] .inline-course-panel .submission-missing{color:#ff929b!important;font-size:.94em!important}
+html[data-theme="dark"] .inline-course-panel .submission-info{color:#c5a8dc!important}
