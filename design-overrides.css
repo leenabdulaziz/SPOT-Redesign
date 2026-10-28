@@ -105,3 +105,6 @@ html[data-theme="dark"] .inline-course-panel .submission-success,
 html[data-theme="dark"] .inline-course-panel .submission-success+span{color:#69d9a3!important}
 html[data-theme="dark"] .inline-course-panel .submission-missing{color:#ff929b!important;font-size:.94em!important}
 html[data-theme="dark"] .inline-course-panel .submission-info{color:#c5a8dc!important}
+
+/* Keep Git tag help inside the viewport, outside clipped table containers. */
+.spot-floating-hint{overflow-wrap:anywhere;max-height:calc(100vh - 24px);overflow:hidden}
