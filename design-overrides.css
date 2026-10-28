@@ -150,3 +150,24 @@ html[data-theme="dark"] #content .semester-results-group .semester-table-header 
 html[data-theme="dark"] #content .planner-assessment-split>span:not(.planner-split-divider){color:#d6cadd!important}
 html[data-theme="dark"] #content .planner-assessment-split .planner-split-divider{background:#65536f!important}
 html[data-theme="dark"] #content .progress-target-panel .planner-result,body.dark-mode #content .progress-target-panel .planner-result{background:#3a2f45!important;border:1px solid #665174!important;border-radius:12px;padding:19px 20px;color:#f2ebf6!important}
+
+/* Compact live design controls. */
+.title-style-launcher{position:fixed;right:22px;bottom:22px;z-index:100000;border:1px solid #cdb9dc;border-radius:999px;background:#fff;color:#50356d;padding:10px 16px;box-shadow:0 4px 20px #21172c20;font:600 13px Avenir,"Segoe UI",Arial,sans-serif;cursor:pointer}
+.title-style-panel{position:fixed;right:22px;bottom:76px;z-index:100001;width:292px;max-width:calc(100vw - 28px);max-height:calc(100dvh - 110px);overflow:auto;background:#fff;color:#34214f;border:1px solid #d8c9e1;border-radius:16px;padding:18px;box-shadow:0 12px 40px #21172c2b;font:14px/1.5 Avenir,"Segoe UI",Arial,sans-serif}
+.title-style-panel[hidden]{display:none!important}
+.title-style-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.title-style-heading strong{font-size:16px}
+.title-style-heading button{border:0;background:none;color:inherit;font-size:23px;line-height:1;padding:4px;cursor:pointer}
+.title-style-panel p{font-size:12px;color:#80718c;margin:7px 0 16px}
+.title-style-panel label{display:block;font-size:12px;font-weight:600;margin:12px 0 5px}
+.title-style-panel select{width:100%;border:1px solid #d8c9e1;border-radius:8px;padding:8px;background:#faf8fc;color:inherit;font:inherit}
+.title-style-size-label{display:flex;align-items:end;justify-content:space-between}
+.title-style-size-label output{font-size:12px;color:#80718c;padding-bottom:5px}
+.title-style-panel input[type=range]{width:100%;accent-color:#79539b;margin:8px 0}
+.title-style-preview{background:#f4eef8;border-radius:9px;padding:14px 12px;margin-top:16px;overflow-wrap:anywhere}
+.title-style-reset{width:100%;margin-top:14px;padding:8px;border:1px solid #d8c9e1;border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer}
+html[data-theme="dark"] .title-style-launcher,html[data-theme="dark"] .title-style-panel{background:#302638;color:#eee7f2;border-color:#695278}
+html[data-theme="dark"] .title-style-panel select,html[data-theme="dark"] .title-style-preview{background:#41324d;border-color:#695278;color:#eee7f2}
+html[data-theme="dark"] .title-style-panel p,html[data-theme="dark"] .title-style-size-label output{color:#c3b1d0}
+html[data-theme="dark"] .title-style-reset{border-color:#695278}
+@media(max-width:600px){.title-style-launcher{right:14px;bottom:14px}.title-style-panel{right:14px;bottom:66px}}
