@@ -153,3 +153,6 @@ html[data-theme="dark"] #content .progress-target-panel .planner-result,body.dar
 
 /* Use Avenir consistently for split labels and percentage values. */
 #content .planner-course-info.planner-assessment-split,#content .planner-course-info.planner-assessment-split *{font-family:Avenir,"Avenir Next","Segoe UI",Arial,sans-serif!important}
+
+/* Keep exams separate from the coursework list in the grade planner. */
+#content .planner-exam-section{margin-top:24px}
