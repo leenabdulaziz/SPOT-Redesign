@@ -99,3 +99,7 @@ html[data-theme="dark"] .inline-course-panel .submit-platform-label{color:#f1e8f
 .inline-course-panel .spot-table th:nth-child(6){width:16%!important}
 .inline-course-panel .spot-table td:nth-child(5){padding-left:14px!important;padding-right:4px!important}
 .inline-course-panel .spot-table td:nth-child(6),.inline-course-panel .spot-table th:nth-child(6){padding-left:6px!important}
+
+/* Platform names are normal-weight links, not bold. */
+.inline-course-panel .submit-platform-label{font-weight:400!important}
+.inline-course-panel .submit-platform,.inline-course-panel .submit-platform:link,.inline-course-panel .submit-platform:visited{font-weight:400!important}
