@@ -131,3 +131,10 @@ html[data-theme="dark"] #content .academic-year-result strong{color:#d5b2ed}
 html[data-theme="dark"] #content .semester-results-group .semester-table-header>th{background:#3b3045!important;border-color:#554460!important}
 html[data-theme="dark"] #content .semester-results-group .semester-table-header .semester-results-heading{color:#dbc1ef}
 @media(max-width:767px){#content .semester-results-group .semester-table-header>th{padding:12px 16px!important}#content .semester-results-group .overview-results-table tbody tr .result-course-title{font-size:17px!important}}
+
+/* The selected module is already named in the dropdown. */
+#content .planner-course-info.planner-assessment-split{justify-content:flex-start;align-items:center;gap:20px;flex-wrap:nowrap;padding:16px 0;margin-bottom:12px}
+#content .planner-assessment-split>span:not(.planner-split-divider){font-size:14px;line-height:1.5}
+#content .planner-assessment-split strong{font-weight:600;color:inherit}
+#content .planner-assessment-split .planner-split-divider{display:block;width:1px;height:22px;flex:0 0 1px;background:var(--border)}
+@media(max-width:480px){#content .planner-course-info.planner-assessment-split{gap:14px}#content .planner-assessment-split>span:not(.planner-split-divider){font-size:13px}}
