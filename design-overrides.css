@@ -89,3 +89,13 @@ html[data-theme="dark"] .submit-platform-fallback{color:#e2c3f2}
 .inline-course-panel .submit-platform:hover .submit-platform-label{text-decoration:underline!important}
 html[data-theme="dark"] .inline-course-panel .submit-platform,
 html[data-theme="dark"] .inline-course-panel .submit-platform-label{color:#f1e8fa!important}
+
+/* Keep Grade close to Submission, rather than separated by a large blank area. */
+.inline-course-panel .spot-table th:nth-child(1){width:32%!important}
+.inline-course-panel .spot-table th:nth-child(2){width:9%!important}
+.inline-course-panel .spot-table th:nth-child(3){width:14%!important}
+.inline-course-panel .spot-table th:nth-child(4){width:13%!important}
+.inline-course-panel .spot-table th:nth-child(5){width:16%!important}
+.inline-course-panel .spot-table th:nth-child(6){width:16%!important}
+.inline-course-panel .spot-table td:nth-child(5){padding-left:14px!important;padding-right:4px!important}
+.inline-course-panel .spot-table td:nth-child(6),.inline-course-panel .spot-table th:nth-child(6){padding-left:6px!important}
