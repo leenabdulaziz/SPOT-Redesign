@@ -269,29 +269,3 @@ END FONT PLAYGROUND */
 
 /* Temporary local visual styling tool. Remove this block after design approval. */
 const overrideLink=document.querySelector('link[href^="design-overrides.css"]');if(overrideLink)overrideLink.href='design-overrides.css?v='+Date.now();
-
-/* Live course-title styling controls. Preferences stay in this browser. */
-(() => {
- const key='spot-course-title-style-v1';
- const families={Georgia:'Georgia,"Times New Roman",serif',Avenir:'Avenir,"Avenir Next","Segoe UI",Arial,sans-serif',System:'-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif'};
- const defaults={size:21,weight:400,font:'Georgia'};
- const normalize=value=>({size:Number.isFinite(Number(value?.size))?Math.min(32,Math.max(14,Number(value.size))):21,weight:Number(value?.weight)===700?700:400,font:Object.hasOwn(families,value?.font)?value.font:'Georgia'});
- let saved=null;try{saved=JSON.parse(localStorage.getItem(key)||'null');}catch{}
- let prefs=saved?normalize(saved):{...defaults};
- const style=document.createElement('style');style.id='spot-title-style-preview';document.head.appendChild(style);
- const launcher=document.createElement('button');launcher.type='button';launcher.className='title-style-launcher';launcher.textContent='Aa · Style';launcher.setAttribute('aria-expanded','false');launcher.setAttribute('aria-controls','spot-title-style-panel');
- const panel=document.createElement('section');panel.id='spot-title-style-panel';panel.className='title-style-panel';panel.hidden=true;panel.setAttribute('aria-label','Course title style');
- panel.innerHTML='<div class="title-style-heading"><strong>Course title style</strong><button type="button" data-title-close aria-label="Close style panel">×</button></div><p>Try changes live. Saved in this browser.</p><label for="title-font">Font</label><select id="title-font"><option value="Georgia">Georgia</option><option value="Avenir">Avenir</option><option value="System">System</option></select><div class="title-style-size-label"><label for="title-size">Size</label><output id="title-size-value" for="title-size"></output></div><input id="title-size" type="range" min="14" max="32" step="1"><label for="title-weight">Weight</label><select id="title-weight"><option value="400">Regular</option><option value="700">Bold</option></select><div class="title-style-preview" aria-hidden="true">User Experience</div><button type="button" class="title-style-reset">Reset to default</button>';
- document.body.append(launcher,panel);
- const size=panel.querySelector('#title-size'),font=panel.querySelector('#title-font'),weight=panel.querySelector('#title-weight'),output=panel.querySelector('#title-size-value'),preview=panel.querySelector('.title-style-preview');
- function sync(){size.value=String(prefs.size);font.value=prefs.font;weight.value=String(prefs.weight);output.textContent=prefs.size+' px';preview.style.fontFamily=families[prefs.font];preview.style.fontSize=prefs.size+'px';preview.style.fontWeight=String(prefs.weight);}
- function apply(persist=true){prefs=normalize({size:size.value,weight:weight.value,font:font.value});style.textContent='#content .semester-results-group .overview-results-table tbody tr .result-course-title{font-family:'+families[prefs.font]+'!important;font-size:'+prefs.size+'px!important;font-weight:'+prefs.weight+'!important;}';sync();if(persist)try{localStorage.setItem(key,JSON.stringify(prefs));}catch{}}
- function close(){panel.hidden=true;launcher.setAttribute('aria-expanded','false');}
- launcher.addEventListener('click',()=>{panel.hidden=!panel.hidden;launcher.setAttribute('aria-expanded',String(!panel.hidden));if(!panel.hidden)font.focus();});
- panel.querySelector('[data-title-close]').addEventListener('click',()=>{close();launcher.focus();});
- size.addEventListener('input',()=>apply());font.addEventListener('change',()=>apply());weight.addEventListener('change',()=>apply());
- panel.querySelector('.title-style-reset').addEventListener('click',()=>{prefs={...defaults};style.textContent='';try{localStorage.removeItem(key);}catch{}sync();});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){close();launcher.focus();}});
- document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!launcher.contains(e.target))close();});
- sync();if(saved)apply(false);
-})();
