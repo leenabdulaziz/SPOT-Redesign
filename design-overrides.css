@@ -108,3 +108,17 @@ html[data-theme="dark"] .inline-course-panel .submission-info{color:#c5a8dc!impo
 
 /* Keep Git tag help inside the viewport, outside clipped table containers. */
 .spot-floating-hint{overflow-wrap:anywhere;max-height:calc(100vh - 24px);overflow:hidden}
+
+/* Separate semester tables and put course titles before their quieter codes. */
+#content .semester-results-group{min-width:0;margin:0 0 28px}
+#content .semester-results-heading{margin:0 0 11px;padding:0 2px;text-align:left;font-size:13px;line-height:1.4;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#content .semester-results-group .overview-results-table tbody tr .result-course-title{display:inline;text-align:left;font-size:16px!important;font-weight:650!important;line-height:1.45!important;white-space:normal;overflow-wrap:anywhere;color:var(--ink)!important}
+#content .semester-results-group .result-course-code{margin-top:5px;font-size:12px;line-height:1.4;font-weight:400;letter-spacing:.025em;color:var(--muted)}
+#content .semester-results-group .overview-results-table tbody tr:last-child{border-bottom:0!important}
+#content .academic-year-result{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 22px;font-size:14px}
+#content .academic-year-result strong{color:var(--purple)}
+html[data-theme="dark"] #content .semester-results-heading{color:#c6b6d2}
+html[data-theme="dark"] #content .semester-results-group .overview-results-table .result-course-title{color:#eee7f2!important}
+html[data-theme="dark"] #content .semester-results-group .result-course-code{color:#b9a9c5}
+html[data-theme="dark"] #content .academic-year-result strong{color:#d5b2ed}
+@media(max-width:767px){#content .semester-results-group{margin-bottom:22px}#content .semester-results-group .overview-results-table tbody tr .result-course-title{font-size:14px!important}#content .semester-results-group .result-course-code{font-size:11px}}
