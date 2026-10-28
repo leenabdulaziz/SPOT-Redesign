@@ -55,3 +55,26 @@
 .inline-course-panel .spot-table td.fp-submit-cell .fp-platform{font-size:11px;gap:5px}
 .inline-course-panel .spot-table td.fp-submit-cell .fp-platform-logo{width:15px;height:15px}
 }
+
+/* Course planner: compact browsable list and familiar course cards. */
+.fp-course-list{border:1px solid #e8dfed;border-radius:14px;overflow:hidden;background:#fff}
+.fp-course-row{display:flex;align-items:center;gap:15px;padding:14px 17px;border-bottom:1px solid #eee8f1}
+.fp-course-row:last-child{border-bottom:0}
+.fp-course-row:hover{background:#faf7fc}
+.fp-course-chosen{background:#f7f1fb}
+.fp-course-needed{box-shadow:inset 4px 0 #bc9a54;background:#fcf8ed}
+.fp-course-info{border:0;background:transparent;text-align:left;display:flex;flex-direction:column;gap:4px;flex:1;min-width:0;cursor:pointer;color:#382c46}
+.fp-course-info:hover .fp-course-name{text-decoration:underline}
+.fp-course-name{font-size:14px;font-weight:650}
+.fp-course-info small{font-size:11px;color:#82748d}
+.fp-course-add{border:1px solid #d8c5e5;background:#fff;color:#694b85;border-radius:9px;padding:7px 12px;white-space:nowrap;cursor:pointer}
+.fp-course-chosen .fp-course-add{background:#ede4f4}
+.fp-needed-label{font-size:11px;color:#87672f;background:#f6e9cb;border-radius:6px;padding:5px 8px}
+.fp-planned-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.fp-planned-card{background:#fff;border:1px solid #e8dfed;border-radius:14px;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.fp-planned-card h3{font-family:Georgia,serif;font-size:19px;color:#38274b;margin:0}
+.fp-planned-card p{color:#82748d;font-size:12px;margin:0}
+.fp-planned-card button,.fp-detail button{border:0;background:transparent;color:#72518c;cursor:pointer;padding:3px 0}
+.fp-detail{background:#faf8fc;border:1px solid #e8dfed;border-radius:14px;padding:20px}
+.fp-prereq-link{text-decoration:underline}
+@media(max-width:650px){.fp-course-row{flex-wrap:wrap}.fp-needed-label{order:3}.fp-course-add{margin-left:auto}}
