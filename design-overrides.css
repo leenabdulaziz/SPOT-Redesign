@@ -74,3 +74,18 @@ html[data-theme="dark"] .submit-platform-fallback{color:#e2c3f2}
 .planner-missing-compact .planner-remaining-inline{display:block!important;margin-top:5px!important;font-weight:500!important;line-height:1.5!important}
 .planner-missing-compact>strong{display:block!important;margin-bottom:6px!important}
 .planner-missing-compact .planner-remaining-inline small{font-size:inherit!important;opacity:.75!important}
+
+/* Balanced six-column course details, consistent with the reference screenshot. */
+.inline-course-panel .spot-table th:nth-child(1){width:32%!important}
+.inline-course-panel .spot-table th:nth-child(2){width:9%!important}
+.inline-course-panel .spot-table th:nth-child(3){width:13%!important}
+.inline-course-panel .spot-table th:nth-child(4){width:12%!important}
+.inline-course-panel .spot-table th:nth-child(5){width:22%!important}
+.inline-course-panel .spot-table th:nth-child(6){width:12%!important}
+.inline-course-panel .spot-table th,.inline-course-panel .spot-table td{padding:13px 14px!important}
+.inline-course-panel .spot-table td:nth-child(5){padding-left:22px!important}
+.inline-course-panel .spot-table td:nth-child(6),.inline-course-panel .spot-table th:nth-child(6){padding-left:24px!important}
+.inline-course-panel .submit-platform,.inline-course-panel .submit-platform:link,.inline-course-panel .submit-platform:visited,.inline-course-panel .submit-platform-label{color:var(--text,#30243c)!important;text-decoration:none!important}
+.inline-course-panel .submit-platform:hover .submit-platform-label{text-decoration:underline!important}
+html[data-theme="dark"] .inline-course-panel .submit-platform,
+html[data-theme="dark"] .inline-course-panel .submit-platform-label{color:#f1e8fa!important}
