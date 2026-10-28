@@ -150,3 +150,6 @@ html[data-theme="dark"] #content .semester-results-group .semester-table-header 
 html[data-theme="dark"] #content .planner-assessment-split>span:not(.planner-split-divider){color:#d6cadd!important}
 html[data-theme="dark"] #content .planner-assessment-split .planner-split-divider{background:#65536f!important}
 html[data-theme="dark"] #content .progress-target-panel .planner-result,body.dark-mode #content .progress-target-panel .planner-result{background:#3a2f45!important;border:1px solid #665174!important;border-radius:12px;padding:19px 20px;color:#f2ebf6!important}
+
+/* Use Avenir consistently for split labels and percentage values. */
+#content .planner-course-info.planner-assessment-split,#content .planner-course-info.planner-assessment-split *{font-family:Avenir,"Avenir Next","Segoe UI",Arial,sans-serif!important}
