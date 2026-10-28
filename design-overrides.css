@@ -46,3 +46,25 @@ html[data-theme="dark"] .planner-remaining-list li{background:#382e42;border-col
 .submit-platform:hover{background:rgba(145,105,172,.14);outline:1px solid rgba(145,105,172,.3)}
 html[data-theme="dark"] .submit-platform-fallback{color:#e2c3f2}
 @media(max-width:720px){.inline-course-panel .table-scroll{overflow-x:auto!important}.inline-course-panel .spot-table{min-width:710px!important}}
+
+/* Restore readable assessment table: no overlap, visible platform names. */
+.inline-course-panel .spot-table{table-layout:fixed!important;border-collapse:collapse!important;width:100%!important}
+.inline-course-panel .spot-table th:nth-child(1){width:34%!important}
+.inline-course-panel .spot-table th:nth-child(2){width:8%!important}
+.inline-course-panel .spot-table th:nth-child(3){width:13%!important}
+.inline-course-panel .spot-table th:nth-child(4){width:11%!important}
+.inline-course-panel .spot-table th:nth-child(5){width:22%!important}
+.inline-course-panel .spot-table th:nth-child(6){width:12%!important}
+.inline-course-panel .spot-table th,.inline-course-panel .spot-table td{padding:13px 12px!important;white-space:normal!important;min-width:0!important;overflow-wrap:break-word!important}
+.inline-course-panel .spot-table td:first-child{overflow-wrap:anywhere!important;word-break:normal!important}
+.inline-course-panel .spot-table .coursework-name-accent{display:inline!important;overflow-wrap:anywhere!important;white-space:normal!important;line-height:1.5!important}
+.inline-course-panel .spot-table .coursework-name-accent::before{display:none!important}
+.inline-course-panel .spot-table td:first-child::before{content:"";display:inline-block;vertical-align:middle;width:3px;height:21px;background:#a47dc4;border-radius:4px;margin-right:12px}
+.inline-course-panel .spot-table .git-tag-wrap{display:inline-flex!important;margin-left:8px!important;vertical-align:middle}
+.inline-course-panel .spot-table th:nth-child(4),.inline-course-panel .spot-table td:nth-child(4){text-align:left!important}
+.inline-course-panel .submit-platforms{align-items:flex-start!important;gap:5px!important}
+.inline-course-panel .submit-platform{width:auto!important;height:auto!important;min-height:21px!important;display:inline-flex!important;justify-content:flex-start!important;gap:7px!important;white-space:nowrap!important}
+.inline-course-panel .submit-platform img{width:18px!important;height:18px!important;flex:none}
+.inline-course-panel .submit-platform-label{display:inline!important;font-size:12px!important;font-weight:550!important;color:inherit!important}
+.inline-course-panel .spot-table .assessment-grade-display{white-space:nowrap!important}
+@media(max-width:900px){.inline-course-panel .table-scroll{overflow-x:auto!important}.inline-course-panel .spot-table{min-width:930px!important}}
