@@ -115,8 +115,8 @@ function grades(){
 const plannerDemoEntries=course=>{
  const parts=splitFor(course)?.split('/').map(Number), assessments=course.assessments||[];
  if(!parts||!assessments.length)return [];
- const entries=assessments.map((a,i)=>({name:a.name,weight:Number(a.weight)*parts[0]/100,mark:null}));
- if(parts[1]>0)entries.push({name:"Exam",weight:parts[1],mark:null});
+ const entries=assessments.map((a,i)=>({name:a.name,kind:'coursework',weight:Number(a.weight)*parts[0]/100,mark:null}));
+ if(parts[1]>0)entries.push({name:"Exam",kind:"exam",weight:parts[1],mark:null});
  // Stable demo scenarios: completed modules, one result left, and multiple results left.
  const scenarios={COMP33511:"complete",COMP34111:"partial",COMP34711:"one-left",COMP34212:"partial",COMP34612:"complete",COMP34812:"one-left",COMP30040:"partial"};
  const scenario=scenarios[course.code]||"partial";
@@ -135,9 +135,9 @@ function renderPlannerAssessments(){
  const assessments=course.assessments||[];
  let html='<div class="planner-course-info planner-assessment-split">'+(parts?'<span>Coursework: <strong>'+parts[0]+'%</strong></span><span class="planner-split-divider" aria-hidden="true"></span><span>Exam: <strong>'+parts[1]+'%</strong></span>':'<span>Assessment breakdown unavailable</span>')+'</div>';
  if(!assessments.length){holder.innerHTML=html+'<p>Assessment details have not been published for this module.</p>';if(summary)summary.innerHTML='';return;}
- html+='<div class="planner-assessment-head"><span>Assessment</span><span>Module weight</span><span>Result</span></div>';
- const demo=plannerDemoEntries(course);
- html+=demo.map(a=>'<div class="planner-assessment-row"><span>'+escape(a.name)+'</span><span>'+a.weight.toFixed(1)+'%</span><span class="planner-recorded-mark">'+(a.mark===null?'Awaiting mark':a.mark.toFixed(1)+'%')+'</span></div>').join('');
+ const demo=plannerDemoEntries(course),coursework=demo.filter(a=>a.kind==='coursework'&&a.weight>0),exam=demo.find(a=>a.kind==='exam');
+ if(coursework.length)html+='<section class="planner-coursework-section" aria-label="Coursework"><div class="planner-assessment-head"><span>Coursework</span><span>Module weight</span><span>Result</span></div>'+coursework.map(a=>'<div class="planner-assessment-row"><span>'+escape(a.name)+'</span><span>'+a.weight.toFixed(1)+'%</span><span class="planner-recorded-mark">'+(a.mark===null?'Awaiting mark':a.mark.toFixed(1)+'%')+'</span></div>').join('')+'</section>';
+ if(exam)html+='<section class="planner-exam-section" aria-label="Exam"><div class="planner-assessment-head"><span>Exam</span><span>Module weight</span><span>Result</span></div><div class="planner-assessment-row"><span>Exam result</span><span>'+exam.weight.toFixed(1)+'%</span><span class="planner-recorded-mark">'+(exam.mark===null?'Awaiting mark':exam.mark.toFixed(1)+'%')+'</span></div></section>';
  holder.innerHTML=html;updatePlanner();
 }
 function updatePlanner(){
