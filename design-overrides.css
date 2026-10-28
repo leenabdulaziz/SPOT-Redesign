@@ -53,3 +53,22 @@ body *:not(svg):not(path):not(circle):not(rect):not(line):not(polyline):not(poly
 .planner-remaining-name{font-weight:650}
 .planner-remaining-weight{font-size:12px;white-space:nowrap;opacity:.8}
 html[data-theme="dark"] .planner-remaining-list li{background:#382e42;border-color:#584665;color:#f2eaf7}
+
+/* Course results: no individual cell boxes; emphasize actual module name. */
+.overview-results-table .overview-course-result-row td,
+html[data-theme="dark"] .overview-results-table .overview-course-result-row td{
+ background:transparent!important;
+ box-shadow:none!important;
+ outline:0!important;
+ border-left:0!important;
+ border-right:0!important;
+ border-bottom:1px solid var(--border)!important;
+}
+html[data-theme="dark"] .overview-results-table .overview-course-result-row td{border-bottom-color:#493b51!important}
+.overview-results-table .overview-course-result-row td>*{background:transparent!important;box-shadow:none!important}
+.overview-results-table .overview-course-identity .table-course-link{display:block!important;font-size:12px!important;font-weight:650!important;letter-spacing:.025em!important;margin:0 0 4px!important}
+.overview-results-table .overview-course-name{font-family:Avenir,"Avenir Next",Arial,sans-serif!important;font-size:17px!important;line-height:1.4!important;font-weight:700!important;color:#30263b!important}
+html[data-theme="dark"] .overview-results-table .overview-course-name{color:#f3eaf7!important}
+.overview-results-table .released-mark{font-size:19px!important;font-weight:750!important;line-height:1.2!important}
+.overview-results-table .overview-course-result-row td:last-child{text-align:right!important}
+@media(max-width:850px){.overview-results-table .overview-course-name{font-size:15px!important}}
