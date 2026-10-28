@@ -138,3 +138,7 @@ html[data-theme="dark"] #content .semester-results-group .semester-table-header 
 #content .planner-assessment-split strong{font-weight:600;color:inherit}
 #content .planner-assessment-split .planner-split-divider{display:block;width:1px;height:22px;flex:0 0 1px;background:var(--border)}
 @media(max-width:480px){#content .planner-course-info.planner-assessment-split{gap:14px}#content .planner-assessment-split>span:not(.planner-split-divider){font-size:13px}}
+
+/* Stronger course-title hierarchy, retaining Georgia and smaller course codes. */
+#content .semester-results-group .overview-results-table tbody tr .result-course-title{font-size:21px!important;font-weight:700!important;line-height:1.35!important}
+@media(max-width:767px){#content .semester-results-group .overview-results-table tbody tr .result-course-title{font-size:19px!important}}
