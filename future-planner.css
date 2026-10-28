@@ -78,3 +78,12 @@
 .fp-detail{background:#faf8fc;border:1px solid #e8dfed;border-radius:14px;padding:20px}
 .fp-prereq-link{text-decoration:underline}
 @media(max-width:650px){.fp-course-row{flex-wrap:wrap}.fp-needed-label{order:3}.fp-course-add{margin-left:auto}}
+
+/* Allow Git tag help to escape the rounded course panel instead of being clipped by its bottom edge. */
+.inline-course-panel{overflow:visible!important}
+.inline-course-panel .table-scroll{overflow:visible!important}
+.inline-course-panel .git-tag-wrap{position:relative;z-index:2}
+.inline-course-panel .git-tag-wrap:hover,.inline-course-panel .git-tag-wrap:focus-within{z-index:200}
+.inline-course-panel .git-tag-tooltip{top:calc(100% + 12px);bottom:auto;left:0;right:auto;transform:none;width:310px;max-width:min(310px,calc(100vw - 60px));min-width:0;box-sizing:border-box;white-space:normal;overflow-wrap:break-word;z-index:201}
+.inline-course-panel .git-tag-tooltip:after{top:auto;bottom:100%;left:25px;right:auto;margin-left:0;border:6px solid transparent;border-bottom-color:#28232e}
+@media(max-width:899px){.inline-course-panel .table-scroll{overflow-x:auto!important;overflow-y:visible!important}}
