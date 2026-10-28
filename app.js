@@ -130,7 +130,7 @@ function renderPlannerAssessments(){
  if(!course){holder.innerHTML='<p>Choose a module to view its assessments.</p>';if(summary)summary.innerHTML='';return;}
  const parts=splitFor(course)?.split('/').map(Number);
  const assessments=course.assessments||[];
- let html='<div class="planner-course-info"><strong>'+escape(course.code)+' · '+escape(course.name)+'</strong><span>'+(parts?'Coursework '+parts[0]+'% · Exam '+parts[1]+'%':'Assessment breakdown unavailable')+'</span></div>';
+ let html='<div class="planner-course-info planner-assessment-split">'+(parts?'<span>Coursework <strong>'+parts[0]+'%</strong></span><span class="planner-split-divider" aria-hidden="true"></span><span>Exam <strong>'+parts[1]+'%</strong></span>':'<span>Assessment breakdown unavailable</span>')+'</div>';
  if(!assessments.length){holder.innerHTML=html+'<p>Assessment details have not been published for this module.</p>';if(summary)summary.innerHTML='';return;}
  html+='<div class="planner-assessment-head"><span>Assessment</span><span>Module weight</span><span>Result</span></div>';
  const demo=plannerDemoEntries(course);
