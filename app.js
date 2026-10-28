@@ -117,8 +117,11 @@ const plannerDemoEntries=course=>{
  if(!parts||!assessments.length)return [];
  const entries=assessments.map((a,i)=>({name:a.name,weight:Number(a.weight)*parts[0]/100,mark:null}));
  if(parts[1]>0)entries.push({name:"Exam",weight:parts[1],mark:null});
- // Keep at least one assessment outstanding, so the required-mark calculation is demonstrable.
- const count=entries.length, knownCount=Math.max(1,Math.floor(count/2));
+ // Stable demo scenarios: completed modules, one result left, and multiple results left.
+ const scenarios={COMP33511:"complete",COMP34111:"partial",COMP34711:"one-left",COMP34212:"partial",COMP34612:"complete",COMP34812:"one-left",COMP30040:"partial"};
+ const scenario=scenarios[course.code]||"partial";
+ const count=entries.length;
+ const knownCount=scenario==="complete"?count:scenario==="one-left"?Math.max(0,count-1):Math.min(count-1,Math.max(1,Math.floor(count/2)));
  entries.forEach((e,i)=>{if(i<knownCount)e.mark=[72,66,78,70,74][i%5];});
  return entries;
 };
