@@ -212,7 +212,7 @@
     if (!core.length) return "";
     const cr = core.reduce((t, m) => t + m.credits, 0);
     const what = core.length === 1 ? core[0].name : core.length + " core modules";
-    return '<p class="fp-core-note" title="' + esc(core.map(m => m.name).join(", ")) + '">Includes ' + esc(what) + " (" + cr + " cr, core)</p>";
+    return '<p class="fp-core-note" title="' + esc(core.map(m => m.name).join(", ")) + '">Includes ' + esc(what) + " (" + cr + (core.length === 1 ? " cr, core)" : " cr)") + "</p>";
   }
 
   const CAL_ICON = '<svg class="fp-cal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"/></svg>';
@@ -256,14 +256,14 @@
     else action = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
     const reqs = m.requires.map(r => {
       const rm = BY_CODE.get(r);
-      return { rm, have: isTaken(rm) || rm.core || inPlan(r, auto), when: "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Sem " + rm.semester : "") };
+      return { rm, have: isTaken(rm) || rm.core || inPlan(r, auto), when: "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Semester " + rm.semester : "") };
     });
     // Quiet when covered, one small gold pill when missing.
     const needs = reqs.length
       ? '<div class="fp-pq"><span class="fp-pq-label">Pre-req</span>' + reqs.map(x => x.have
           ? '<span class="fp-pq-ok" title="You already have this covered"><span aria-hidden="true">✓</span> ' + esc(x.rm.name) + "</span>"
           : '<span class="fp-pq-warn" title="Not in your plan yet. Planning this module adds it for you."><span aria-hidden="true">⚠</span> ' + esc(x.rm.name) +
-            ' <span class="fp-pq-when">· Y' + x.rm.year + (x.rm.semester === 0 ? " Full yr" : x.rm.semester ? " Sem " + x.rm.semester : "") + "</span></span>").join("") + "</div>"
+            '<span class="fp-pq-when">' + x.when + "</span></span>").join("") + "</div>"
       : '<p class="fp-prq-none">No pre-req</p>';
     return '<li class="fp-acard' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
       '<span class="fp-acard-code">' + esc(m.code) + " · " + m.credits + " cr</span>" +

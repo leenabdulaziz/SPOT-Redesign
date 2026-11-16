@@ -402,3 +402,9 @@ html[data-theme="dark"] .fp-pv2-empty{background:#2f2938}
 .fp-pv2-foot{display:flex;justify-content:flex-end;padding-top:10px;border-top:1px solid var(--border)}
 .fp-pv2-foot .text-link{font-size:12px}
 .fp-pitem{padding-right:22px}.fp-pitem-x{position:absolute;right:-4px;top:-1px;margin:0}
+/* Quieter credit ring text; professional year/semester wording */
+.fp-ring-text b{font-size:13px;font-weight:600;letter-spacing:-.1px}
+.fp-ring-text small{font-size:10px}
+.fp-pq-when{font-weight:400;opacity:.8;white-space:normal}
+.fp-pq-warn{padding:6px 11px}
+.fp-pq-when{display:block;margin:1px 0 0 18px;font-size:11px;font-weight:400;opacity:.85}
