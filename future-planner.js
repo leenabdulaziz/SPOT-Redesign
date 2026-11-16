@@ -198,7 +198,7 @@
         '<span class="fp-pitem-cr">' + m.credits + " cr</span>" +
         '<button type="button" class="fp-pitem-x" data-fp-toggle="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + '" title="Remove">×</button></li>';
     }
-    return '<li class="fp-pitem is-auto"><span class="fp-pitem-name">' + label(m) + ' <span class="fp-pre-tag" title="Pre-req for ' + esc(joinNames(neededBy(m.code, auto))) + '">Pre-req</span></span>' +
+    return '<li class="fp-pitem is-auto"><span class="fp-pitem-name">' + label(m) + ' <span class="fp-pre-tag">Pre-req</span><small class="fp-pre-for">for ' + esc(joinNames(neededBy(m.code, auto))) + "</small></span>" +
       '<span class="fp-pitem-cr">' + m.credits + " cr</span></li>";
   }
 
@@ -252,7 +252,7 @@
     const mine = S.planned.has(m.code), isAuto = auto.has(m.code);
     let action;
     if (mine) action = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
-    else if (isAuto) action = '<span class="fp-pre-tag fp-pre-tag-lg" title="Added to your plan as a pre-req for ' + esc(joinNames(neededBy(m.code, auto))) + '">Added as pre-req</span>';
+    else if (isAuto) action = '<div class="fp-pre-added"><span class="fp-pre-tag fp-pre-tag-lg">Added as pre-req</span><span class="fp-pre-for">for ' + esc(joinNames(neededBy(m.code, auto))) + "</span></div>";
     else action = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
     const reqs = m.requires.map(r => {
       const rm = BY_CODE.get(r);

@@ -439,3 +439,8 @@ html[data-theme="dark"] .fp-acard-title{border-bottom-color:#41374c}
 @supports not (grid-template-rows: subgrid){
   .fp-acard-title{min-height:calc(2 * 1.25em + 14px)}
 }
+/* "for <module>" line under pre-req tags */
+.fp-pre-added{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.fp-pre-for{display:block;font-size:11.5px;font-weight:600;line-height:1.35;color:var(--fp-gold-ink)}
+.fp-pitem-name .fp-pre-for{margin-top:2px;font-size:11px}
+.fp-pre-tag{cursor:default}
