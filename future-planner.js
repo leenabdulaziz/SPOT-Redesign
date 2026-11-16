@@ -128,7 +128,7 @@
     q: "",
     toast: null, // message after planning a module
     fresh: null, // module just planned (briefly highlighted)
-    all: false, // show the whole module list
+    all: true, // show the whole module list
     wiggle: new Set(), // years that just went over the credit limit (animate once)
     planned: new Set()
   };
@@ -257,13 +257,14 @@
     else action = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
     const reqs = m.requires.map(r => {
       const rm = BY_CODE.get(r);
-      return { rm, have: isTaken(rm) || rm.core || inPlan(r, auto), when: "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Semester " + rm.semester : "") };
+      return { rm, status: isTaken(rm) ? "taken" : (rm.core || inPlan(r, auto)) ? "planned" : "missing", have: isTaken(rm) || rm.core || inPlan(r, auto), when: "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Semester " + rm.semester : "") };
     });
     // Quiet when covered, one small gold pill when missing.
     const missing = reqs.filter(x => !x.have).length;
     const needs = reqs.length
-      ? '<details class="fp-req-details"><summary' + (missing ? ' class="is-missing"' : '') + '>Prerequisites (' + reqs.length + ')' + (missing ? ' · ' + missing + ' to add' : '') + '</summary><div class="fp-pq">' + reqs.map(x => x.have
-          ? '<span class="fp-pq-ok"><span class="fp-req-symbol is-covered" aria-label="Already covered">✓</span><span class="fp-req-name">' + esc(x.rm.name) + '</span></span>'
+      ? '<details class="fp-req-details"><summary' + (missing ? ' class="is-missing"' : '') + '>Prerequisites (' + reqs.length + ')' + (missing ? ' · ' + missing + ' to add' : '') + '</summary><div class="fp-pq">' + reqs.map(x => x.status === "taken"
+          ? '<span class="fp-pq-ok"><span class="fp-req-symbol is-covered" aria-label="Taken or currently studying">✓</span><span class="fp-req-name">' + esc(x.rm.name) + '</span></span>'
+          : x.status === "planned" ? '<span class="fp-pq-ok"><span class="fp-req-symbol is-planned" aria-label="Planned, not yet taken">◷</span><span class="fp-req-name">' + esc(x.rm.name) + '</span></span>'
           : '<span class="fp-pq-warn"><span class="fp-req-symbol is-unselected" aria-label="Not yet chosen">○</span><span class="fp-req-name">' + esc(x.rm.name) + "</span></span>").join("") + "</div></details>"
       : '<p class="fp-no-req">No prerequisites</p>';
     return '<li class="fp-acard' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
@@ -306,7 +307,7 @@
       '<div class="fp-layout">' +
       '<section class="fp-browse" aria-label="Year ' + tab + ' modules"><div class="fp-browse-head"><h2>Year ' + tab + " modules</h2>" +
       '</div>' +
-      semesterColumns(list, auto, q) +
+      '<div class="fp-status-key" aria-label="Prerequisite status key"><span><b class="is-covered">✓</b> Taken / current</span><span><b class="is-planned">◷</b> Planned</span><span><b>○</b> Unselected</span></div>' + semesterColumns(list, auto, q) +
       '</section>' + plan(auto, tab) + '</div><p class="fp-foot">Optional modules only. Prerequisite links are examples. <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
       (S.toast ? '<div class="fp-toast" role="status"><span>' + S.toast + '</span><button type="button" class="fp-x" data-fp-toast-close aria-label="Dismiss">×</button></div>' : "") +
       "</div>";
@@ -359,7 +360,7 @@
     if (t.closest("[data-fp-toast-close]")) { S.toast = null; S.fresh = null; render(); return; }
     if (t.closest("[data-fp-reset]")) { if (confirm("Remove everything from your plan?")) { S.planned.clear(); S.toast = null; persist(); render(); } return; }
     const tab = t.closest("[data-fp-tab]");
-    if (tab) { S.tab = Number(tab.dataset.fpTab); S.q = ""; S.all = false; render(); return; }
+    if (tab) { S.tab = Number(tab.dataset.fpTab); S.q = ""; S.all = true; render(); return; }
     if (t.closest("[data-fp-more]")) { S.all = !S.all; render(); return; }
     const rmBtn = t.closest("[data-fp-remove]");
     if (rmBtn) { removeModule(rmBtn.dataset.fpRemove); persist(); render(); return; }

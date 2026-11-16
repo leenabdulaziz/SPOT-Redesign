@@ -567,3 +567,9 @@ html[data-theme="dark"] .fp-acard .fp-btn.is-on{background:#3b3149;color:#d9c6f0
 .future-planner .fp-acard .fp-btn.is-on{background:var(--purple);color:#fff;box-shadow:none}
 html[data-theme="dark"] .future-planner .fp-acard .fp-btn.is-on{background:#cbb1e8;color:#241c2e}
 .future-planner .fp-acard.is-mine{border-color:var(--purple-2)}
+
+.future-planner .fp-req-symbol.is-planned,.fp-status-key .is-planned{color:var(--purple-2)}
+.fp-status-key{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 16px;color:var(--muted);font-size:11px}
+.fp-status-key span{display:inline-flex;align-items:center;gap:5px}
+.fp-status-key b{font-size:14px;font-weight:600}
+.fp-status-key .is-covered{color:var(--fp-ok)}
