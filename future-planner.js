@@ -189,8 +189,7 @@
       return '<li class="fp-plan-row is-mine' + (S.fresh === m.code ? " is-fresh" : "") + '"><div><strong>' + esc(m.name) + '</strong><span class="fp-why fp-why-mine">You chose this</span></div>' +
         '<button type="button" class="fp-x" data-fp-toggle="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + '" title="Remove">×</button></li>';
     }
-    return '<li class="fp-plan-row is-auto"><div><strong>' + esc(m.name) + '</strong><span class="fp-why">Prerequisite for ' + esc(joinNames(neededBy(m.code, auto))) + "</span></div>" +
-      '<span class="fp-auto-badge">Added automatically</span></li>';
+    return '<li class="fp-plan-row is-auto"><div><strong>' + esc(m.name) + '</strong><span class="fp-why">Added as prerequisite for ' + esc(joinNames(neededBy(m.code, auto))) + "</span></div></li>";
   }
 
   function plan(auto) {
@@ -208,16 +207,15 @@
 
   function card(m, auto) {
     const mine = S.planned.has(m.code), isAuto = auto.has(m.code);
-    const needs = m.requires.length ? "Needs: " + joinNames(m.requires) : "No prerequisites";
-    let foot;
-    if (mine) foot = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
-    else if (isAuto) foot = '<span class="fp-card-auto">Added automatically: prerequisite for ' + esc(joinNames(neededBy(m.code, auto))) + "</span>";
-    else foot = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
-    return '<article class="fp-card' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
-      '<span class="fp-card-code">' + esc(m.code) + " · " + m.credits + " credits</span>" +
-      "<h3>" + esc(m.name) + "</h3>" +
-      '<p class="fp-card-needs">' + esc(needs) + "</p>" +
-      '<div class="fp-card-foot">' + foot + "</div></article>";
+    const sub = isAuto ? "Added as prerequisite"
+      : m.code + (m.requires.length ? " · needs " + joinNames(m.requires) : "");
+    let action;
+    if (mine) action = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
+    else if (isAuto) action = '<span class="fp-in-plan">In plan</span>';
+    else action = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
+    return '<li class="fp-item' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '"><div class="fp-item-text">' +
+      '<span class="fp-item-name">' + esc(m.name) + "</span>" +
+      '<span class="fp-item-sub" title="' + esc(m.code + " · " + m.credits + " credits") + '">' + esc(sub) + "</span></div>" + action + "</li>";
   }
 
   function render() {
@@ -229,15 +227,15 @@
     root.innerHTML = '<div class="future-planner">' +
       '<button type="button" class="back-button" data-fp-back>← My courses</button>' +
       '<div class="fp-header"><div><p class="eyebrow">ACADEMIC PLANNING</p><h1 class="page-title">Course planner</h1>' +
-      '<p class="subtitle">Press <b>Plan</b> on a module you want to take. If it has prerequisites, they\'re added to your plan automatically.</p></div>' +
+      '<p class="subtitle">Plan a module and its prerequisites are added for you.</p></div>' +
       '<label class="fp-year-select">I\'m in <select data-fp-year-now>' + [1, 2].map(y => '<option value="' + y + '"' + (S.currentYear === y ? " selected" : "") + ">Year " + y + "</option>").join("") + "</select></label></div>" +
       plan(auto) +
       '<section class="fp-browse" aria-label="Browse modules"><div class="fp-browse-head"><h2>Browse modules</h2>' +
       '<div class="fp-browse-tools"><div class="fp-tabs" role="tablist">' +
       futureYears().map(y => '<button type="button" role="tab" aria-selected="' + (tab === y) + '" class="' + (tab === y ? "active" : "") + '" data-fp-tab="' + y + '">Year ' + y + "</button>").join("") +
       '</div><input class="search fp-search" type="search" data-fp-search aria-label="Search modules" placeholder="Search…" value="' + esc(S.q) + '"></div></div>' +
-      '<div class="fp-grid">' + (list.length ? list.map(m => card(m, auto)).join("") : '<p class="fp-none">No modules match.</p>') + "</div>" +
-      '<p class="fp-foot">Only optional modules are shown, because core modules are included for everyone. Prototype: most prerequisite links are examples, so confirm with the University. Module list from the <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">published course page ↗</a>.</p></section>' +
+      '<ul class="fp-list">' + (list.length ? list.map(m => card(m, auto)).join("") : '<li class="fp-none">No modules match.</li>') + "</ul>" +
+      '</section><p class="fp-foot">Optional modules only. Prerequisite links are examples. <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
       (S.toast ? '<div class="fp-toast" role="status"><span>' + S.toast + '</span><button type="button" class="fp-x" data-fp-toast-close aria-label="Dismiss">×</button></div>' : "") +
       "</div>";
     const crumb = document.getElementById("breadcrumb-current");
@@ -294,7 +292,7 @@
         (extra.length ? " Its prerequisite" + (extra.length > 1 ? "s " : " ") + esc(joinNames(extra)) + (extra.length > 1 ? " were" : " was") + " added too." : ""), c);
     }
     persist(); render();
-    document.querySelector('.fp-grid [data-fp-toggle="' + c + '"]')?.focus({ preventScroll: true });
+    document.querySelector('.fp-list [data-fp-toggle="' + c + '"]')?.focus({ preventScroll: true });
   });
 
   document.addEventListener("change", e => {
