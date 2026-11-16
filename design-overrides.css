@@ -238,3 +238,12 @@ html[data-theme="dark"] #content .dl-left.is-done{background:rgba(143,211,173,.1
 .dl-page button:focus-visible,.dl-page a:focus-visible,.dl-page select:focus-visible,.dl-page input:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px}
 @media(max-width:1100px){.dl-agenda-tools .search{margin-left:0}.dl-agenda-row{grid-template-columns:minmax(0,1fr) 120px;gap:10px}.dl-extension,.dl-agenda-submitted{grid-column:1/-1;justify-self:start}}
 @media(max-width:600px){.dl-agenda-tools{gap:8px}.dl-agenda-tools .search{width:100%;order:3}.dl-agenda-tools select{width:100%;order:4}.dl-agenda-tools .dl-toggle:last-child{margin-left:auto}.dl-day-group{grid-template-columns:54px minmax(0,1fr);gap:12px;padding:12px}.dl-date-tile strong{font-size:22px}.dl-agenda-row{grid-template-columns:1fr}.dl-agenda-due{display:flex;gap:8px;flex-wrap:wrap}.dl-agenda-due small{margin:0}}
+
+/* One uninterrupted agenda, with dates only in the date tiles. */
+.dl-agenda{gap:0;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--paper)}
+.dl-day-group{border:0;border-radius:0;background:none;padding:14px 20px}
+.dl-day-group+.dl-day-group{border-top:1px solid var(--border)}
+.dl-agenda-tools .search{margin-left:0;margin-right:auto}
+.dl-agenda-due{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted)}
+.dl-agenda-due>span{font-size:17px}
+.dl-agenda-info h2{font-size:13px;line-height:1.4}

@@ -82,7 +82,7 @@ const deadlineTitle=a=>a.name.replace(/^\d+-[^-]+-S-/,'').replace(/-/g,' ');
 function deadlinesPage(){
  const all=deadlines();
  const query=state.deadlineSearch.trim().toLowerCase();
- const items=all.filter(a=>(state.deadlinePeriod==='past'?dueDays(a.due)<0:dueDays(a.due)>=0)&&(!state.deadlineCourse||a.course.id===state.deadlineCourse)&&(!query||[a.name,deadlineTitle(a),a.course.name,a.course.code].join(' ').toLowerCase().includes(query)));
+ const items=all.filter(a=>(dueDays(a.due)>=0)&&(!state.deadlineCourse||a.course.id===state.deadlineCourse)&&(!query||[a.name,deadlineTitle(a),a.course.name,a.course.code].join(' ').toLowerCase().includes(query)));
 
  const first=items.find(a=>dueDays(a.due)>=0)||items[0];
  const base=state.calendarMonth||((first?.due||new Date().toISOString().slice(0,10)).slice(0,7));
@@ -97,15 +97,15 @@ function deadlinesPage(){
 
  const groups=new Map();
  items.forEach(a=>{if(!groups.has(a.due))groups.set(a.due,[]);groups.get(a.due).push(a);});
- const dates=[...groups.keys()].sort((a,b)=>state.deadlinePeriod==='past'?b.localeCompare(a):a.localeCompare(b));
+ const dates=[...groups.keys()].sort();
  const agenda=dates.length?'<div class="dl-agenda">'+dates.map(day=>{
   const d=date(day);
   return '<section class="dl-day-group" aria-label="'+formatDate(day)+'"><div class="dl-date-tile"><strong>'+d.getDate()+'</strong><span>'+d.toLocaleDateString('en-GB',{month:'short'})+'</span><small>'+d.getFullYear()+'</small></div><div class="dl-day-items">'+groups.get(day).map(a=>
-   '<article class="dl-agenda-row"><div class="dl-agenda-info"><h2 title="'+escape(a.name)+'">'+escape(deadlineTitle(a))+'</h2><button type="button" class="dl-course-link" data-course="'+escape(a.course.id)+'">'+escape(a.course.code)+' · '+escape(a.course.name)+'</button></div><div class="dl-agenda-due"><time datetime="'+escape(a.due+(a.dueTime?'T'+a.dueTime:''))+'">'+formatDate(a.due)+'</time><small>'+escape(a.dueTime||'Time not published')+'</small></div>'+(submissionDone(a)?'<span class="dl-agenda-submitted">✓ Submitted</span>':'<a class="dl-extension" href="'+extensionLink+'" target="_blank" rel="noopener noreferrer" title="Check eligibility and application guidance">Request extension ↗</a>')+'</article>').join('')+'</div></section>';
+   '<article class="dl-agenda-row"><div class="dl-agenda-info"><h2 title="'+escape(a.name)+'">'+escape(a.name)+'</h2><button type="button" class="dl-course-link" data-course="'+escape(a.course.id)+'">'+escape(a.course.code)+' · '+escape(a.course.name)+'</button></div><div class="dl-agenda-due"><span aria-hidden="true">◷</span> <time datetime="'+escape(a.due+'T'+(a.dueTime||'14:00'))+'">'+escape((()=>{const [h,m]=(a.dueTime||'14:00').split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h>=12?' p.m.':' a.m.');})())+'</time></div>'+(submissionDone(a)?'<span class="dl-agenda-submitted">✓ Submitted</span>':'<a class="dl-extension" href="'+extensionLink+'" target="_blank" rel="noopener noreferrer" title="Check eligibility and application guidance">Apply for extension ↗</a>')+'</article>').join('')+'</div></section>';
  }).join('')+'</div>':'<p class="dl-agenda-empty" role="status">No '+(state.deadlinePeriod==='past'?'past':'upcoming')+' deadlines'+(query||state.deadlineCourse?' match your filters.':'.')+'</p>';
  const next=all.find(a=>dueDays(a.due)>=0&&!submissionDone(a));
  const toggle=(attr,value,label,active)=>'<button type="button" '+attr+'="'+value+'" class="'+(active?'selected':'')+'" aria-pressed="'+active+'">'+label+'</button>';
- const tools='<div class="dl-agenda-tools"><div class="dl-toggle" role="group" aria-label="Deadline period">'+toggle('data-deadline-period','upcoming','Upcoming',state.deadlinePeriod==='upcoming')+toggle('data-deadline-period','past','Past',state.deadlinePeriod==='past')+'</div><input type="search" id="deadline-search" class="search" aria-label="Search assessments" placeholder="Search assessments…" value="'+escape(state.deadlineSearch)+'"><select id="deadline-course" aria-label="Filter by course"><option value="">All courses</option>'+data.courses.map(c=>'<option value="'+escape(c.id)+'"'+(state.deadlineCourse===c.id?' selected':'')+'>'+escape(c.code)+' · '+escape(c.name)+'</option>').join('')+'</select><div class="dl-toggle" role="group" aria-label="Deadline display">'+toggle('data-deadline-mode','list','List',state.deadlineMode==='list')+toggle('data-deadline-mode','calendar','Calendar',state.deadlineMode==='calendar')+'</div></div>';
+ const tools='<div class="dl-agenda-tools"><input type="search" id="deadline-search" class="search" aria-label="Search assessments" placeholder="Search assessments…" value="'+escape(state.deadlineSearch)+'"><select id="deadline-course" aria-label="Filter by course"><option value="">All courses</option>'+data.courses.map(c=>'<option value="'+escape(c.id)+'"'+(state.deadlineCourse===c.id?' selected':'')+'>'+escape(c.code)+' · '+escape(c.name)+'</option>').join('')+'</select><div class="dl-toggle" role="group" aria-label="Deadline display">'+toggle('data-deadline-mode','list','List',state.deadlineMode==='list')+toggle('data-deadline-mode','calendar','Calendar',state.deadlineMode==='calendar')+'</div></div>';
  root.innerHTML='<div class="dl-page">'+heading('','Deadlines',next?'Next deadline · '+formatDate(next.due):'All your course assessments, organised by due date.')+tools+(state.deadlineMode==='calendar'?calendar:agenda)+'</div>';
 
 }
