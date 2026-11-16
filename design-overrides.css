@@ -190,3 +190,6 @@ html[data-theme="dark"] #content .ov-bar-ex{background:#5b4b6e}
 }
 #content .ov-sem .ov-title{color:var(--ink)!important;font-family:inherit!important;font-weight:700!important}
 #content .ov-sem .ov-title:hover{color:var(--purple-2)!important}
+/* Semester boxes in a row share the same height */
+#content .ov-sems{align-items:stretch}
+#content .ov-sem{display:flex;flex-direction:column}
