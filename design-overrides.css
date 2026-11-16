@@ -460,3 +460,27 @@ html[data-theme="dark"] .dl-state.is-missed{color:#f0a782}
 
 .dl-page .dl-assessment-name{font-size:15px;font-weight:500;line-height:1.5;color:var(--ink);margin-top:6px;overflow-wrap:anywhere}
 @media(max-width:640px){.dl-page .dl-assessment-name{font-size:14px}}
+
+/* Final deadline hierarchy and compact, vertically balanced day groups. */
+#content .dl-page{--dl-body-font:"DM Sans","Segoe UI",Arial,sans-serif}
+#content .dl-page .dl-grouped .dl-shared-day{align-items:stretch}
+#content .dl-page .dl-grouped .dl-shared-date{align-self:center;justify-content:center;padding:10px 0;gap:5px}
+#content .dl-page .dl-grouped .dl-small-calendar{width:56px;padding:5px 4px;border-radius:8px;line-height:1.1}
+#content .dl-page .dl-small-calendar>strong{font-family:var(--dl-body-font);font-size:19px;font-weight:650;line-height:1.1}
+#content .dl-page .dl-small-calendar>span{font-family:var(--dl-body-font);font-size:9px;margin-top:2px;line-height:1.1}
+#content .dl-page .dl-small-calendar>small{font-family:var(--dl-body-font);font-size:9px;margin-top:2px;line-height:1.1}
+#content .dl-page .dl-date-time{font-family:var(--dl-body-font);font-size:11px;padding:3px 5px;gap:4px;font-weight:500;line-height:1.2}
+#content .dl-page .dl-date-time svg{width:12px;height:12px}
+#content .dl-page .dl-shared-entries{display:flex;flex-direction:column;justify-content:center;min-width:0}
+#content .dl-page .dl-grouped .dl-shared-row{flex:1 0 auto;align-items:center;min-height:0;padding:13px 0}
+#content .dl-page .dl-grouped .dl-shared-row .dl-agenda-info{display:block;min-width:0}
+#content .dl-page .dl-grouped .dl-shared-row .dl-agenda-info h2{margin:0 0 5px;font-family:Georgia,"Times New Roman",serif;font-size:17px;font-weight:400;line-height:1.3}
+#content .dl-page .dl-course-title{font-family:Georgia,"Times New Roman",serif;font-size:inherit;font-weight:400;line-height:inherit}
+#content .dl-page .dl-inline-code{font-family:var(--dl-body-font);font-size:11px;font-weight:400;line-height:1.4;color:var(--muted);white-space:nowrap}
+#content .dl-page .dl-assessment-name{font-family:var(--dl-body-font);font-size:13px;font-weight:400;line-height:1.45;color:var(--muted);margin:0;overflow-wrap:anywhere}
+#content .dl-page .dl-state,#content .dl-page .dl-extension,#content .dl-page .dl-extension-unavailable{font-family:var(--dl-body-font);font-size:12px;font-weight:500}
+#content .dl-page .dl-grouped .dl-shared-row+.dl-shared-row{border-top:1px solid color-mix(in srgb,var(--border) 45%,transparent)}
+@media(max-width:640px){
+ #content .dl-page .dl-grouped .dl-shared-date{align-self:start}
+ #content .dl-page .dl-grouped .dl-shared-row{padding:12px 0}
+}
