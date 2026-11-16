@@ -233,11 +233,17 @@
     if (mine) foot = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
     else if (isAuto) foot = '<span class="fp-card-auto">Prerequisite for ' + esc(joinNames(neededBy(m.code, auto))) + "</span>";
     else foot = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
-    const needs = m.requires.length ? "Needs " + joinNames(m.requires) : "No prerequisites";
+    const prereqs = m.requires.length
+      ? '<div class="fp-prereqs"><span class="fp-prereq-label">Pre-req</span>' + m.requires.map(r => {
+          const rm = BY_CODE.get(r), have = isTaken(rm) || rm.core || inPlan(r, auto);
+          const why = isTaken(rm) ? "You take this in Year " + rm.year : rm.core ? "Core module" : inPlan(r, auto) ? "In your plan" : "Will be added to your plan";
+          return '<span class="fp-prereq' + (have ? " is-have" : "") + '" title="' + esc(why) + '">' + (have ? "✓ " : "") + esc(rm.name) + '<b>Y' + rm.year + "</b></span>";
+        }).join("") + "</div>"
+      : '<div class="fp-prereqs"><span class="fp-prereq-none">No pre-reqs</span></div>';
     return '<li class="fp-card' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
       '<span class="fp-card-code">' + esc(m.code) + " · " + m.credits + " cr</span>" +
       '<h3 class="fp-card-name">' + esc(m.name) + "</h3>" +
-      '<p class="fp-card-needs">' + esc(needs) + "</p>" +
+      prereqs +
       '<div class="fp-card-foot">' + foot + "</div></li>";
   }
 
