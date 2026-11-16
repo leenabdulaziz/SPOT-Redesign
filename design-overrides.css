@@ -415,3 +415,10 @@ html[data-theme="dark"] .dl-state.is-missed{color:#f0a782}
  .dl-grouped .dl-shared-row{grid-template-columns:1fr;gap:6px;padding:13px 0}
  .dl-grouped .dl-shared-date{width:64px}
 }
+
+@media(min-width:768px){
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content .preview-deadlines{max-height:260px!important}
+ #content .overview-top-grid .overview-deadline-column .overview-deadlines-content .preview-deadline{padding:10px 13px!important;gap:4px!important}
+ #content .overview-top-grid .overview-deadline-column .deadline-preview{padding:18px!important}
+ #content .overview-top-grid .overview-deadline-column .deadline-preview .section-help{margin-bottom:12px!important}
+}

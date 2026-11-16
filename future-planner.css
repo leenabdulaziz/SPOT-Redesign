@@ -573,3 +573,8 @@ html[data-theme="dark"] .future-planner .fp-acard .fp-btn.is-on{background:#cbb1
 .fp-status-key span{display:inline-flex;align-items:center;gap:5px}
 .fp-status-key b{font-size:14px;font-weight:600}
 .fp-status-key .is-covered{color:var(--fp-ok)}
+
+/* Align the plan with the first module card after the browse title and key. */
+@media(min-width:1100px){
+ .future-planner .fp-layout .fp-plan{margin-top:145px;top:16px}
+}
