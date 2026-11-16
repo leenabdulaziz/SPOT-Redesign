@@ -156,3 +156,37 @@ html[data-theme="dark"] #content .progress-target-panel .planner-result,body.dar
 
 /* Keep exams separate from the coursework list in the grade planner. */
 #content .planner-exam-section{margin-top:24px}
+
+/* ===== Overview course results: summary strip + semesters side by side ===== */
+#content .ov-summary{display:flex;align-items:center;gap:0;margin:0 0 18px;padding:18px 22px;border:1px solid var(--border);border-radius:16px;background:var(--paper)}
+#content .ov-stat{display:flex;flex-direction:column;padding:0 26px;border-left:1px solid var(--border)}
+#content .ov-stat:first-child{padding-left:0;border-left:0}
+#content .ov-stat b{font-size:22px;font-weight:700;line-height:1.15;color:var(--ink)}
+#content .ov-stat span{margin-top:3px;font-size:13px;color:var(--muted)}
+#content .ov-stat.is-main b{font-size:32px;color:var(--purple-2)}
+#content .ov-sems{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+#content .ov-sem{border:1px solid var(--border);border-radius:14px;background:var(--paper);overflow:hidden}
+#content .ov-sem.is-full{grid-column:1/-1}
+#content .ov-sem-head{display:flex;justify-content:space-between;align-items:baseline;margin:0;padding:13px 18px;border-bottom:1px solid var(--border);font-size:15px;font-weight:700;color:var(--ink)}
+#content .ov-sem-head small{font-size:12px;font-weight:500;color:var(--muted)}
+#content .ov-row{padding:14px 18px;border-top:1px solid var(--border)}
+#content .ov-sem-head+.ov-row{border-top:0}
+#content .ov-row-top{display:flex;align-items:center;gap:8px}
+#content .ov-title{flex:1;min-width:0;padding:0;border:0;background:none;color:var(--ink);font-size:15px;font-weight:700;text-align:left;cursor:pointer}
+#content .ov-title:hover{color:var(--purple-2);text-decoration:underline}
+#content .ov-code{margin-top:2px;font-size:11.5px;color:var(--muted)}
+#content .ov-pill{flex-shrink:0;padding:3px 10px;border-radius:999px;background:var(--purple-light);color:var(--purple-2);font-size:11.5px;font-weight:700}
+#content .ov-pill.is-mark{background:var(--purple-2);color:var(--paper)}
+#content .ov-bar{display:flex;height:8px;margin-top:10px;border-radius:999px;overflow:hidden;background:var(--purple-light)}
+#content .ov-bar-cw{background:var(--purple-2)}
+#content .ov-bar-ex{background:#d9cbe6}
+html[data-theme="dark"] #content .ov-bar-ex{background:#5b4b6e}
+#content .ov-legend{display:flex;justify-content:space-between;margin-top:5px;font-size:11.5px;color:var(--muted)}
+#content .ov-legend b{color:var(--ink)}
+@media(max-width:760px){
+  #content .ov-sems{grid-template-columns:1fr}
+  #content .ov-summary{flex-wrap:wrap;row-gap:12px}
+  #content .ov-stat{padding:0 16px}
+}
+#content .ov-sem .ov-title{color:var(--ink)!important;font-family:inherit!important;font-weight:700!important}
+#content .ov-sem .ov-title:hover{color:var(--purple-2)!important}
