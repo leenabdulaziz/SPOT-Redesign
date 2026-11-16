@@ -484,3 +484,6 @@ html[data-theme="dark"] .dl-state.is-missed{color:#f0a782}
  #content .dl-page .dl-grouped .dl-shared-date{align-self:start}
  #content .dl-page .dl-grouped .dl-shared-row{padding:12px 0}
 }
+
+.dl-page .dl-extension{display:inline-flex;align-items:center;gap:5px}
+.dl-page .dl-external-icon{display:block;width:12px;height:12px;flex:none}
