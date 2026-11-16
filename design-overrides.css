@@ -621,3 +621,8 @@ html[data-theme="dark"] #content .eyebrow{color:#aeb7c5!important}
 /* Column titles have a clear hierarchy above deadline details. */
 #content .dl-page .dl-agenda.dl-grouped .dl-list-head{font-family:"DM Sans","Segoe UI",Arial,sans-serif;font-size:16px!important;font-weight:700!important;line-height:1.4!important;padding-top:15px!important;padding-bottom:15px!important;color:var(--ink)!important}
 @media(min-width:641px) and (max-width:1000px){#content .dl-page .dl-agenda.dl-grouped .dl-list-head{font-size:14px!important}}
+
+/* Open column headings: clean typography and one quiet baseline. */
+#content .dl-page .dl-agenda.dl-grouped .dl-list-head,
+html[data-theme="dark"] #content .dl-page .dl-agenda.dl-grouped .dl-list-head{background:transparent!important;border:0!important;border-bottom:1px solid var(--border)!important;border-radius:0!important;box-shadow:none!important;font-family:"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif!important;font-size:16px!important;font-weight:500!important;letter-spacing:0!important;line-height:1.4!important;padding-top:8px!important;padding-bottom:12px!important;margin-bottom:4px!important}
+@media(min-width:641px) and (max-width:1000px){#content .dl-page .dl-agenda.dl-grouped .dl-list-head{font-size:14px!important}}
