@@ -297,7 +297,7 @@
       '<button type="button" class="back-button" data-fp-back>← My courses</button>' +
       '<div class="fp-header"><div><p class="eyebrow">ACADEMIC PLANNING</p><h1 class="page-title">Course planner</h1>' +
       '<p class="subtitle">Plan a module and its prerequisites are added for you.</p></div>' +
-      '<div class="fp-header-tools"><label class="fp-year-select">I\'m in <select data-fp-year-now>' + [1, 2].map(y => '<option value="' + y + '"' + (S.currentYear === y ? " selected" : "") + ">Year " + y + "</option>").join("") + "</select></label>" +
+      '<div class="fp-header-tools"><input class="search fp-search" type="search" data-fp-search aria-label="Search Year ' + tab + ' modules" placeholder="Search modules…" value="' + esc(S.q) + '"><label class="fp-year-select">I\'m in <select data-fp-year-now>' + [1, 2].map(y => '<option value="' + y + '"' + (S.currentYear === y ? " selected" : "") + ">Year " + y + "</option>").join("") + "</select></label>" +
       '<div class="fp-years" role="tablist" aria-label="Year to plan">' +
       futureYears().map(y => {
         const cr = yearCredits(y, auto), over = cr > YEAR_CREDITS;
@@ -306,7 +306,7 @@
       }).join("") + "</div></div></div>" +
       '<div class="fp-layout">' +
       '<section class="fp-browse" aria-label="Year ' + tab + ' modules"><div class="fp-browse-head"><h2>Year ' + tab + " modules</h2>" +
-      '<input class="search fp-search" type="search" data-fp-search aria-label="Search Year ' + tab + ' modules" placeholder="Search…" value="' + esc(S.q) + '"></div>' +
+      '</div>' +
       semesterColumns(list, auto, q) +
       '</section>' + plan(auto, tab) + '</div><p class="fp-foot">Optional modules only. Prerequisite links are examples. <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
       (S.toast ? '<div class="fp-toast" role="status"><span>' + S.toast + '</span><button type="button" class="fp-x" data-fp-toast-close aria-label="Dismiss">×</button></div>' : "") +

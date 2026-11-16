@@ -499,3 +499,20 @@ html[data-theme="dark"] .fp-acard-title{border-bottom-color:#41374c}
 .fp-acard.is-auto{background:var(--paper);border-color:var(--fp-gold-line)}
 html[data-theme="dark"] .fp-acard.is-auto{background:#2a2433;border-color:#8a7350}
 html[data-theme="dark"] .fp-acard .fp-btn.is-on{background:#3b3149;color:#d9c6f0}
+
+/* Planner controls share one toolbar and a common control height. */
+.future-planner .fp-header{flex-wrap:wrap}
+.future-planner .fp-header-tools{flex:1 0 100%;width:100%;display:flex;align-items:center;justify-content:flex-start;gap:12px}
+.future-planner .fp-header-tools .fp-search{width:220px;height:40px;box-sizing:border-box;margin:0}
+.future-planner .fp-header-tools .fp-year-select{margin-left:auto;align-items:center}
+.future-planner .fp-year-select select{height:40px;box-sizing:border-box;padding:0 12px}
+.future-planner .fp-years{height:40px;box-sizing:border-box;align-items:stretch;padding:3px;margin:0;border-radius:11px}
+.future-planner .fp-year-tab{align-items:center;padding:0 14px;line-height:1;border-radius:8px}
+.future-planner .fp-browse-head{margin-bottom:0}
+@media(max-width:760px){
+ .future-planner .fp-header-tools{flex-basis:auto;flex-wrap:wrap}
+ .future-planner .fp-header-tools .fp-search{width:100%}
+ .future-planner .fp-header-tools .fp-year-select{margin-left:0}
+ .future-planner .fp-years{max-width:100%;height:auto;min-height:40px;flex-wrap:wrap}
+ .future-planner .fp-year-tab{min-height:32px;padding:0 10px}
+}
