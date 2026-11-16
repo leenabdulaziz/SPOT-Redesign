@@ -647,3 +647,13 @@ html[data-theme="dark"] #content .future-planner .fp-plan-v2 .fp-pv2-head .fp-co
 html[data-theme="dark"] #content .future-planner .fp-plan-v2 .fp-psem h3{background:#383143;color:#f2edf7}
 html[data-theme="dark"] #content .future-planner .fp-plan-v2 .fp-psem h3 small{color:#d7c9e3}
 html[data-theme="dark"] #content .future-planner .fp-plan-v2 .fp-pitem{border-bottom-color:#3e4450}
+
+/* Keep each day's disclosure beside the date, before its event preview. */
+#content .dl-page .spot-calendar-day{position:relative!important}
+#content .dl-page .spot-calendar-day:has(.dl-expand-day) .spot-calendar-number{padding-right:76px!important;min-height:18px!important}
+#content .dl-page .spot-calendar-day .dl-expand-day>summary{position:absolute!important;top:8px!important;right:8px!important;margin:0!important;padding:0 2px!important;font-size:10px!important;line-height:18px!important;white-space:nowrap!important;z-index:1}
+@media(max-width:640px){
+ #content .dl-page .spot-calendar-day .dl-expand-day>summary{top:4px!important;right:4px!important;font-size:9px!important}
+ #content .dl-page .spot-calendar-day:has(.dl-expand-day) .spot-calendar-number{padding-right:0!important;margin-bottom:20px!important}
+ #content .dl-page .spot-calendar-day .dl-expand-day>summary{top:22px!important}
+}
