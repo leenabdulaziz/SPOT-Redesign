@@ -521,3 +521,22 @@ html[data-theme="dark"] #content .preview-deadline .days-pill{background:#253f48
 
 /* Anchor each shared date beside its first assessment, including busy days. */
 #content .dl-page .dl-agenda.dl-grouped .dl-shared-day>.dl-shared-date{align-self:start!important;justify-content:flex-start!important;padding-top:13px!important}
+
+/* Warm neutral surfaces and restrained lavender accents. */
+html[data-theme="dark"]{--bg:#1b1920;--paper:#2b2732;--fp-sub:#34303c;--ink:#f2edf5;--muted:#bdb4c7;--border:#494150}
+html[data-theme="dark"] .topbar{background:#231f29!important}
+html[data-theme="dark"] #content .spot-calendar-day{background:#2b2732!important;border-color:#494150!important}
+html[data-theme="dark"] #content .spot-calendar-day.has-deadline{background:#39303f!important}
+html[data-theme="dark"] #content .ov-pill:not(.is-mark){background:#39313f;color:#d2c6dc}
+html[data-theme="dark"] #content .ov-bar-ex{background:#5d506b}
+.fp-toast{background:#493855!important;color:#f4edf9!important}
+#content .preview-deadline::before{background:#b99bd1!important}
+#content .preview-deadline .days-pill{background:#eee6f5!important;color:#65487b!important;border-color:#d9cae5!important}
+html[data-theme="dark"] #content .preview-deadline .days-pill{background:#44354f!important;color:#e1c9f2!important;border-color:#655074!important}
+@media(min-width:768px){
+ #content .overview-top-grid{align-items:stretch!important}
+ #content .overview-top-grid>.overview-deadline-column{position:relative!important;align-self:stretch!important;min-height:0!important;height:auto!important;margin-bottom:0!important}
+ #content .overview-top-grid>.overview-deadline-column>.overview-deadlines-content{position:absolute!important;inset:0!important;display:flex!important;flex-direction:column!important;height:100%!important;min-height:0!important}
+ #content .overview-top-grid>.overview-deadline-column>.overview-deadlines-content>.deadline-preview{display:flex!important;flex-direction:column!important;flex:1!important;min-height:0!important;height:100%!important;max-height:none!important;box-sizing:border-box!important;margin:0!important}
+ #content .overview-top-grid>.overview-deadline-column>.overview-deadlines-content>.deadline-preview>.preview-deadlines{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important}
+}
