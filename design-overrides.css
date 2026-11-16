@@ -668,3 +668,11 @@ html[data-theme="dark"] #content .courses-search-row .filter.active:hover{backgr
 #content .dl-page .spot-calendar-header>button:hover{color:var(--purple-2)!important}
 #content .dl-page .spot-calendar-header>button:focus-visible{outline:2px solid var(--purple-2)!important;outline-offset:3px!important}
 #content .dl-page .spot-calendar-header .spot-calendar-month{font-family:"Manrope","Avenir Next",sans-serif!important;font-size:23px!important;font-weight:600!important;letter-spacing:-.3px!important;line-height:1.35!important}
+
+/* Echo the portal's lavender accents without tinting the deadline surface. */
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .preview-deadline::before{background:#b99bd1!important}
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column :is(.preview-date,.text-link){color:#cfb3e7!important}
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .days-pill{background:#3a3047!important;color:#e0c9f0!important;border-color:#665175!important}
+html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-column .preview-deadline::before{background:#9270af!important}
+html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-column :is(.preview-date,.text-link){color:#71518b!important}
+html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-column .days-pill{background:#eee6f5!important;color:#65487b!important;border-color:#d9cae5!important}
