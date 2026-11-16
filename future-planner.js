@@ -212,18 +212,19 @@
       (any ? '<div class="fp-plan-years">' + years + "</div>" : '<p class="fp-plan-start">Your plan is empty. Press <b>Plan</b> on a module below to add it.</p>') + "</section>";
   }
 
-  const SHOW = 8;
+  const SHOW = 8; // two rows of cards
   function card(m, auto) {
     const mine = S.planned.has(m.code), isAuto = auto.has(m.code);
-    const sub = isAuto ? "Added as prerequisite"
-      : m.code + (m.requires.length ? " · needs " + joinNames(m.requires) : "");
-    let action;
-    if (mine) action = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
-    else if (isAuto) action = '<span class="fp-in-plan">In plan</span>';
-    else action = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
-    return '<li class="fp-item' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '"><div class="fp-item-text">' +
-      '<span class="fp-item-name">' + esc(m.name) + "</span>" +
-      '<span class="fp-item-sub" title="' + esc(m.code + " · " + m.credits + " credits") + '">' + esc(sub) + "</span></div>" + action + "</li>";
+    let foot;
+    if (mine) foot = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
+    else if (isAuto) foot = '<span class="fp-card-auto">Prerequisite for ' + esc(joinNames(neededBy(m.code, auto))) + "</span>";
+    else foot = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
+    const needs = m.requires.length ? "Needs " + joinNames(m.requires) : "No prerequisites";
+    return '<li class="fp-card' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
+      '<span class="fp-card-code">' + esc(m.code) + " · " + m.credits + " cr</span>" +
+      '<h3 class="fp-card-name">' + esc(m.name) + "</h3>" +
+      '<p class="fp-card-needs">' + esc(needs) + "</p>" +
+      '<div class="fp-card-foot">' + foot + "</div></li>";
   }
 
   function render() {
