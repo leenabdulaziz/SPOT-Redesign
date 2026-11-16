@@ -617,3 +617,7 @@ html[data-theme="dark"] #content :is(.ov-sem-head,.dl-list-head,.semester-table-
 html[data-theme="dark"] #content :is(input.search,input[type="search"],.fp-search,select){background:#242933!important;border-color:#4a5260!important;color:#edf0f5!important}
 html[data-theme="dark"] #content input::placeholder{color:#a7afbd!important;opacity:1}
 html[data-theme="dark"] #content .eyebrow{color:#aeb7c5!important}
+
+/* Column titles have a clear hierarchy above deadline details. */
+#content .dl-page .dl-agenda.dl-grouped .dl-list-head{font-family:"DM Sans","Segoe UI",Arial,sans-serif;font-size:16px!important;font-weight:700!important;line-height:1.4!important;padding-top:15px!important;padding-bottom:15px!important;color:var(--ink)!important}
+@media(min-width:641px) and (max-width:1000px){#content .dl-page .dl-agenda.dl-grouped .dl-list-head{font-size:14px!important}}
