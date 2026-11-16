@@ -602,3 +602,6 @@ html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-col
 html[data-theme="dark"] body .sidebar,
 html[data-theme="dark"] body .topbar{background:var(--bg)!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
 html[data-theme="dark"] body .main-shell{background:var(--bg)!important}
+
+/* Separate navigation without breaking the continuous dark header. */
+html[data-theme="dark"] body .sidebar{border-right:1px solid rgba(255,255,255,.20)!important}
