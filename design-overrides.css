@@ -247,3 +247,14 @@ html[data-theme="dark"] #content .dl-left.is-done{background:rgba(143,211,173,.1
 .dl-agenda-due{display:flex;align-items:center;gap:6px;white-space:nowrap;color:var(--muted)}
 .dl-agenda-due>span{font-size:17px}
 .dl-agenda-info h2{font-size:13px;line-height:1.4}
+
+/* Restore the previous serif result titles and keep the year mark quiet. */
+#content .ov-sem .ov-title{font-family:Georgia,"Times New Roman",serif!important;font-size:17px!important;font-weight:400!important;line-height:1.35}
+#content .ov-year-mark{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 20px;margin-top:18px;border:1px solid var(--border);border-radius:12px;background:var(--paper);color:var(--ink);font-size:14px}
+#content .ov-year-mark strong{font-size:18px;color:var(--purple-2);font-weight:650}
+.ov-profile-details{display:grid;gap:5px;margin-top:10px;color:var(--muted);font-size:11px;line-height:1.4}
+.ov-profile-details span{font-size:11px!important}
+.overview-profile-card{align-items:flex-start}
+.dl-formative-toggle{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);white-space:nowrap}
+.dl-formative-toggle input{accent-color:var(--purple-2);width:15px;height:15px}
+@media(max-width:600px){.dl-formative-toggle{width:100%}}

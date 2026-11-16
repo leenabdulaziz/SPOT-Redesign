@@ -4,7 +4,7 @@ const data=window.SPOT_DEMO;
 const root=document.getElementById("content");
 const nav=document.getElementById("nav");
 const breadcrumb=document.getElementById("breadcrumb-current");
-const state={view:"overview",semester:"All",search:"",courseId:null,year:2026,deadlineMode:"list",deadlinePeriod:"upcoming",deadlineSearch:"",deadlineCourse:"",calendarMonth:null,calendarFont:"avenir",overviewCoursesOpen:window.matchMedia("(min-width: 768px)").matches,overviewDeadlinesOpen:false};
+const state={view:"overview",semester:"All",search:"",courseId:null,year:2026,deadlineMode:"list",showFormative:true,deadlinePeriod:"upcoming",deadlineSearch:"",deadlineCourse:"",calendarMonth:null,calendarFont:"avenir",overviewCoursesOpen:window.matchMedia("(min-width: 768px)").matches,overviewDeadlinesOpen:false};
 const labels={overview:"Overview",courses:"My courses",deadlines:"Deadlines",grades:"Grades & progress"};
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const date=s=>new Date(s+"T12:00:00");
@@ -66,11 +66,11 @@ const bar=parts?'<div class="ov-bar" role="img" aria-label="Coursework '+cw+' pe
 return '<div class="ov-row"><div class="ov-row-top"><button class="ov-title table-course-link" data-course="'+escape(c.id)+'">'+escape(title)+'</button>'+(c.specialCircumstances?'<span class="special-badge" data-hint="'+(c.specialCircumstances==='S'?'Mark has been scaled.':'Special circumstances indicator')+'">'+escape(c.specialCircumstances)+'</span>':'')+status+'</div><div class="ov-code">'+escape(c.code)+' · '+c.credits+' credits</div>'+bar+'</div>'};
 const semCard=([label,cs],full)=>'<section class="ov-sem'+(full?' is-full':'')+'" aria-label="'+escape(label)+'"><h3 class="ov-sem-head"><span>'+escape(label)+'</span><small>'+cs.reduce((t,c)=>t+(Number(c.credits)||0),0)+' credits</small></h3>'+cs.map(resultRow).join('')+'</section>';
 const halves=grouped.filter(g=>g[0]!=="Year-long"),yearLong=grouped.filter(g=>g[0]==="Year-long");
-const academic='<div class="ov-summary"><div class="ov-stat is-main"><b>'+yearMarkValue+'</b><span>'+yearMarkLabel+'</span></div><div class="ov-stat"><b>'+totalCredits+'</b><span>credits · '+courses.length+' modules</span></div><div class="ov-stat"><b>'+releasedCount+' of '+courses.length+'</b><span>results released</span></div></div>'+
-'<div class="ov-sems">'+halves.map(g=>semCard(g,halves.length===1)).join('')+yearLong.map(g=>semCard(g,true)).join('')+'</div>';
+const academic='<div class="ov-sems">'+halves.map(g=>semCard(g,halves.length===1)).join('')+yearLong.map(g=>semCard(g,true)).join('')+'</div><div class="ov-year-mark"><span>Overall year mark</span><strong>'+yearMarkValue+'</strong></div>';
+
 root.innerHTML=heading("The University of Manchester","Academic overview","Your modules, assessments, deadlines and results in one place.")+
 
-'<div class="overview-top-grid"><div class="overview-academic-column"><div class="overview-profile-card"><div class="student-avatar-mini">'+escape(data.student.initials)+'</div><div class="compact-profile-info"><strong>'+escape(data.student.firstName)+'</strong><span>'+escape(data.student.programme)+' · '+escape(data.student.year)+'</span></div></div><div class="spot-switcher compact-academic-picker"><div class="spot-year-strip"><span class="strip-label">Academic year</span>'+years+'</div><div class="spot-course-strip overview-course-accordion"><button type="button" class="overview-course-toggle" data-toggle-overview-courses aria-expanded="'+(state.overviewCoursesOpen?'true':'false')+'"><span>Courses</span><span class="overview-course-count">'+courses.length+' modules</span><span class="overview-course-chevron" aria-hidden="true">'+(state.overviewCoursesOpen?'⌃':'⌄')+'</span></button><div class="semester-clusters" '+(state.overviewCoursesOpen?'':'hidden')+'>'+tabs+'</div><div class="course-strip-preview" aria-live="polite">Hover over a module to see its name</div></div></div></div>'+
+'<div class="overview-top-grid"><div class="overview-academic-column"><div class="overview-profile-card"><div class="student-avatar-mini">'+escape(data.student.initials)+'</div><div class="compact-profile-info"><strong>'+escape('Leen Abdulaziz A Alkhshan')+'</strong><span>'+escape(data.student.programme)+' · '+escape(data.student.year)+'</span><div class="ov-profile-details"><span>Student ID: 11569853 · Username: z88095la</span><span>Tutor: Ke Chen · Group U73</span><span>Last accessed: 27 Oct (Git Push) · 16 Nov (SPOT)</span><span>Canvas data last fetched: 16 Nov, 13:04</span></div></div></div><div class="spot-switcher compact-academic-picker"><div class="spot-year-strip"><span class="strip-label">Academic year</span>'+years+'</div><div class="spot-course-strip overview-course-accordion"><button type="button" class="overview-course-toggle" data-toggle-overview-courses aria-expanded="'+(state.overviewCoursesOpen?'true':'false')+'"><span>Courses</span><span class="overview-course-count">'+courses.length+' modules</span><span class="overview-course-chevron" aria-hidden="true">'+(state.overviewCoursesOpen?'⌃':'⌄')+'</span></button><div class="semester-clusters" '+(state.overviewCoursesOpen?'':'hidden')+'>'+tabs+'</div><div class="course-strip-preview" aria-live="polite">Hover over a module to see its name</div></div></div></div>'+
 '<div class="overview-deadline-column'+(state.courseId?' mobile-hide-when-course-open':'')+'"><button type="button" class="mobile-deadlines-toggle" data-toggle-overview-deadlines aria-expanded="'+(state.overviewDeadlinesOpen?'true':'false')+'"><span>Upcoming deadlines</span><span class="mobile-deadlines-toggle-right"><span aria-hidden="true">'+(state.overviewDeadlinesOpen?'⌃':'⌄')+'</span></span></button><button type="button" class="mobile-deadlines-view-all" data-view="deadlines">View all →</button><div class="overview-deadlines-content'+(state.overviewDeadlinesOpen?' mobile-expanded':'')+'">'+deadlinePreview()+'</div></div>'+'</div>'+
 '<section class="spot-section">'+(state.courseId?'<div class="section-head"><h2 class="section-title">Course details</h2><button class="text-link" data-clear-course>← Academic overview</button></div>'+inlineCourseDetail(state.courseId):'<div class="section-head"><h2 class="section-title">Course results</h2></div>'+academic)+'</section>';
 }
@@ -82,7 +82,7 @@ const deadlineTitle=a=>a.name.replace(/^\d+-[^-]+-S-/,'').replace(/-/g,' ');
 function deadlinesPage(){
  const all=deadlines();
  const query=state.deadlineSearch.trim().toLowerCase();
- const items=all.filter(a=>(dueDays(a.due)>=0)&&(!state.deadlineCourse||a.course.id===state.deadlineCourse)&&(!query||[a.name,deadlineTitle(a),a.course.name,a.course.code].join(' ').toLowerCase().includes(query)));
+ const items=all.filter(a=>(state.showFormative||!(/formative/i.test(a.type||'')||/-F-/.test(a.name)))&&(dueDays(a.due)>=0)&&(!state.deadlineCourse||a.course.id===state.deadlineCourse)&&(!query||[a.name,deadlineTitle(a),a.course.name,a.course.code].join(' ').toLowerCase().includes(query)));
 
  const first=items.find(a=>dueDays(a.due)>=0)||items[0];
  const base=state.calendarMonth||((first?.due||new Date().toISOString().slice(0,10)).slice(0,7));
@@ -105,7 +105,7 @@ function deadlinesPage(){
  }).join('')+'</div>':'<p class="dl-agenda-empty" role="status">No '+(state.deadlinePeriod==='past'?'past':'upcoming')+' deadlines'+(query||state.deadlineCourse?' match your filters.':'.')+'</p>';
  const next=all.find(a=>dueDays(a.due)>=0&&!submissionDone(a));
  const toggle=(attr,value,label,active)=>'<button type="button" '+attr+'="'+value+'" class="'+(active?'selected':'')+'" aria-pressed="'+active+'">'+label+'</button>';
- const tools='<div class="dl-agenda-tools"><input type="search" id="deadline-search" class="search" aria-label="Search assessments" placeholder="Search assessments…" value="'+escape(state.deadlineSearch)+'"><select id="deadline-course" aria-label="Filter by course"><option value="">All courses</option>'+data.courses.map(c=>'<option value="'+escape(c.id)+'"'+(state.deadlineCourse===c.id?' selected':'')+'>'+escape(c.code)+' · '+escape(c.name)+'</option>').join('')+'</select><div class="dl-toggle" role="group" aria-label="Deadline display">'+toggle('data-deadline-mode','list','List',state.deadlineMode==='list')+toggle('data-deadline-mode','calendar','Calendar',state.deadlineMode==='calendar')+'</div></div>';
+ const tools='<div class="dl-agenda-tools"><label class="dl-formative-toggle"><input type="checkbox" id="deadline-formative"'+(state.showFormative?' checked':'')+'> Show formative</label><input type="search" id="deadline-search" class="search" aria-label="Search assessments" placeholder="Search assessments…" value="'+escape(state.deadlineSearch)+'"><select id="deadline-course" aria-label="Filter by course"><option value="">All courses</option>'+data.courses.map(c=>'<option value="'+escape(c.id)+'"'+(state.deadlineCourse===c.id?' selected':'')+'>'+escape(c.code)+' · '+escape(c.name)+'</option>').join('')+'</select><div class="dl-toggle" role="group" aria-label="Deadline display">'+toggle('data-deadline-mode','list','List',state.deadlineMode==='list')+toggle('data-deadline-mode','calendar','Calendar',state.deadlineMode==='calendar')+'</div></div>';
  root.innerHTML='<div class="dl-page">'+heading('','Deadlines',next?'Next deadline · '+formatDate(next.due):'All your course assessments, organised by due date.')+tools+(state.deadlineMode==='calendar'?calendar:agenda)+'</div>';
 
 }
@@ -117,7 +117,7 @@ document.addEventListener('click',e=>{
 
 });
 
-document.addEventListener('change',e=>{if(e.target.id==='deadline-course'){state.deadlineCourse=e.target.value;state.calendarMonth=null;deadlinesPage();}});
+document.addEventListener('change',e=>{if(e.target.id==='deadline-formative'){state.showFormative=e.target.checked;deadlinesPage();return;}if(e.target.id==='deadline-course'){state.deadlineCourse=e.target.value;state.calendarMonth=null;deadlinesPage();}});
 document.addEventListener('input',e=>{if(e.target.id==='deadline-search'){state.deadlineSearch=e.target.value;deadlinesPage();document.getElementById('deadline-search')?.focus();}});
 
 function grades(){
