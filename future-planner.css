@@ -636,3 +636,7 @@ html[data-theme="dark"] .future-planner .fp-acard .fp-btn.is-on{background:#cbb1
 .future-planner .fp-plan-v2 .fp-ring circle{stroke-width:4}
 .future-planner .fp-plan-v2 .fp-ring-text b{font-weight:600}
 .future-planner .fp-plan-v2 .fp-pitem.is-fresh .fp-pitem-name{font-weight:500}
+
+/* A small semantic badge separates core status from the module name. */
+.future-planner .fp-plan-v2 .fp-pitem-name .fp-core-tag{display:inline-block;vertical-align:middle;margin:0 0 0 6px;padding:1px 6px;border:1px solid #dfcda5;border-radius:5px;background:#f7f0df;color:#79602d;font-size:9px;font-weight:600;line-height:1.5;white-space:nowrap}
+html[data-theme="dark"] .future-planner .fp-plan-v2 .fp-pitem-name .fp-core-tag{background:#3c3528;border-color:#6b5b3c;color:#dec797}
