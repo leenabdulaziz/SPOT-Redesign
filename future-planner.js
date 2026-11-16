@@ -1,8 +1,8 @@
 /* SPOT — Future Course Planner
  *
- * Opened from "My courses". A roadmap of Year 1 | Year 2 | Year 3 columns:
- * students add modules to future years, missing prerequisites are added for
- * them, and clicking any module highlights its prerequisite chain.
+ * Opened from "My courses". Left: choose optional modules for future years.
+ * Right: "My plan" - each planned module shows the chain of prerequisites it
+ * needs, which ones were added automatically, and which you already take.
  *
  * Catalogue (codes, titles, credits, core/optional) follows the University's
  * published BSc Computer Science course page (2027-entry example curriculum).
@@ -116,16 +116,16 @@
   const MODULES = CATALOGUE.map(([code, name, year, credits, core]) => ({ code, name, year, credits, core, requires: PREREQS[code] || [] }));
   const BY_CODE = new Map(MODULES.map(m => [m.code, m]));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const isListed = (mod, req) => LISTED.has(mod + ">" + req);
 
   // ---------- state ----------
   const realYear = parseInt(String(window.SPOT_DEMO?.student?.year || "").replace(/\D/g, ""), 10);
   const S = {
     open: false,
     currentYear: realYear === 2 ? 2 : 1, // years with something left to plan
-    picker: null, // year whose "Add module" list is open
+    tab: null, // future year shown in "Choose modules"
     q: "",
-    focus: null, // module whose prerequisites are highlighted
+    toast: null, // message after planning a module
+    fresh: null, // module just planned (briefly highlighted)
     planned: new Set()
   };
   try {
@@ -169,120 +169,127 @@
     return out;
   }
 
-  // Every prerequisite of every planned module (any year, incl. taken/core): code -> Set(planned dependants)
-  function planPrereqs() {
-    const out = new Map();
-    S.planned.forEach(p => chain(p).forEach((_, r) => {
-      if (S.planned.has(r)) return;
-      if (!out.has(r)) out.set(r, new Set());
-      out.get(r).add(p);
-    }));
-    return out;
-  }
-  const forList = set => [...set].sort().map(esc).join(", ");
 
 
 
-  // ---------- rendering: roadmap ----------
-  const yearCredits = (y, auto) => MODULES.filter(m => m.year === y && (m.core || S.planned.has(m.code) || auto.has(m.code))).reduce((t, m) => t + m.credits, 0);
-  const shortName = code => BY_CODE.get(code)?.name || code;
 
-  function row(m, ctx) {
-    const { hl, auto, pp } = ctx;
-    const sel = S.focus === m.code, pre = hl.has(m.code), dim = S.focus && !sel && !pre;
-    const planned = S.planned.has(m.code), isAuto = auto.has(m.code);
-    let side = "";
-    if (planned) side = '<button type="button" class="fp-x" data-fp-remove="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + ' from plan" title="Remove from plan">×</button>';
-    else if (isAuto) side = '<span class="fp-pill fp-pill-pre">Prerequisite</span>';
-    else if (m.core && m.year > S.currentYear) side = '<span class="fp-pill">Core</span>';
-    let note = "";
-    if (pre) note = "Needed before " + shortName(S.focus);
-    else if (!S.focus && (isAuto || pp.has(m.code)) && pp.get(m.code)) note = "Needed for " + [...pp.get(m.code)].map(shortName).join(", ");
-    return '<li class="fp-row' + (sel ? " is-sel" : "") + (pre ? " is-pre" : "") + (dim ? " is-dim" : "") + (planned ? " is-planned" : "") + '">' +
-      '<button type="button" class="fp-row-main" data-fp-focus="' + esc(m.code) + '" aria-pressed="' + sel + '">' +
-      '<span class="fp-code">' + esc(m.code) + "</span>" +
-      '<span class="fp-name">' + esc(m.name) + "</span>" +
-      (note ? '<span class="fp-note">' + esc(note) + "</span>" : "") + "</button>" + side + "</li>";
+  // ---------- rendering ----------
+  const nameOf = code => BY_CODE.get(code)?.name || code;
+  const activeTab = () => (futureYears().includes(S.tab) ? S.tab : futureYears()[0]);
+  const listNames = codes => {
+    const n = [...codes].map(nameOf);
+    return n.length <= 2 ? n.join(" and ") : n.slice(0, -1).join(", ") + " and " + n[n.length - 1];
+  };
+
+  // Status of a module when it appears inside a prerequisite chain.
+  function nodeStatus(m, auto) {
+    if (m.year < S.currentYear) return { cls: "done", label: "✓ Already done" };
+    if (m.year === S.currentYear) return { cls: "done", label: "✓ You're taking it now" };
+    if (m.core) return { cls: "done", label: "✓ Core module · Year " + m.year };
+    if (S.planned.has(m.code)) return { cls: "mine", label: "Planned by you · Year " + m.year };
+    if (auto.has(m.code)) return { cls: "auto", label: "Added for you · Year " + m.year };
+    return { cls: "", label: "Year " + m.year };
   }
 
-  function column(y, ctx) {
-    const future = y > S.currentYear;
-    const label = y < S.currentYear ? "Completed" : y === S.currentYear ? "Taking now" : "Your plan";
-    const mods = MODULES.filter(m => m.year === y && m.credits > 0 && (!future || m.core || S.planned.has(m.code) || ctx.auto.has(m.code)))
-      .sort((a, b) => (future ? Number(b.core) - Number(a.core) : 0) || a.code.localeCompare(b.code));
-    let head = '<div class="fp-col-head"><h2>Year ' + y + "</h2><span>" + label + "</span></div>";
-    if (future) {
-      const cr = yearCredits(y, ctx.auto), pct = Math.min(100, Math.round(cr / YEAR_CREDITS * 100));
-      head += '<div class="fp-credits"><div class="fp-meter"><span style="width:' + pct + '%"></span></div><span class="' + (cr > YEAR_CREDITS ? "fp-over" : "") + '">' + cr + " / " + YEAR_CREDITS + " credits</span></div>";
+  // Prerequisite tree under a planned module. Only modules added for you are expanded further.
+  function tree(code, auto, seen) {
+    const reqs = BY_CODE.get(code).requires;
+    if (!reqs.length) return "";
+    return '<ul class="fp-tree">' + reqs.map(r => {
+      const m = BY_CODE.get(r), st = nodeStatus(m, auto);
+      const expand = st.cls === "auto" && !seen.has(r);
+      return '<li class="fp-node is-' + (st.cls || "plain") + '"><div class="fp-node-line"><span class="fp-node-needs">needs</span>' +
+        '<span class="fp-node-name">' + esc(m.name) + '</span><span class="fp-node-status">' + esc(st.label) + "</span></div>" +
+        (expand ? tree(r, auto, new Set([...seen, r])) : "") + "</li>";
+    }).join("") + "</ul>";
+  }
+
+  function countAuto(code, auto, seen = new Set()) {
+    let n = 0;
+    BY_CODE.get(code).requires.forEach(r => {
+      if (auto.has(r) && !seen.has(r)) { seen.add(r); n += 1 + countAuto(r, auto, seen); }
+    });
+    return n;
+  }
+
+  function planCard(m, auto) {
+    const added = countAuto(m.code, auto);
+    return '<article class="fp-plan-card' + (S.fresh === m.code ? " is-fresh" : "") + '">' +
+      '<div class="fp-plan-card-head"><div><strong>' + esc(m.name) + "</strong><small>" + esc(m.code) + " · " + m.credits + " credits</small></div>" +
+      '<button type="button" class="fp-x" data-fp-toggle="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + ' from plan" title="Remove from plan">×</button></div>' +
+      (m.requires.length
+        ? (added ? '<p class="fp-added-line">We added ' + added + " module" + (added > 1 ? "s" : "") + " you need to take first:</p>" : '<p class="fp-ok-line">You already have everything it needs:</p>') + tree(m.code, auto, new Set([m.code]))
+        : '<p class="fp-ok-line">No prerequisites listed.</p>') +
+      "</article>";
+  }
+
+  function planPanel(auto) {
+    const mine = [...S.planned].map(c => BY_CODE.get(c)).sort((a, b) => a.year - b.year || a.code.localeCompare(b.code));
+    const autoCount = auto.size;
+    let body;
+    if (!mine.length) {
+      body = '<div class="fp-empty"><strong>Nothing planned yet</strong><p>Pick a module on the left and press <b>Plan</b>. Anything you need to take first gets added here for you.</p></div>';
+    } else {
+      body = futureYears().map(y => {
+        const ms = mine.filter(m => m.year === y);
+        const extras = [...auto.keys()].filter(c => BY_CODE.get(c).year === y && !S.planned.has(c));
+        if (!ms.length && !extras.length) return "";
+        return '<div class="fp-plan-year"><h3>Year ' + y + "</h3>" + ms.map(m => planCard(m, auto)).join("") +
+          (extras.length ? '<p class="fp-extra-line"><span class="fp-gold-dot" aria-hidden="true"></span>Also in Year ' + y + " (added for you): " + extras.map(c => esc(nameOf(c))).join(", ") + "</p>" : "") + "</div>";
+      }).join("");
     }
-    return '<section class="fp-col' + (future ? " is-future" : " is-past") + '" aria-label="Year ' + y + '">' + head +
-      '<ul class="fp-rows">' + mods.map(m => row(m, ctx)).join("") + "</ul>" +
-      (future ? '<button type="button" class="fp-add" data-fp-add="' + y + '">+ Add module</button>' : "") + "</section>";
+    return '<aside class="fp-plan" aria-label="My plan"><div class="fp-panel-head"><h2>My plan</h2>' +
+      (mine.length ? "<span>" + mine.length + " chosen" + (autoCount ? " · " + autoCount + " added for you" : "") + "</span>" : "") + "</div>" + body + "</aside>";
   }
 
-  function infoBar(hl) {
-    if (!S.focus) return '<p class="fp-hint">Click any module to see what you need to take before it.</p>';
-    const m = BY_CODE.get(S.focus);
-    const n = hl.size;
-    const txt = n ? "<strong>" + esc(m.name) + "</strong> needs " + n + " module" + (n > 1 ? "s" : "") + " first, highlighted below."
-      : "<strong>" + esc(m.name) + "</strong> has no listed prerequisites.";
-    const listed = m.requires.some(r => isListed(m.code, r));
-    return '<div class="fp-info" aria-live="polite"><span class="fp-info-dot" aria-hidden="true"></span><p>' + txt +
-      (n ? ' <span class="fp-muted">' + (listed ? "Partly from the University's 2021 course list; others are examples." : "Example links. Confirm with the University.") + "</span>" : "") +
-      '</p><button type="button" class="text-link" data-fp-clear>Clear</button></div>';
+  function chooseRow(m, auto) {
+    const planned = S.planned.has(m.code), isAuto = auto.has(m.code);
+    const needs = m.requires.length ? "Needs " + listNames(m.requires) : "No prerequisites";
+    let action;
+    if (planned) action = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
+    else if (isAuto) action = '<span class="fp-auto-tag">Added for ' + esc(listNames(auto.get(m.code))) + "</span>";
+    else action = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">+ Plan</button>';
+    return '<li class="fp-choice' + (planned ? " is-planned" : "") + (isAuto ? " is-auto" : "") + '"><div><strong>' + esc(m.name) + "</strong>" +
+      "<small>" + esc(m.code) + " · " + m.credits + " credits · " + esc(needs) + "</small></div>" + action + "</li>";
   }
 
-  function picker(ctx) {
-    const y = S.picker;
-    if (!y) return "";
-    const q = S.q.trim().toLowerCase();
-    const list = MODULES.filter(m => m.year === y && !m.core && (!q || (m.code + " " + m.name).toLowerCase().includes(q)));
-    const items = list.map(m => {
-      const inPlan = S.planned.has(m.code) || ctx.auto.has(m.code);
-      const needs = m.requires.length
-        ? "Needs " + m.requires.map(r => {
-            const rm = BY_CODE.get(r), have = isTaken(rm) || rm.core || S.planned.has(r) || ctx.auto.has(r);
-            return esc(rm.name) + (have ? " ✓" : " (will be added)");
-          }).join(", ")
-        : "No prerequisites listed";
-      return '<li class="fp-pick"><div><span class="fp-code">' + esc(m.code) + " · " + m.credits + ' credits</span><strong>' + esc(m.name) + "</strong><small>" + needs + "</small></div>" +
-        (inPlan ? '<span class="fp-pill">In plan</span>' : '<button type="button" class="button fp-pick-add" data-fp-pick="' + esc(m.code) + '">Add</button>') + "</li>";
-    }).join("");
-    return '<div class="fp-backdrop" data-fp-close-picker><div class="fp-dialog" role="dialog" aria-modal="true" aria-labelledby="fp-dialog-title">' +
-      '<div class="fp-dialog-head"><h2 id="fp-dialog-title">Add a Year ' + y + ' module</h2><button type="button" class="fp-x" data-fp-close-picker aria-label="Close">×</button></div>' +
-      '<input class="search fp-dialog-search" type="search" data-fp-search aria-label="Search modules" placeholder="Search by name or code…" value="' + esc(S.q) + '">' +
-      '<ul class="fp-pick-list">' + (items || '<li class="fp-empty">No modules match.</li>') + "</ul></div></div>";
+  function choosePanel(auto) {
+    const tab = activeTab(), q = S.q.trim().toLowerCase();
+    const list = MODULES.filter(m => m.year === tab && !m.core && (!q || (m.code + " " + m.name).toLowerCase().includes(q)));
+    return '<section class="fp-choose" aria-label="Choose modules"><div class="fp-panel-head"><h2>Choose modules</h2></div>' +
+      '<div class="fp-choose-bar"><div class="fp-tabs" role="tablist">' +
+      futureYears().map(y => '<button type="button" role="tab" aria-selected="' + (tab === y) + '" class="' + (tab === y ? "active" : "") + '" data-fp-tab="' + y + '">Year ' + y + "</button>").join("") +
+      '</div><input class="search fp-search" type="search" data-fp-search aria-label="Search modules" placeholder="Search…" value="' + esc(S.q) + '"></div>' +
+      '<ul class="fp-choices">' + (list.length ? list.map(m => chooseRow(m, auto)).join("") : '<li class="fp-none">No modules match.</li>') + "</ul>" +
+      '<p class="fp-core-note">Core Year ' + tab + " modules are included automatically, so they aren't listed.</p></section>";
   }
 
   function render() {
     const root = document.getElementById("content");
     if (!root || !S.open) return;
-    const ctx = { hl: S.focus ? chain(S.focus) : new Map(), auto: autoAdded(), pp: planPrereqs() };
+    const auto = autoAdded();
     root.innerHTML = '<div class="future-planner">' +
       '<button type="button" class="back-button" data-fp-back>← My courses</button>' +
       '<div class="fp-header"><div><p class="eyebrow">ACADEMIC PLANNING</p><h1 class="page-title">Course planner</h1>' +
-      '<p class="subtitle">Plan your modules for the years ahead. Prerequisites are added for you.</p></div>' +
-      '<div class="fp-seg" role="group" aria-label="Your current year">' +
-      [1, 2].map(y => '<button type="button" class="' + (S.currentYear === y ? "active" : "") + '" aria-pressed="' + (S.currentYear === y) + '" data-fp-year-now="' + y + '">I\'m in Year ' + y + "</button>").join("") + "</div></div>" +
-      infoBar(ctx.hl) +
-      '<div class="fp-roadmap' + (S.focus ? " has-focus" : "") + '">' + [1, 2, 3].map(y => column(y, ctx)).join("") + "</div>" +
-      '<p class="fp-foot">Prototype. Modules follow the <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">published BSc Computer Science course page ↗</a>; most prerequisite links are examples. Saved in this browser only.</p>' +
-      picker(ctx) + "</div>";
+      '<p class="subtitle">Choose modules for next year and beyond. If a module needs others first, we add them to your plan.</p></div>' +
+      '<label class="fp-year-select">I\'m in <select data-fp-year-now>' + [1, 2].map(y => '<option value="' + y + '"' + (S.currentYear === y ? " selected" : "") + ">Year " + y + "</option>").join("") + "</select></label></div>" +
+      '<div class="fp-layout">' + choosePanel(auto) + planPanel(auto) + "</div>" +
+      '<p class="fp-foot">Prototype. Modules follow the <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">published BSc Computer Science course page ↗</a>. Most prerequisite links are examples, so confirm with the University. Saved in this browser only.</p>' +
+      (S.toast ? '<div class="fp-toast" role="status"><span>' + S.toast + '</span><button type="button" class="fp-x" data-fp-toast-close aria-label="Dismiss">×</button></div>' : "") +
+      "</div>";
     const crumb = document.getElementById("breadcrumb-current");
     if (crumb) crumb.textContent = "Course planner";
   }
 
-  function open() {
-    S.open = true; S.focus = null; S.picker = null; S.q = "";
-    render();
-    window.scrollTo(0, 0);
+  let toastTimer;
+  function showToast(html, code) {
+    S.toast = html; S.fresh = code;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { S.toast = null; S.fresh = null; render(); }, 7000);
   }
-  function close() { S.open = false; S.picker = null; }
-  function closePicker(returnTo) {
-    S.picker = null; S.q = "";
-    render();
-    document.querySelector(returnTo || "[data-fp-add]")?.focus();
-  }
+
+  function open() { S.open = true; S.q = ""; S.toast = null; S.fresh = null; render(); window.scrollTo(0, 0); }
+  function close() { S.open = false; S.toast = null; clearTimeout(toastTimer); }
 
   // Entry card on "My courses"
   function addEntry() {
@@ -305,41 +312,33 @@
     const t = e.target;
     if (t.closest("[data-fp-open]")) return open();
     if (!S.open) return;
-    if (S.picker) {
-      const pick = t.closest("[data-fp-pick]");
-      if (pick) {
-        const c = pick.dataset.fpPick;
-        S.planned.add(c); S.focus = c; persist();
-        S.picker = null; S.q = ""; render();
-        const r = document.querySelector('.fp-row.is-sel .fp-row-main');
-        r?.scrollIntoView({ block: "nearest", behavior: "smooth" }); r?.focus({ preventScroll: true });
-        return;
-      }
-      if (t.closest(".fp-x[data-fp-close-picker]") || (t.matches(".fp-backdrop"))) closePicker('[data-fp-add="' + S.picker + '"]');
-      return;
-    }
     if (t.closest("[data-fp-back]")) { close(); document.querySelector('.nav-item[data-view="courses"]')?.click(); return; }
-    const yn = t.closest("[data-fp-year-now]");
-    if (yn) {
-      S.currentYear = Number(yn.dataset.fpYearNow); S.focus = null;
-      S.planned.forEach(c => { if (BY_CODE.get(c).year <= S.currentYear) S.planned.delete(c); });
-      persist(); render(); return;
+    if (t.closest("[data-fp-toast-close]")) { S.toast = null; S.fresh = null; render(); return; }
+    const tab = t.closest("[data-fp-tab]");
+    if (tab) { S.tab = Number(tab.dataset.fpTab); S.q = ""; render(); return; }
+    const tg = t.closest("[data-fp-toggle]");
+    if (tg) {
+      const c = tg.dataset.fpToggle, m = BY_CODE.get(c);
+      if (S.planned.has(c)) {
+        S.planned.delete(c);
+        showToast("Removed <b>" + esc(m.name) + "</b> from your plan.", null);
+      } else {
+        const before = autoAdded();
+        S.planned.add(c);
+        const extra = [...autoAdded().keys()].filter(x => !before.has(x));
+        showToast("Added <b>" + esc(m.name) + "</b> to Year " + m.year + "." +
+          (extra.length ? " We also added " + extra.length + " module" + (extra.length > 1 ? "s" : "") + " you need first: " + esc(listNames(extra)) + "." : ""), c);
+      }
+      persist(); render();
+      document.querySelector('[data-fp-toggle="' + c + '"]')?.focus({ preventScroll: true });
     }
-    const add = t.closest("[data-fp-add]");
-    if (add) { S.picker = Number(add.dataset.fpAdd); S.q = ""; render(); document.querySelector("[data-fp-search]")?.focus(); return; }
-    const rm = t.closest("[data-fp-remove]");
-    if (rm) { const c = rm.dataset.fpRemove; S.planned.delete(c); if (S.focus === c || (S.focus && !BY_CODE.has(S.focus))) S.focus = null; persist(); render(); return; }
-    const f = t.closest("[data-fp-focus]");
-    if (f) { const c = f.dataset.fpFocus; S.focus = S.focus === c ? null : c; render(); document.querySelector('[data-fp-focus="' + c + '"]')?.focus({ preventScroll: true }); return; }
-    if (t.closest("[data-fp-clear]")) { S.focus = null; render(); }
   });
 
-  document.addEventListener("keydown", e => {
-    if (!S.open) return;
-    if (e.key === "Escape") {
-      if (S.picker) closePicker('[data-fp-add="' + S.picker + '"]');
-      else if (S.focus) { S.focus = null; render(); }
-    }
+  document.addEventListener("change", e => {
+    if (!S.open || !e.target.matches("[data-fp-year-now]")) return;
+    S.currentYear = Number(e.target.value); S.tab = null; S.toast = null;
+    S.planned.forEach(c => { if (BY_CODE.get(c).year <= S.currentYear) S.planned.delete(c); });
+    persist(); render();
   });
 
   document.addEventListener("input", e => {
