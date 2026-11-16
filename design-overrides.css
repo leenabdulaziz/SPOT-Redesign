@@ -450,3 +450,8 @@ html[data-theme="dark"] .dl-state.is-missed{color:#f0a782}
 #content .dl-page .spot-calendar-day:has(.dl-expand-day[open]){height:auto!important;max-height:none!important;overflow:visible!important;min-height:112px!important}
 #content .dl-page .spot-calendar-day:has(.dl-expand-day[open]) .spot-calendar-event>span{display:block!important;-webkit-line-clamp:unset;overflow:visible!important}
 @media(max-width:640px){#content .dl-page .spot-calendar-grid{grid-auto-rows:minmax(76px,auto)!important}}
+
+.dl-course-title{padding:0;border:0;background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer}
+.dl-course-title:hover{color:var(--purple-2)}
+.dl-course-code{font-size:10px;color:var(--muted);margin:2px 0 5px}
+.dl-assessment-name{font-family:inherit;font-size:12px;font-weight:400;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
