@@ -544,3 +544,11 @@ html[data-theme="dark"] #content .preview-deadline .days-pill{background:#44354f
 /* Plan confirmations stay at the top, below the application header. */
 body .fp-toast{top:92px!important;bottom:auto!important;background:#332b3c!important;color:#f2edf5!important;border:1px solid #685575!important}
 @media(max-width:640px){body .fp-toast{top:76px!important}}
+
+/* Restore the approved neutral palette; only highlights stay lavender. */
+html[data-theme="dark"]{--bg:#15181f;--paper:#242933;--ink:#f1f3f7;--muted:#b4becd;--border:#414a59;--purple:#d1b5f0;--purple-2:#c3a0e7;--purple-light:#3d3151;--fp-sub:#303744;--fp-ok:#89d5ac;--fp-gold:#3b3324;--fp-gold-line:#b99a60;--fp-gold-ink:#e8c989}
+html[data-theme="dark"] .topbar{background:#1b2029!important}
+html[data-theme="dark"] #content .spot-calendar-day{background:#242933!important;border-color:#414a59!important}
+html[data-theme="dark"] #content .spot-calendar-day.has-deadline{background:#303744!important;border-color:#786291!important}
+html[data-theme="dark"] #content .ov-pill:not(.is-mark){background:#303744;color:#c6cfdb}
+html[data-theme="dark"] #content .ov-bar-ex{background:#5d506b}
