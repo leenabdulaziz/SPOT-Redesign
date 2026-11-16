@@ -238,15 +238,17 @@
     if (mine) action = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
     else if (isAuto) action = '<span class="fp-acard-auto">Added as pre-req for ' + esc(joinNames(neededBy(m.code, auto))) + "</span>";
     else action = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
-    const needs = m.requires.length
-      ? '<p class="fp-acard-needs">Needs ' + m.requires.map(r => {
-          const rm = BY_CODE.get(r), have = isTaken(rm) || rm.core || inPlan(r, auto);
-          const when = "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Sem " + rm.semester : "");
-          const why = isTaken(rm) ? "You already take this" : rm.core ? "Core module, everyone takes it" : inPlan(r, auto) ? "Already in your plan" : "Will be added to your plan when you press Plan";
-          return '<span class="fp-need' + (have ? " is-have" : "") + '" title="' + esc(why + " (" + when + ")") + '"><b>' + esc(rm.name) + "</b>" +
-            (have ? ' <span class="fp-need-ok">✓</span>' : ' <span class="fp-need-when">(' + when + ")</span>") + "</span>";
-        }).join(", ") + "</p>"
-      : '<p class="fp-acard-needs">No pre-requisites</p>';
+    const reqs = m.requires.map(r => {
+      const rm = BY_CODE.get(r);
+      return { rm, have: isTaken(rm) || rm.core || inPlan(r, auto), when: "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Sem " + rm.semester : "") };
+    });
+    const missing = reqs.some(x => !x.have);
+    const needs = reqs.length
+      ? '<div class="fp-prq ' + (missing ? "is-warn" : "is-ok") + '" title="' + esc(missing ? "You don't have this yet. Planning this module adds it to your plan." : "You already have this covered.") + '">' +
+        '<span class="fp-prq-icon" aria-hidden="true">' + (missing ? "⚠" : "✓") + "</span>" +
+        '<span><b class="fp-prq-label">Pre-req:</b> ' + reqs.map(x => '<span class="fp-prq-item' + (x.have ? " is-have" : "") + '">' + esc(x.rm.name) +
+          (x.have ? "" : ' <span class="fp-prq-when">(' + x.when + ")</span>") + "</span>").join(", ") + "</span></div>"
+      : '<p class="fp-prq-none">No pre-req</p>';
     return '<li class="fp-acard' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
       '<span class="fp-acard-code">' + esc(m.code) + " · " + m.credits + " cr</span>" +
       '<h3 class="fp-acard-title">' + esc(m.name) + "</h3>" + needs +

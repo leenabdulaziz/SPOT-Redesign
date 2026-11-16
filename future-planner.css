@@ -318,3 +318,19 @@ html[data-theme="dark"] .fp-acard{background:#2a2433;border-color:#41374c;box-sh
 html[data-theme="dark"] .fp-acard.is-auto{background:#352c20;border-color:#8a7350}
 @media(max-width:1100px){.fp-layout .fp-agrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
 @media(max-width:760px){.fp-layout .fp-agrid{grid-template-columns:1fr}}
+
+/* Highlighted "Pre-req:" strip on airy cards */
+.fp-prq{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:10px;font-size:12.5px;line-height:1.45}
+.fp-prq-icon{flex-shrink:0;font-weight:800;line-height:1.45}
+.fp-prq-label{font-weight:800}
+.fp-prq.is-warn{background:var(--fp-gold);border:1px solid var(--fp-gold-line);color:var(--fp-gold-ink)}
+.fp-prq.is-warn .fp-prq-item{font-weight:650}
+.fp-prq.is-warn .fp-prq-item.is-have{font-weight:500;opacity:.8}
+.fp-prq-when{font-weight:500;white-space:nowrap}
+.fp-prq.is-ok{background:rgba(47,125,85,.09);border:1px solid rgba(47,125,85,.25);color:var(--ink)}
+.fp-prq.is-ok .fp-prq-icon,.fp-prq.is-ok .fp-prq-label{color:var(--fp-ok)}
+html[data-theme="dark"] .fp-prq.is-warn{background:#3a3122;border-color:#8a7350}
+html[data-theme="dark"] .fp-prq.is-ok{background:rgba(143,211,173,.08);border-color:rgba(143,211,173,.25)}
+.fp-prq-none{margin:0;font-size:12.5px;color:var(--muted)}
+.fp-acard.is-auto .fp-prq.is-ok{background:rgba(255,255,255,.4)}
+html[data-theme="dark"] .fp-acard.is-auto .fp-prq.is-ok{background:rgba(0,0,0,.15)}
