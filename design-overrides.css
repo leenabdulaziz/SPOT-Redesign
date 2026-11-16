@@ -195,3 +195,14 @@ html[data-theme="dark"] #content .ov-bar-ex{background:#5b4b6e}
 #content .ov-sem{display:flex;flex-direction:column}
 /* Fill both semester boxes evenly: rows stretch so there is no empty space at the bottom */
 #content .ov-sem .ov-row{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+
+/* Deadlines table: time under date, time left column, submitted at the bottom */
+#content .deadline-date-cell .dl-time{display:block;margin-top:2px;font-size:11.5px;color:var(--muted)}
+#content .dl-left{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--purple-light);color:var(--purple-2);font-size:12px;font-weight:700;white-space:nowrap}
+#content .dl-left.is-soon{background:#f7ecd7;color:#80601f}
+html[data-theme="dark"] #content .dl-left.is-soon{background:#3a3122;color:#e6c995}
+#content .dl-left.is-passed{background:transparent;color:#b4532a;padding-left:0}
+html[data-theme="dark"] #content .dl-left.is-passed{color:#f0a782}
+#content .dl-left.is-done{background:rgba(47,125,85,.1);color:#2f7d55}
+html[data-theme="dark"] #content .dl-left.is-done{background:rgba(143,211,173,.1);color:#8fd3ad}
+#content tr.dl-row-done td{opacity:.55}
