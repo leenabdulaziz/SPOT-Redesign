@@ -144,3 +144,8 @@ html[data-theme="dark"] .fp-cr.is-over{color:#f0a782}
 .fp-sem-head{display:flex;align-items:baseline;gap:8px;margin:0 0 8px;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
 .fp-sem-head span{font-size:11px;font-weight:500;letter-spacing:0;text-transform:none}
 .fp-sem-sec .fp-list{margin:0}
+/* More breathing room between semesters, clearer label */
+.fp-sem-sec{margin-top:14px}
+.fp-sem-sec+.fp-sem-sec{margin-top:28px;padding-top:22px}
+.fp-sem-head{margin-bottom:12px;font-size:13px;letter-spacing:.4px;text-transform:none;color:var(--ink)}
+.fp-sem-head span{color:var(--muted)}
