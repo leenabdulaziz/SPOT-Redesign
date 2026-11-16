@@ -293,3 +293,28 @@ html[data-theme="dark"] .fp-mrow.is-auto{background:#332b20}
   .fp-mrow{grid-template-columns:1fr;gap:8px}
   .fp-mrow-act{justify-content:flex-start}
 }
+
+/* ===== Option B: airy cards ===== */
+.fp-asec{margin-top:14px}
+.fp-asec+.fp-asec{margin-top:26px;padding-top:22px;border-top:1px solid var(--border)}
+.fp-asec-title{display:flex;align-items:baseline;gap:8px;margin:0 0 12px;font-size:15px;font-weight:700;color:var(--ink)}
+.fp-asec-title span{font-size:12px;font-weight:500;color:var(--muted)}
+.fp-agrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.fp-layout .fp-agrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fp-acard{display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px 18px 16px;border:1px solid var(--border);border-radius:16px;background:var(--paper);box-shadow:0 1px 2px rgba(30,20,40,.04),0 6px 18px rgba(30,20,40,.04);transition:border-color .15s}
+.fp-acard:hover{border-color:var(--purple-2)}
+html[data-theme="dark"] .fp-acard{background:#2a2433;border-color:#41374c;box-shadow:none}
+.fp-acard-code{font-size:11px;color:var(--muted)}
+.fp-acard-title{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:500;line-height:1.25;color:var(--ink)}
+.fp-acard-needs{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
+.fp-need b{font-weight:650;color:var(--ink)}
+.fp-need:not(.is-have) b{color:var(--fp-gold-ink)}
+.fp-need-ok{color:var(--fp-ok)}
+.fp-need-when{white-space:nowrap}
+.fp-acard-foot{margin-top:auto;padding-top:4px}
+.fp-acard-auto{font-size:12px;font-weight:650;line-height:1.35;color:var(--fp-gold-ink)}
+.fp-acard.is-mine{border-color:var(--purple-2);box-shadow:inset 0 0 0 1px var(--purple-2)}
+.fp-acard.is-auto{background:var(--fp-gold);border-color:var(--fp-gold-line)}
+html[data-theme="dark"] .fp-acard.is-auto{background:#352c20;border-color:#8a7350}
+@media(max-width:1100px){.fp-layout .fp-agrid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+@media(max-width:760px){.fp-layout .fp-agrid{grid-template-columns:1fr}}
