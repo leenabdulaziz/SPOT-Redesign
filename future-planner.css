@@ -590,3 +590,9 @@ html[data-theme="dark"] .future-planner .fp-acard .fp-btn.is-on{background:#cbb1
 .future-planner .fp-pq:has(>span:nth-child(2)){position:relative;padding-left:12px}
 .future-planner .fp-pq:has(>span:nth-child(2))::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:1px;background:var(--border)}
 .future-planner .fp-pq:has(>span:nth-child(2))>span::before{content:"";position:absolute;left:-12px;top:9px;width:8px;height:1px;background:var(--border)}
+
+/* One consistent icon gutter; no extra connector or indented multi-item list. */
+.future-planner .fp-pq:has(>span:nth-child(2)){padding-left:0}
+.future-planner .fp-pq:has(>span:nth-child(2))::before,.future-planner .fp-pq:has(>span:nth-child(2))>span::before{display:none;content:none}
+.future-planner .fp-pq-ok,.future-planner .fp-pq-warn{display:grid;grid-template-columns:18px minmax(0,1fr);gap:7px;align-items:start}
+.future-planner .fp-desktop-req .fp-no-req{padding-left:25px;box-sizing:border-box}
