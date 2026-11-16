@@ -485,3 +485,17 @@ html[data-theme="dark"] .fp-acard-title{border-bottom-color:#41374c}
 .fp-pre-tag{font-size:10.5px;padding:1px 8px}
 .fp-pre-tag-lg{font-size:12px;padding:5px 12px}
 .fp-pitem .fp-pre-tag{font-size:10px;padding:0 7px}
+
+/* Calm compact cards: details are available on demand, status stays quiet. */
+.fp-req-details{margin:9px 0 0;font-size:12px;color:var(--muted)}
+.fp-req-details summary{cursor:pointer;padding:4px 0;line-height:1.4}
+.fp-req-details summary.is-missing{color:var(--fp-gold-ink)}
+.fp-req-details summary:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px;border-radius:3px}
+.fp-req-details .fp-pq{margin-top:6px}
+.fp-no-req{margin:13px 0 0;font-size:12px;color:var(--muted)}
+.fp-acard .fp-acard-title{font-size:16px;line-height:1.3}
+.fp-acard .fp-acard-foot{padding-top:10px}
+.fp-auto-status{font-size:12px;font-weight:600;color:var(--fp-gold-ink)}
+.fp-acard.is-auto{background:var(--paper);border-color:var(--fp-gold-line)}
+html[data-theme="dark"] .fp-acard.is-auto{background:#2a2433;border-color:#8a7350}
+html[data-theme="dark"] .fp-acard .fp-btn.is-on{background:#3b3149;color:#d9c6f0}

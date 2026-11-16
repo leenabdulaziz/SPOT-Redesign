@@ -253,19 +253,20 @@
     const mine = S.planned.has(m.code), isAuto = auto.has(m.code);
     let action;
     if (mine) action = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
-    else if (isAuto) action = '<div class="fp-pre-added"><span class="fp-pre-tag fp-pre-tag-lg">Added as pre-req</span><span class="fp-pre-for">for ' + esc(joinNames(neededBy(m.code, auto))) + "</span></div>";
+    else if (isAuto) action = '<span class="fp-auto-status">✓ Auto-added</span>';
     else action = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
     const reqs = m.requires.map(r => {
       const rm = BY_CODE.get(r);
       return { rm, have: isTaken(rm) || rm.core || inPlan(r, auto), when: "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Semester " + rm.semester : "") };
     });
     // Quiet when covered, one small gold pill when missing.
+    const missing = reqs.filter(x => !x.have).length;
     const needs = reqs.length
-      ? '<div class="fp-pq"><span class="fp-pq-label">Pre-requisites:</span>' + reqs.map(x => x.have
+      ? '<details class="fp-req-details"><summary' + (missing ? ' class="is-missing"' : '') + '>Prerequisites (' + reqs.length + ')' + (missing ? ' · ' + missing + ' to add' : '') + '</summary><div class="fp-pq">' + reqs.map(x => x.have
           ? '<span class="fp-pq-ok" title="You already have this covered"><span aria-hidden="true">✓</span> ' + esc(x.rm.name) + "</span>"
           : '<span class="fp-pq-warn" title="Not in your plan yet. Planning this module adds it for you."><span aria-hidden="true">⚠</span> ' + esc(x.rm.name) +
-            '<span class="fp-pq-when">' + x.when + "</span></span>").join("") + "</div>"
-      : '<div class="fp-pq"><span class="fp-pq-label">Pre-requisites:</span><span class="fp-pq-none">None</span></div>';
+            '<span class="fp-pq-when">' + x.when + "</span></span>").join("") + "</div></details>"
+      : '<p class="fp-no-req">No prerequisites</p>';
     return '<li class="fp-acard' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
       '<span class="fp-acard-code">' + esc(m.code) + " · " + m.credits + " cr</span>" +
       '<h3 class="fp-acard-title">' + esc(m.name) + "</h3>" + needs +
