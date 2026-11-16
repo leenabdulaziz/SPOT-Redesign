@@ -233,7 +233,7 @@
       (any ? '<div class="fp-plan-years">' + years + "</div>" : '<p class="fp-plan-start">Your plan is empty. Press <b>Plan</b> on a module to add it.</p>') + "</section>";
   }
 
-  const SHOW = 5; // cards per semester column before "Show all"
+  const SHOW = 3; // one row of cards per semester before "Show all"
   function card(m, auto) {
     const mine = S.planned.has(m.code), isAuto = auto.has(m.code);
     let foot;
@@ -256,7 +256,7 @@
       '<div class="fp-card-foot">' + foot + "</div></li>";
   }
 
-  // Browse modules split into Semester 1 | Semester 2 columns (plus Full year if any).
+  // Browse modules: the card grid, split by a light Semester 1 / Semester 2 divider (plus Full year if any).
   function semesterColumns(list, auto, q) {
     if (!list.length) return '<p class="fp-none">No modules match.</p>';
     const groups = [[1, "Semester 1"], [2, "Semester 2"], [0, "Full year"]]
@@ -264,9 +264,9 @@
       .filter(([, ms]) => ms.length);
     const limited = !S.all && !q;
     const hidden = limited ? groups.reduce((t, [, ms]) => t + Math.max(0, ms.length - SHOW), 0) : 0;
-    return '<div class="fp-sem-cols">' + groups.map(([name, ms]) =>
-      '<section class="fp-sem-col" aria-label="' + name + '"><h3 class="fp-sem-title">' + name + '<span>' + ms.length + " module" + (ms.length > 1 ? "s" : "") + "</span></h3>" +
-      '<ul class="fp-list">' + (limited ? ms.slice(0, SHOW) : ms).map(m => card(m, auto)).join("") + "</ul></section>").join("") + "</div>" +
+    return groups.map(([name, ms]) =>
+      '<section class="fp-sem-sec" aria-label="' + name + '"><h3 class="fp-sem-head">' + name + '<span>' + ms.length + " module" + (ms.length > 1 ? "s" : "") + "</span></h3>" +
+      '<ul class="fp-list">' + (limited ? ms.slice(0, SHOW) : ms).map(m => card(m, auto)).join("") + "</ul></section>").join("") +
       (hidden || (S.all && !q) ? '<button type="button" class="fp-more" data-fp-more>' + (S.all ? "Show fewer" : "Show all " + list.length + " modules") + "</button>" : "");
   }
 
