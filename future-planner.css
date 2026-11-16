@@ -170,3 +170,33 @@ html[data-theme="dark"] .fp-year-tab .fp-cr.is-over{color:#f0a782}
 .fp-plan-sem h3{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--muted)}
 .fp-plan .fp-plan-list{gap:6px}
 .fp-plan-start{padding:0;border:0;text-align:left}
+
+/* ===== Compact layout ===== */
+.future-planner .back-button{padding-bottom:10px}
+.fp-header{align-items:flex-end;margin-bottom:16px}
+.fp-header .eyebrow{margin-bottom:4px}
+.fp-header .page-title{margin:0 0 4px}
+.fp-header-tools{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:flex-end}
+.fp-header-tools .fp-years{margin:0}
+.fp-year-tab{min-width:0;padding:6px 14px;flex-direction:row;align-items:baseline;gap:8px;font-size:13px}
+/* cards */
+.fp-browse{padding:14px 16px 8px}
+.fp-browse-head{margin-bottom:2px}
+.fp-card{padding:10px 12px}
+.fp-card-name{margin:3px 0 2px;font-size:14px}
+.fp-prereqs{margin:6px 0 8px}
+.fp-prereqs ul{gap:3px}
+.fp-prereq-name,.fp-prereq-when{display:inline}
+.fp-prereq-when{font-size:11px;white-space:nowrap}
+.fp-card-foot{min-height:24px}
+.fp-btn{padding:3px 12px}
+.fp-sem-sec{margin-top:10px}
+.fp-sem-sec+.fp-sem-sec{margin-top:18px;padding-top:14px}
+.fp-sem-head{margin-bottom:8px}
+/* plan */
+.fp-plan{padding:14px 16px}
+.fp-plan-row{min-height:34px}
+.fp-core-note{margin-bottom:10px}
+.fp-plan-sem+.fp-plan-sem{margin-top:12px}
+@media(max-width:900px){.fp-header{flex-direction:column;align-items:flex-start}.fp-header-tools{justify-content:flex-start}}
+@media(min-width:1100px) and (max-width:1380px){.fp-layout{grid-template-columns:minmax(0,1fr) 300px}}

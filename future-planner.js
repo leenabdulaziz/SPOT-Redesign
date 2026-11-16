@@ -242,7 +242,7 @@
           const when = "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Sem " + rm.semester : "");
           const why = isTaken(rm) ? "You already take this" : rm.core ? "Core module, everyone takes it" : inPlan(r, auto) ? "Already in your plan" : "Will be added to your plan when you press Plan";
           return '<li class="fp-prereq' + (have ? " is-have" : "") + '" title="' + esc(why) + '"><span class="fp-prereq-mark" aria-hidden="true">' + (have ? "✓" : "+") + "</span>" +
-            '<span><span class="fp-prereq-name">' + esc(rm.name) + '</span><span class="fp-prereq-when">' + when + "</span></span></li>";
+            '<span><span class="fp-prereq-name">' + esc(rm.name) + '</span> <span class="fp-prereq-when">· ' + when + "</span></span></li>";
         }).join("") + "</ul></div>"
       : '<div class="fp-prereqs"><span class="fp-prereq-none">No pre-requisites</span></div>';
     return '<li class="fp-card' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
@@ -276,13 +276,13 @@
       '<button type="button" class="back-button" data-fp-back>← My courses</button>' +
       '<div class="fp-header"><div><p class="eyebrow">ACADEMIC PLANNING</p><h1 class="page-title">Course planner</h1>' +
       '<p class="subtitle">Plan a module and its prerequisites are added for you.</p></div>' +
-      '<label class="fp-year-select">I\'m in <select data-fp-year-now>' + [1, 2].map(y => '<option value="' + y + '"' + (S.currentYear === y ? " selected" : "") + ">Year " + y + "</option>").join("") + "</select></label></div>" +
+      '<div class="fp-header-tools"><label class="fp-year-select">I\'m in <select data-fp-year-now>' + [1, 2].map(y => '<option value="' + y + '"' + (S.currentYear === y ? " selected" : "") + ">Year " + y + "</option>").join("") + "</select></label>" +
       '<div class="fp-years" role="tablist" aria-label="Year to plan">' +
       futureYears().map(y => {
         const cr = yearCredits(y, auto), over = cr > YEAR_CREDITS;
         return '<button type="button" role="tab" aria-selected="' + (tab === y) + '" class="fp-year-tab' + (tab === y ? " active" : "") + '" data-fp-tab="' + y + '">Year ' + y +
           '<span class="fp-cr' + (over ? " is-over" : "") + (S.wiggle.has(y) && tab !== y ? " is-wiggle" : "") + '">' + cr + "/" + YEAR_CREDITS + " cr</span></button>";
-      }).join("") + "</div>" +
+      }).join("") + "</div></div></div>" +
       '<div class="fp-layout">' +
       '<section class="fp-browse" aria-label="Year ' + tab + ' modules"><div class="fp-browse-head"><h2>Year ' + tab + " modules</h2>" +
       '<input class="search fp-search" type="search" data-fp-search aria-label="Search Year ' + tab + ' modules" placeholder="Search…" value="' + esc(S.q) + '"></div>' +
