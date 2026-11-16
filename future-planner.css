@@ -1,2 +1,103 @@
-/* Future Course Planner: follows the existing SPOT cards, type and purple palette. */
-.fp-entry{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px 24px;margin:-12px 0 28px}.fp-entry .eyebrow{margin:0 0 5px}.fp-entry p:last-child{margin:6px 0 0;color:var(--muted);font-size:12px}.future-planner .page-header{margin-bottom:25px}.fp-source-note{margin:-5px 0 24px;padding:12px 15px;border:1px solid var(--border);border-radius:10px;background:var(--paper);color:var(--muted);font-size:11px}.fp-source-note a{color:#674b83;font-weight:650}.fp-grid{margin-bottom:34px}.fp-course-card{padding:0;overflow:hidden;display:flex;flex-direction:column}.fp-card-open{border:0;background:transparent;color:inherit;text-align:left;padding:20px 22px 13px;width:100%;flex:1}.fp-card-open h3{font-family:Georgia,serif;font-size:20px;font-weight:500;margin:13px 0 6px}.fp-card-open p{margin:0;color:var(--muted);font-size:11px}.fp-card-open:hover h3{color:#674b83}.fp-card-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--border);padding:10px 15px 10px 22px;color:#8a808d;font-size:10px}.fp-card-footer .text-link{padding:4px}.fp-course-card.is-saved{border-color:#aa91bd}.fp-course-card.is-auto{box-shadow:inset 3px 0 0 var(--gold)}.fp-auto-label{color:#916f38}.fp-plan{margin-top:15px}.fp-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:15px 0 24px}.fp-summary>div{padding:17px 18px;border:1px solid var(--border);border-radius:12px;background:var(--paper)}.fp-summary strong{display:block;color:var(--purple);font:28px Georgia,serif}.fp-summary span{color:var(--muted);font-size:11px}.fp-plan-year{margin:0 0 20px;border:1px solid var(--border);border-radius:13px;overflow:hidden;background:var(--paper)}.fp-plan-year h3{margin:0;padding:11px 17px;background:#faf8fb;color:#795a90;font-size:11px;letter-spacing:1px;text-transform:uppercase}.fp-plan-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:15px 17px;border-top:1px solid var(--border)}.fp-plan-row>button{border:0;background:transparent;color:inherit;text-align:left;padding:0;min-width:0}.fp-plan-row strong,.fp-plan-row small{display:block}.fp-plan-row strong{margin-top:3px;font-size:13px}.fp-plan-row small{color:var(--muted);font-size:11px}.fp-plan-row>div{text-align:right}.fp-plan-row p{margin:4px 0;color:#917b5d;font-size:10px;max-width:360px}.fp-auto-badge,.fp-status-badge{display:inline-block;padding:4px 7px;border-radius:999px;background:#f7f0e4;color:#906e36;font-size:10px;font-weight:700}.fp-status-badge{background:#f0ebf5;color:#674b83}.fp-plan-row .text-link{display:block;margin:3px 0 0 auto}.fp-empty-plan{padding:28px;border:1px dashed #d9cfdf;border-radius:12px;color:var(--muted);font-size:13px;text-align:center}.fp-detail-card{padding:26px}.fp-detail-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-bottom:21px;border-bottom:1px solid var(--border)}.fp-detail-actions p{margin:5px 0 0;color:#8b7353;font-size:11px}.fp-detail-section{padding:20px 0;border-bottom:1px solid var(--border)}.fp-detail-section:last-of-type{border:0}.fp-detail-section h3{margin:0 0 9px;font-family:Georgia,serif;font-weight:500;font-size:20px}.fp-detail-section p{margin:0;color:var(--muted);font-size:13px}.fp-unavailable{display:flex;flex-direction:column;gap:4px;padding:13px 15px;border-radius:10px;background:#faf8fb;color:#706777;font-size:12px}.fp-unavailable span{color:var(--muted)}.fp-prerequisite-detail{margin-top:9px;padding:12px;border-left:3px solid var(--gold);background:#fbf9f5}.fp-prerequisite-detail strong,.fp-prerequisite-detail span{display:block;font-size:12px}.fp-prerequisite-detail span{margin-top:3px;color:#8b6c39}.fp-prerequisite-detail p{margin-top:5px;font-size:11px}.fp-data-note{margin:17px 0 0;color:var(--muted);font-size:10px}.fp-muted{color:var(--muted)}html[data-theme="dark"] .fp-source-note,html[data-theme="dark"] .fp-summary>div,html[data-theme="dark"] .fp-plan-year,html[data-theme="dark"] .fp-detail-card{background:#2c2633;border-color:#51465a}html[data-theme="dark"] .fp-plan-year h3,html[data-theme="dark"] .fp-unavailable{background:#352e3d}html[data-theme="dark"] .fp-course-card.is-auto{background:#332d22}@media(max-width:720px){.fp-entry,.fp-detail-actions,.fp-plan-row{align-items:flex-start;flex-direction:column}.fp-entry .button{width:100%}.fp-summary{grid-template-columns:1fr}.fp-plan-row>div{text-align:left}.fp-plan-row .text-link{margin-left:0}.fp-detail-card{padding:18px}.fp-grid{grid-template-columns:1fr}}
+/* SPOT — Future Course Planner. Uses the portal's colour tokens (styles.css) so light and dark mode both work. */
+:root{--fp-hl:#fbf3e3;--fp-hl-border:#c5a36a;--fp-hl-ink:#8a6526;--fp-ok:#2f7d55;--fp-ok-bg:#e9f5ee;--fp-warn:#a3471f;--fp-warn-bg:#fbece4;--fp-sub:#faf8fb}
+html[data-theme="dark"]{--fp-hl:#3a3122;--fp-hl-border:#d2b27f;--fp-hl-ink:#e6c995;--fp-ok:#8fd3ad;--fp-ok-bg:#22362b;--fp-warn:#f0a782;--fp-warn-bg:#3d2a22;--fp-sub:#2f2938}
+
+/* Entry card on My courses */
+.fp-entry{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:22px 24px;margin:0 0 28px;border-left:3px solid var(--gold)}
+.fp-entry .eyebrow{margin:0 0 5px}.fp-entry .section-title{margin:0}
+.fp-entry p:last-child{margin:6px 0 0;color:var(--muted);font-size:13px}
+.fp-entry .button{white-space:nowrap}
+
+.future-planner .page-header{margin-bottom:20px}
+.fp-notice{margin:0 0 20px;padding:12px 15px;border:1px solid var(--border);border-radius:10px;background:var(--paper);color:var(--muted);font-size:12px;line-height:1.5}
+.fp-notice a{color:var(--purple-2);font-weight:650}
+.fp-muted{color:var(--muted);font-size:11px}
+
+/* Year switch */
+.fp-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:18px}
+.fp-seg{display:inline-flex;align-items:center;gap:4px;padding:4px;border:1px solid var(--border);border-radius:999px;background:var(--paper)}
+.fp-seg>span{padding:0 8px 0 10px;color:var(--muted);font-size:12px}
+.fp-seg button{border:0;border-radius:999px;padding:7px 13px;background:transparent;color:var(--ink);font-size:12px;font-weight:600;cursor:pointer}
+.fp-seg button.active{background:var(--purple);color:var(--paper)}
+
+/* Taken / taking now */
+.fp-label{margin:0 0 10px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.fp-taken{margin-bottom:18px;padding:16px 18px;border:1px solid var(--border);border-radius:13px;background:var(--paper)}
+.fp-taken-year{display:flex;gap:12px;align-items:flex-start}
+.fp-taken-year+.fp-taken-year{margin-top:10px}
+.fp-taken-year-label{flex:0 0 92px;padding-top:7px;color:var(--muted);font-size:11px;font-weight:600}
+.fp-chips{display:flex;flex-wrap:wrap;gap:6px}
+.fp-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--border);border-radius:999px;padding:5px 11px;background:var(--fp-sub);color:var(--ink);font-size:11px;cursor:pointer;text-align:left}
+.fp-chip .course-code{font-size:10px}
+.fp-chip:hover{border-color:var(--purple-2)}
+.fp-chip.is-prereq{background:var(--fp-hl);border-color:var(--fp-hl-border);box-shadow:0 0 0 2px var(--fp-hl-border) inset;font-weight:650}
+.fp-chip.is-focus{border-color:var(--purple);box-shadow:0 0 0 2px var(--purple) inset}
+.fp-chip-flag{color:var(--fp-hl-ink);font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
+
+/* Prerequisite panel */
+.fp-focus-panel{margin:0 0 22px;padding:18px 20px;border:1px solid var(--fp-hl-border);border-radius:13px;background:var(--paper);scroll-margin:20px}
+.fp-focus-empty{border-style:dashed;border-color:var(--border);color:var(--muted);font-size:13px;text-align:center}
+.fp-focus-head{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.fp-focus-head .eyebrow{margin:0 0 4px;color:var(--fp-hl-ink)}
+.fp-focus-head h2{margin:0;font-family:Georgia,serif;font-weight:500;font-size:20px;color:var(--ink)}
+.fp-focus-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.fp-focus-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
+.fp-prereq-list{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.fp-prereq-list li{display:grid;grid-template-columns:22px 1fr auto auto;gap:10px;align-items:center;padding:9px 12px;border-radius:9px;background:var(--fp-ok-bg)}
+.fp-prereq-list li.is-missing{background:var(--fp-warn-bg)}
+.fp-prereq-list small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
+.fp-dot{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--fp-ok);color:var(--paper);font-size:11px;font-weight:800}
+.is-missing .fp-dot{background:var(--fp-warn)}
+.fp-status{font-size:11px;font-weight:650;color:var(--fp-ok)}
+.is-missing .fp-status{color:var(--fp-warn)}
+.fp-source-line{margin:12px 0 0;color:var(--muted);font-size:11px}
+.fp-link{border:0;background:none;padding:0;color:var(--ink);font-size:13px;text-align:left;cursor:pointer}
+.fp-link:hover{color:var(--purple-2);text-decoration:underline}
+
+/* Browse */
+.fp-browse .search-row{margin-bottom:16px}
+.fp-tab-badge{display:inline-grid;place-items:center;min-width:17px;height:17px;margin-left:4px;padding:0 4px;border-radius:999px;background:var(--fp-hl-border);color:#2b2112;font-size:10px;font-weight:800}
+.fp-grid{margin-bottom:34px}
+.fp-card{padding:0;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .15s,border-color .15s}
+.fp-card-main{flex:1;width:100%;border:0;background:transparent;color:inherit;text-align:left;padding:18px 20px 12px;cursor:pointer}
+.fp-card-top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.fp-card-main h3{font-family:Georgia,serif;font-size:19px;font-weight:500;margin:10px 0 5px;color:var(--ink)}
+.fp-card-main p{margin:0;color:var(--muted);font-size:11px}
+.fp-card-main:hover h3{color:var(--purple-2)}
+.fp-card-footer{display:flex;justify-content:flex-end;align-items:center;min-height:38px;border-top:1px solid var(--border);padding:4px 12px}
+.fp-card.is-planned{border-color:var(--purple-2);box-shadow:0 0 0 1px var(--purple-2) inset}
+.fp-card.is-auto{box-shadow:inset 3px 0 0 var(--gold)}
+.fp-card.is-focus{border-color:var(--purple);box-shadow:0 0 0 2px var(--purple)}
+.fp-card.is-prereq{background:var(--fp-hl);border-color:var(--fp-hl-border);box-shadow:0 0 0 2px var(--fp-hl-border)}
+.fp-tag{display:inline-block;padding:3px 8px;border-radius:999px;background:var(--fp-sub);color:var(--muted);font-size:10px;font-weight:700;white-space:nowrap}
+.fp-tag-plan{background:var(--purple-light);color:var(--purple-2)}
+.fp-tag-auto{background:var(--fp-hl);color:var(--fp-hl-ink)}
+.fp-tag-prereq{background:var(--fp-hl-border);color:#2b2112}
+
+/* Plan */
+.fp-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.fp-section-head .section-title{margin:0}
+.fp-plan-year{margin:0 0 16px;padding:14px 18px;border:1px solid var(--border);border-radius:13px;background:var(--paper)}
+.fp-plan-year-head{display:flex;justify-content:space-between;align-items:baseline}
+.fp-plan-year-head h3{margin:0;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--purple-2)}
+.fp-plan-year-head span{font-size:12px;font-weight:650;color:var(--ink)}
+.fp-plan-year-head .fp-over{color:var(--fp-warn)}
+.fp-meter{height:6px;margin:8px 0 6px;border-radius:999px;background:var(--fp-sub);overflow:hidden}
+.fp-meter span{display:block;height:100%;background:var(--purple-2);border-radius:999px}
+.fp-core-line{margin:0 0 8px;color:var(--muted);font-size:11px}
+.fp-plan-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:9px 0;border-top:1px solid var(--border)}
+.fp-plan-row .fp-link{flex:1;min-width:0}
+.fp-why{flex-basis:100%;order:5;color:var(--fp-hl-ink);font-size:11px}
+.fp-plan-meta{color:var(--muted);font-size:11px}
+.fp-empty{margin:4px 0 0;padding:12px;border:1px dashed var(--border);border-radius:9px;color:var(--muted);font-size:12px;text-align:center}
+
+@media(max-width:720px){
+  .fp-entry,.fp-focus-head{flex-direction:column;align-items:stretch}
+  .fp-entry .button{width:100%}
+  .fp-taken-year{flex-direction:column;gap:6px}
+  .fp-taken-year-label{flex:none;padding:0}
+  .fp-grid{grid-template-columns:1fr}
+  .fp-prereq-list li{grid-template-columns:22px 1fr;}
+  .fp-prereq-list li .fp-status,.fp-prereq-list li .text-link{grid-column:2}
+  .fp-seg{flex-wrap:wrap;border-radius:12px}
+}
