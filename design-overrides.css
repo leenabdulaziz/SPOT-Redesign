@@ -193,3 +193,5 @@ html[data-theme="dark"] #content .ov-bar-ex{background:#5b4b6e}
 /* Semester boxes in a row share the same height */
 #content .ov-sems{align-items:stretch}
 #content .ov-sem{display:flex;flex-direction:column}
+/* Fill both semester boxes evenly: rows stretch so there is no empty space at the bottom */
+#content .ov-sem .ov-row{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
