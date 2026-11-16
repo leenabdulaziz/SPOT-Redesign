@@ -444,3 +444,31 @@ html[data-theme="dark"] .fp-acard-title{border-bottom-color:#41374c}
 .fp-pre-for{display:block;font-size:11.5px;font-weight:600;line-height:1.35;color:var(--fp-gold-ink)}
 .fp-pitem-name .fp-pre-for{margin-top:2px;font-size:11px}
 .fp-pre-tag{cursor:default}
+
+/* ===== Compact My plan, always-visible remove ===== */
+.fp-plan-v2{padding:16px 16px 12px;border-radius:16px}
+.fp-pv2-head{margin-bottom:8px}
+.fp-pv2-head h2{font-size:17px}
+.fp-pv2-head .fp-core-note{font-size:11px}
+.fp-ring,.fp-ring svg{width:64px;height:64px}
+.fp-ring circle{stroke-width:6}
+.fp-ring-text b{font-size:12px}
+.fp-ring-text small{font-size:9px}
+.fp-psem{padding:9px 0}
+.fp-psem h3{margin-bottom:6px;font-size:13px;gap:8px}
+.fp-psem h3 small{font-size:11px}
+.fp-cal{width:16px;height:16px}
+.fp-plist{padding-left:24px;gap:5px}
+.fp-pitem{font-size:12.5px}
+.fp-pitem::before{left:-14px;width:5px;height:5px}
+.fp-pitem-cr{font-size:11.5px}
+.fp-pre-tag{font-size:10px;padding:0 7px}
+.fp-pitem-x{opacity:.5}
+.fp-pitem:hover .fp-pitem-x{opacity:1}
+.fp-pv2-foot{padding-top:8px}
+@media(min-width:1100px){.fp-layout .fp-plan{margin-top:87px;max-height:calc(100vh - 120px)}}
+.fp-ring,.fp-ring svg{width:72px;height:72px}
+.fp-ring-text b{font-size:11.5px;letter-spacing:-.2px}
+.fp-pre-tag{font-size:10.5px;padding:1px 8px}
+.fp-pre-tag-lg{font-size:12px;padding:5px 12px}
+.fp-pitem .fp-pre-tag{font-size:10px;padding:0 7px}

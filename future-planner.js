@@ -199,7 +199,8 @@
         '<button type="button" class="fp-pitem-x" data-fp-toggle="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + '" title="Remove">×</button></li>';
     }
     return '<li class="fp-pitem is-auto"><span class="fp-pitem-name">' + label(m) + ' <span class="fp-pre-tag">Pre-req</span><small class="fp-pre-for">for ' + esc(joinNames(neededBy(m.code, auto))) + "</small></span>" +
-      '<span class="fp-pitem-cr">' + m.credits + " cr</span></li>";
+      '<span class="fp-pitem-cr">' + m.credits + " cr</span>" +
+      '<button type="button" class="fp-pitem-x" data-fp-remove="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + ' and the modules that need it" title="Remove (also removes modules that need it)">×</button></li>';
   }
 
 
@@ -313,6 +314,16 @@
     if (crumb) crumb.textContent = "Course planner";
   }
 
+  // Remove a module from the plan. Anything planned that needs it (directly or indirectly) is removed too.
+  function removeModule(c) {
+    const m = BY_CODE.get(c);
+    const dependants = [...S.planned].filter(p => p !== c && chain(p).has(c));
+    S.planned.delete(c);
+    dependants.forEach(p => S.planned.delete(p));
+    showToast("Removed <b>" + esc(m.name) + "</b> from your plan." +
+      (dependants.length ? " <b>" + esc(joinNames(dependants)) + "</b> " + (dependants.length > 1 ? "were" : "was") + " also removed because " + (dependants.length > 1 ? "they need " : "it needs ") + esc(m.name) + "." : ""), null);
+  }
+
   let toastTimer;
   function showToast(html, code) {
     S.toast = html; S.fresh = code;
@@ -350,12 +361,13 @@
     const tab = t.closest("[data-fp-tab]");
     if (tab) { S.tab = Number(tab.dataset.fpTab); S.q = ""; S.all = false; render(); return; }
     if (t.closest("[data-fp-more]")) { S.all = !S.all; render(); return; }
+    const rmBtn = t.closest("[data-fp-remove]");
+    if (rmBtn) { removeModule(rmBtn.dataset.fpRemove); persist(); render(); return; }
     const tg = t.closest("[data-fp-toggle]");
     if (!tg) return;
     const c = tg.dataset.fpToggle, m = BY_CODE.get(c);
     if (S.planned.has(c)) {
-      S.planned.delete(c);
-      showToast("Removed <b>" + esc(m.name) + "</b> from your plan.", null);
+      removeModule(c);
     } else {
       const before = autoAdded();
       const credBefore = new Map(futureYears().map(y => [y, yearCredits(y, before)]));
