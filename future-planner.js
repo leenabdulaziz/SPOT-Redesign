@@ -242,13 +242,12 @@
       const rm = BY_CODE.get(r);
       return { rm, have: isTaken(rm) || rm.core || inPlan(r, auto), when: "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Sem " + rm.semester : "") };
     });
-    const missing = reqs.some(x => !x.have);
+    // Quiet when covered, one small gold pill when missing.
     const needs = reqs.length
-      ? '<div class="fp-prq ' + (missing ? "is-warn" : "is-ok") + '"><b class="fp-prq-label">Pre-req' + (reqs.length > 1 ? "s" : "") + ":</b>" +
-        '<ul class="fp-prq-list">' + reqs.map(x =>
-          '<li class="fp-prq-line ' + (x.have ? "is-have" : "is-need") + '"><span class="fp-prq-icon" aria-hidden="true">' + (x.have ? "✓" : "⚠") + "</span>" +
-          '<span><span class="fp-prq-name">' + esc(x.rm.name) + '</span> <span class="fp-prq-status">' +
-          (x.have ? "· covered" : "· " + x.when + " · not in your plan yet") + "</span></span></li>").join("") + "</ul></div>"
+      ? '<div class="fp-pq"><span class="fp-pq-label">Pre-req</span>' + reqs.map(x => x.have
+          ? '<span class="fp-pq-ok" title="You already have this covered"><span aria-hidden="true">✓</span> ' + esc(x.rm.name) + "</span>"
+          : '<span class="fp-pq-warn" title="Not in your plan yet. Planning this module adds it for you."><span aria-hidden="true">⚠</span> ' + esc(x.rm.name) +
+            ' <span class="fp-pq-when">· Y' + x.rm.year + (x.rm.semester === 0 ? " Full yr" : x.rm.semester ? " Sem " + x.rm.semester : "") + "</span></span>").join("") + "</div>"
       : '<p class="fp-prq-none">No pre-req</p>';
     return '<li class="fp-acard' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
       '<span class="fp-acard-code">' + esc(m.code) + " · " + m.credits + " cr</span>" +

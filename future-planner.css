@@ -348,3 +348,14 @@ html[data-theme="dark"] .fp-acard.is-auto .fp-prq.is-ok{background:rgba(0,0,0,.1
 .fp-prq-line.is-have{color:var(--ink)}
 .fp-prq-line.is-have .fp-prq-icon{color:var(--fp-ok)}
 .fp-prq-line.is-have .fp-prq-status{color:var(--fp-ok)}
+
+/* Pre-req: quiet when covered, a single gold pill when missing */
+.fp-pq{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.fp-pq-label{font-size:10px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.fp-pq-ok{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.fp-pq-ok span{color:var(--fp-ok);font-weight:800;margin-right:2px}
+.fp-pq-warn{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--fp-gold);border:1px solid var(--fp-gold-line);color:var(--fp-gold-ink);font-size:12px;font-weight:650;line-height:1.35}
+html[data-theme="dark"] .fp-pq-warn{background:#3a3122;border-color:#8a7350}
+.fp-pq-when{font-weight:500;opacity:.85;white-space:nowrap}
+.fp-acard.is-auto .fp-pq-warn{background:var(--paper)}
+.fp-pq-warn{border-radius:9px}
