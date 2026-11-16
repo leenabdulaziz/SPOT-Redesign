@@ -125,3 +125,10 @@ html[data-theme="dark"] .fp-cr.is-over{color:#f0a782}
 .fp-prereq.is-have{border-color:var(--border);color:var(--muted);font-weight:500}
 .fp-prereq-none{font-size:11px;color:var(--muted)}
 .fp-card.is-auto .fp-prereq b{background:var(--paper)}
+
+/* Semester tag in My plan */
+.fp-sem{flex-shrink:0;min-width:24px;padding:1px 5px;border-radius:4px;background:var(--fp-sub);color:var(--muted);font-size:10px;font-weight:800;text-align:center}
+.fp-plan-row.is-auto .fp-sem{background:var(--paper)}
+@media(min-width:1100px){.fp-layout .fp-plan-row .fp-why{padding-left:32px}}
+.fp-card-code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp-prereq b{white-space:nowrap;letter-spacing:.3px}
