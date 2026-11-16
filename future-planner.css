@@ -408,3 +408,10 @@ html[data-theme="dark"] .fp-pv2-empty{background:#2f2938}
 .fp-pq-when{font-weight:400;opacity:.8;white-space:normal}
 .fp-pq-warn{padding:6px 11px}
 .fp-pq-when{display:block;margin:1px 0 0 18px;font-size:11px;font-weight:400;opacity:.85}
+
+/* Short gold "Pre-req" tag (details on hover) */
+.fp-pre-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;background:var(--fp-gold);border:1px solid var(--fp-gold-line);color:var(--fp-gold-ink);font-size:10.5px;font-weight:700;line-height:1.5;vertical-align:1px;cursor:help;white-space:nowrap}
+html[data-theme="dark"] .fp-pre-tag{background:#3a3122;border-color:#8a7350}
+.fp-pre-tag-lg{margin-left:0;padding:5px 12px;font-size:12px}
+.fp-acard.is-auto .fp-pre-tag{background:var(--paper)}
+html[data-theme="dark"] .fp-acard.is-auto .fp-pre-tag{background:#2a2433}
