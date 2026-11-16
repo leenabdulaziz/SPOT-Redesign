@@ -597,3 +597,8 @@ html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column :i
 html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .days-pill{background:#343a44!important;color:#e0e5ec!important;border-color:#525a67!important}
 html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-column :is(.preview-date,.text-link){color:#555566!important}
 html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-column .days-pill{background:#f0f0f4!important;color:#555566!important;border-color:#d9dae2!important}
+
+/* One continuous dark canvas removes the stepped header/sidebar junction. */
+html[data-theme="dark"] body .sidebar,
+html[data-theme="dark"] body .topbar{background:var(--bg)!important;background-image:none!important;border-color:transparent!important;box-shadow:none!important}
+html[data-theme="dark"] body .main-shell{background:var(--bg)!important}
