@@ -317,3 +317,27 @@ html[data-theme="dark"] .dl-state.is-missed{color:#f0a782}
 #content .ov-profile-activity dt{font-size:11px;color:var(--muted)}
 #content .ov-profile-activity dd{margin:0;font-size:12px;font-weight:500;color:var(--ink);text-align:right}
 #content .ov-profile-disclosure summary{display:list-item;width:fit-content;font-size:12px;color:var(--purple-2);font-weight:500}
+
+/* One small calendar tile shared by every assessment on the same day. */
+.dl-shared-day{display:grid;grid-template-columns:140px minmax(0,1fr);gap:18px;padding:0 18px}
+.dl-shared-day+.dl-shared-day{border-top:1px solid var(--border)}
+.dl-shared-date{padding:12px 0}
+.dl-small-calendar{display:flex;flex-direction:column;align-items:center;width:76px;padding:7px 4px;border-radius:9px;background:var(--purple-light);color:var(--purple-2);line-height:1.15;box-sizing:border-box}
+.dl-small-calendar>strong{font-size:22px;font-weight:650}
+.dl-small-calendar>span{font-size:10px;font-weight:650;text-transform:uppercase;margin-top:2px}
+.dl-small-calendar>small{font-size:9px;color:var(--muted);margin-top:2px}
+.dl-small-calendar>b{font-size:12px;font-weight:600;color:var(--ink);margin-top:6px;white-space:nowrap}
+.dl-shared-entries{min-width:0}
+.dl-shared-row{display:grid;grid-template-columns:minmax(0,1fr) 125px 110px;gap:18px;align-items:center;padding:12px 0;min-height:68px;box-sizing:border-box}
+.dl-shared-row+.dl-shared-row{border-top:1px solid var(--border)}
+.dl-shared-row.is-submitted .dl-agenda-info{opacity:.55}
+.dl-specific-time{display:block;font-size:12px;color:var(--muted);margin-top:4px}
+@media(max-width:1000px){
+ .dl-shared-day{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:0 12px}
+ .dl-shared-row{grid-template-columns:minmax(0,1fr) 105px 88px;gap:12px}
+}
+@media(max-width:640px){
+ .dl-shared-day{grid-template-columns:80px minmax(0,1fr);gap:10px}
+ .dl-shared-row{grid-template-columns:1fr;gap:5px;min-height:0}
+ .dl-shared-row .dl-extension::before,.dl-shared-row .dl-extension-unavailable::before{content:"Extension: ";font-size:12px;color:var(--muted)}
+}

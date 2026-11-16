@@ -99,11 +99,17 @@ function deadlinesPage(){
  const ordered=[...items].sort((a,b)=>(dueDays(a.due)<0)-(dueDays(b.due)<0)||a.due.localeCompare(b.due)||(a.dueTime||'14:00').localeCompare(b.dueTime||'14:00'));
  const clock=a=>{const [h,m]=(a.dueTime||'14:00').split(':').map(Number);return (h%12||12)+(m?':'+String(m).padStart(2,'0'):'')+(h>=12?' p.m.':' a.m.');};
  const deadlineState=a=>submissionDone(a)?['submitted','✓ Submitted']:dueDays(a.due)<0?['missed','Missed']:['pending','Not submitted'];
+
+ const groups=new Map();
+ ordered.forEach(a=>{if(!groups.has(a.due))groups.set(a.due,[]);groups.get(a.due).push(a);});
  let earlier=false;
- const agenda=ordered.length?'<div class="dl-agenda dl-compact"><div class="dl-list-head" aria-hidden="true"><span>Due date &amp; time</span><span>Assessment / Course</span><span>Submission</span><span>Extension</span></div>'+ordered.map(a=>{
-  const d=date(a.due),[status,label]=deadlineState(a);
-  const archive=dueDays(a.due)<0&&!earlier?(earlier=true,'<div class="dl-earlier-label">Earlier deadlines</div>'):'';
-  return archive+'<article class="dl-compact-row is-'+status+'"><time class="dl-date-compact" datetime="'+escape(a.due+'T'+(a.dueTime||'14:00'))+'"><span><b>'+d.getDate()+'</b> '+d.toLocaleDateString('en-GB',{month:'short'})+' <small>'+d.getFullYear()+'</small></span><strong><span aria-hidden="true">◷</span> '+escape(clock(a))+'</strong></time><div class="dl-agenda-info"><h2>'+escape(a.name)+'</h2><button type="button" class="dl-course-link" data-course="'+escape(a.course.id)+'">'+escape(a.course.code)+' · '+escape(a.course.name)+'</button></div><span class="dl-state is-'+status+'">'+label+'</span>'+(status==='submitted'?'<span class="dl-extension-unavailable">—</span>':a.extensionAvailable===false?'<span class="dl-extension-unavailable">Not available</span>':'<a class="dl-extension" href="'+extensionLink+'" target="_blank" rel="noopener noreferrer" aria-label="Apply for extension: '+escape(a.name)+'">Apply ↗</a>')+'</article>';
+ const agenda=ordered.length?'<div class="dl-agenda dl-compact dl-grouped"><div class="dl-list-head" aria-hidden="true"><span>Due date &amp; time</span><span>Assessment / Course</span><span>Submission</span><span>Extension</span></div>'+[...groups].map(([day,entries])=>{
+  const d=date(day),times=[...new Set(entries.map(clock))];
+  const archive=dueDays(day)<0&&!earlier?(earlier=true,'<div class="dl-earlier-label">Earlier deadlines</div>'):'';
+  return archive+'<section class="dl-shared-day" aria-label="'+formatDate(day)+'"><div class="dl-shared-date"><div class="dl-small-calendar"><strong>'+d.getDate()+'</strong><span>'+d.toLocaleDateString('en-GB',{month:'short'})+'</span><small>'+d.getFullYear()+'</small><b><span aria-hidden="true">◷</span> '+(times.length===1?escape(times[0]):'Times vary')+'</b></div></div><div class="dl-shared-entries">'+entries.map(a=>{
+   const [status,label]=deadlineState(a);
+   return '<article class="dl-shared-row is-'+status+'"><div class="dl-agenda-info"><h2>'+escape(a.name)+'</h2><button type="button" class="dl-course-link" data-course="'+escape(a.course.id)+'">'+escape(a.course.code)+' · '+escape(a.course.name)+'</button>'+(times.length>1?'<small class="dl-specific-time">◷ '+escape(clock(a))+'</small>':'')+'</div><span class="dl-state is-'+status+'">'+label+'</span>'+(status==='submitted'?'<span class="dl-extension-unavailable">—</span>':a.extensionAvailable===false?'<span class="dl-extension-unavailable">Not available</span>':'<a class="dl-extension" href="'+extensionLink+'" target="_blank" rel="noopener noreferrer" aria-label="Apply for extension: '+escape(a.name)+'">Apply ↗</a>')+'</article>';
+  }).join('')+'</div></section>';
  }).join('')+'</div>':'<p class="dl-agenda-empty" role="status">No deadlines match your filters.</p>';
  const next=all.find(a=>dueDays(a.due)>=0&&!submissionDone(a)&&(state.showFormative||!(/formative/i.test(a.type||'')||/-F-/.test(a.name))));
  const toggle=(attr,value,label,active)=>'<button type="button" '+attr+'="'+value+'" class="'+(active?'selected':'')+'" aria-pressed="'+active+'">'+label+'</button>';
