@@ -457,3 +457,6 @@ html[data-theme="dark"] .dl-state.is-missed{color:#f0a782}
 .dl-assessment-name{font-family:inherit;font-size:12px;font-weight:400;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
 
 .dl-inline-code{font-family:inherit;font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap;vertical-align:baseline}
+
+.dl-page .dl-assessment-name{font-size:15px;font-weight:500;line-height:1.5;color:var(--ink);margin-top:6px;overflow-wrap:anywhere}
+@media(max-width:640px){.dl-page .dl-assessment-name{font-size:14px}}
