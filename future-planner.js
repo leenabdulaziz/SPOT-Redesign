@@ -229,30 +229,32 @@
       "</section>";
   }
 
-  const SHOW = 3; // one row of cards per semester before "Show all"
-  function card(m, auto) {
+  const SHOW = 5; // rows per semester before "Show all"
+
+  // One row of the module list: name | pre-requisites | Plan.
+  function moduleRow(m, auto) {
     const mine = S.planned.has(m.code), isAuto = auto.has(m.code);
-    let foot;
-    if (mine) foot = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
-    else if (isAuto) foot = '<span class="fp-card-auto">Prerequisite for ' + esc(joinNames(neededBy(m.code, auto))) + "</span>";
-    else foot = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
+    let action;
+    if (mine) action = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
+    else if (isAuto) action = '<span class="fp-row-auto">Added as pre-req for ' + esc(joinNames(neededBy(m.code, auto))) + "</span>";
+    else action = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
     const prereqs = m.requires.length
-      ? '<div class="fp-prereqs"><span class="fp-prereq-label">Pre-requisites</span><ul>' + m.requires.map(r => {
+      ? m.requires.map(r => {
           const rm = BY_CODE.get(r), have = isTaken(rm) || rm.core || inPlan(r, auto);
-          const when = "Year " + rm.year + (rm.semester === 0 ? " · Full year" : rm.semester ? " · Sem " + rm.semester : "");
-          const why = isTaken(rm) ? "You already take this" : rm.core ? "Core module, everyone takes it" : inPlan(r, auto) ? "Already in your plan" : "Will be added to your plan when you press Plan";
-          return '<li class="fp-prereq' + (have ? " is-have" : "") + '" title="' + esc(why) + '"><span class="fp-prereq-mark" aria-hidden="true">' + (have ? "✓" : "+") + "</span>" +
-            '<span><span class="fp-prereq-name">' + esc(rm.name) + '</span><span class="fp-prereq-when">' + when + "</span></span></li>";
-        }).join("") + "</ul></div>"
-      : '<div class="fp-prereqs"><span class="fp-prereq-none">No pre-requisites</span></div>';
-    return '<li class="fp-card' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
-      '<span class="fp-card-code">' + esc(m.code) + " · " + m.credits + " cr" + "</span>" +
-      '<h3 class="fp-card-name">' + esc(m.name) + "</h3>" +
-      prereqs +
-      '<div class="fp-card-foot">' + foot + "</div></li>";
+          const when = "Y" + rm.year + (rm.semester === 0 ? " · Full yr" : rm.semester ? " · Sem " + rm.semester : "");
+          const why = (isTaken(rm) ? "You already take this" : rm.core ? "Core module, everyone takes it" : inPlan(r, auto) ? "Already in your plan" : "Will be added to your plan when you press Plan") +
+            " (Year " + rm.year + (rm.semester ? ", Semester " + rm.semester : rm.semester === 0 ? ", full year" : "") + ")";
+          return '<span class="fp-chip' + (have ? " is-have" : " is-need") + '" title="' + esc(why) + '"><span class="fp-chip-mark" aria-hidden="true">' + (have ? "✓" : "+") + "</span>" +
+            esc(rm.name) + '<span class="fp-chip-when">' + when + "</span></span>";
+        }).join("")
+      : '<span class="fp-chip-none">No pre-requisites</span>';
+    return '<li class="fp-mrow' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
+      '<div class="fp-mrow-name"><span class="fp-mrow-title">' + esc(m.name) + '</span><span class="fp-mrow-code">' + esc(m.code) + " · " + m.credits + " cr</span></div>" +
+      '<div class="fp-mrow-pre"><span class="fp-mrow-pre-label">Pre-requisites</span>' + prereqs + "</div>" +
+      '<div class="fp-mrow-act">' + action + "</div></li>";
   }
 
-  // Browse modules: the card grid, split by a light Semester 1 / Semester 2 divider (plus Full year if any).
+  // Browse modules: one separate box per semester, each with its own column headers.
   function semesterColumns(list, auto, q) {
     if (!list.length) return '<p class="fp-none">No modules match.</p>';
     const groups = [[1, "Semester 1"], [2, "Semester 2"], [0, "Full year"]]
@@ -261,8 +263,10 @@
     const limited = !S.all && !q;
     const hidden = limited ? groups.reduce((t, [, ms]) => t + Math.max(0, ms.length - SHOW), 0) : 0;
     return groups.map(([name, ms]) =>
-      '<section class="fp-sem-sec" aria-label="' + name + '"><h3 class="fp-sem-head">' + name + '<span>' + ms.length + " module" + (ms.length > 1 ? "s" : "") + "</span></h3>" +
-      '<ul class="fp-list">' + (limited ? ms.slice(0, SHOW) : ms).map(m => card(m, auto)).join("") + "</ul></section>").join("") +
+      '<section class="fp-semtable" aria-label="' + name + '">' +
+      '<h3 class="fp-semtable-title">' + name + "<span>" + ms.length + " module" + (ms.length > 1 ? "s" : "") + "</span></h3>" +
+      '<div class="fp-semtable-head" aria-hidden="true"><span>Module</span><span class="fp-head-pre">Pre-requisites (needed first)</span><span></span></div>' +
+      '<ul class="fp-mrows">' + (limited ? ms.slice(0, SHOW) : ms).map(m => moduleRow(m, auto)).join("") + "</ul></section>").join("") +
       (hidden || (S.all && !q) ? '<button type="button" class="fp-more" data-fp-more>' + (S.all ? "Show fewer" : "Show all " + list.length + " modules") + "</button>" : "");
   }
 
@@ -352,7 +356,7 @@
         over.map(y => " <b>⚠ Year " + y + (credBefore.get(y) > YEAR_CREDITS ? " is still" : " is now") + " over " + YEAR_CREDITS + " credits.</b>").join(""), c);
     }
     persist(); render(); S.wiggle = new Set();
-    document.querySelector('.fp-list [data-fp-toggle="' + c + '"]')?.focus({ preventScroll: true });
+    document.querySelector('.fp-mrows [data-fp-toggle="' + c + '"]')?.focus({ preventScroll: true });
   });
 
   document.addEventListener("change", e => {
