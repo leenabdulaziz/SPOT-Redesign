@@ -233,7 +233,7 @@
       (any ? '<div class="fp-plan-years">' + years + "</div>" : '<p class="fp-plan-start">Your plan is empty. Press <b>Plan</b> on a module to add it.</p>') + "</section>";
   }
 
-  const SHOW = 9; // three rows of three cards
+  const SHOW = 5; // cards per semester column before "Show all"
   function card(m, auto) {
     const mine = S.planned.has(m.code), isAuto = auto.has(m.code);
     let foot;
@@ -250,10 +250,24 @@
         }).join("") + "</ul></div>"
       : '<div class="fp-prereqs"><span class="fp-prereq-none">No pre-requisites</span></div>';
     return '<li class="fp-card' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
-      '<span class="fp-card-code">' + esc(m.code) + " · " + m.credits + " cr" + (m.semester === 0 ? " · Full year" : m.semester ? " · Sem " + m.semester : "") + "</span>" +
+      '<span class="fp-card-code">' + esc(m.code) + " · " + m.credits + " cr" + "</span>" +
       '<h3 class="fp-card-name">' + esc(m.name) + "</h3>" +
       prereqs +
       '<div class="fp-card-foot">' + foot + "</div></li>";
+  }
+
+  // Browse modules split into Semester 1 | Semester 2 columns (plus Full year if any).
+  function semesterColumns(list, auto, q) {
+    if (!list.length) return '<p class="fp-none">No modules match.</p>';
+    const groups = [[1, "Semester 1"], [2, "Semester 2"], [0, "Full year"]]
+      .map(([sem, name]) => [name, list.filter(m => (m.semester ?? 0) === sem)])
+      .filter(([, ms]) => ms.length);
+    const limited = !S.all && !q;
+    const hidden = limited ? groups.reduce((t, [, ms]) => t + Math.max(0, ms.length - SHOW), 0) : 0;
+    return '<div class="fp-sem-cols">' + groups.map(([name, ms]) =>
+      '<section class="fp-sem-col" aria-label="' + name + '"><h3 class="fp-sem-title">' + name + '<span>' + ms.length + " module" + (ms.length > 1 ? "s" : "") + "</span></h3>" +
+      '<ul class="fp-list">' + (limited ? ms.slice(0, SHOW) : ms).map(m => card(m, auto)).join("") + "</ul></section>").join("") + "</div>" +
+      (hidden || (S.all && !q) ? '<button type="button" class="fp-more" data-fp-more>' + (S.all ? "Show fewer" : "Show all " + list.length + " modules") + "</button>" : "");
   }
 
   function render() {
@@ -272,8 +286,7 @@
       '<div class="fp-browse-tools"><div class="fp-tabs" role="tablist">' +
       futureYears().map(y => '<button type="button" role="tab" aria-selected="' + (tab === y) + '" class="' + (tab === y ? "active" : "") + '" data-fp-tab="' + y + '">Year ' + y + "</button>").join("") +
       '</div><input class="search fp-search" type="search" data-fp-search aria-label="Search modules" placeholder="Search…" value="' + esc(S.q) + '"></div></div>' +
-      '<ul class="fp-list">' + (list.length ? (S.all || q ? list : list.slice(0, SHOW)).map(m => card(m, auto)).join("") : '<li class="fp-none">No modules match.</li>') + "</ul>" +
-      (!q && list.length > SHOW ? '<button type="button" class="fp-more" data-fp-more>' + (S.all ? "Show fewer" : "Show all " + list.length + " Year " + tab + " modules") + "</button>" : "") +
+      semesterColumns(list, auto, q) +
       '</section>' + plan(auto) + '</div><p class="fp-foot">Optional modules only. Prerequisite links are examples. <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
       (S.toast ? '<div class="fp-toast" role="status"><span>' + S.toast + '</span><button type="button" class="fp-x" data-fp-toast-close aria-label="Dismiss">×</button></div>' : "") +
       "</div>";
