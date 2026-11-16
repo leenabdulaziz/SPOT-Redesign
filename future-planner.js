@@ -197,7 +197,7 @@
       return '<li class="fp-plan-row is-mine' + (S.fresh === m.code ? " is-fresh" : "") + '"><span class="fp-plan-name">' + label(m) + "</span>" +
         '<button type="button" class="fp-x" data-fp-toggle="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + '" title="Remove">×</button></li>';
     }
-    return '<li class="fp-plan-row is-auto"><span class="fp-plan-name">' + label(m) + '</span><span class="fp-why">for ' + esc(joinNames(neededBy(m.code, auto))) + "</span></li>";
+    return '<li class="fp-plan-row is-auto"><span class="fp-plan-name">' + label(m) + '</span><span class="fp-why"><span class="fp-why-label">Pre-req automatically added for:</span> ' + esc(joinNames(neededBy(m.code, auto))) + "</span></li>";
   }
 
   const yearCredits = (y, auto) => MODULES.filter(m => m.year === y && (m.core || inPlan(m.code, auto))).reduce((t, m) => t + m.credits, 0);

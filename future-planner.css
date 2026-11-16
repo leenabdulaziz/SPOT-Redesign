@@ -149,3 +149,4 @@ html[data-theme="dark"] .fp-cr.is-over{color:#f0a782}
 .fp-sem-sec+.fp-sem-sec{margin-top:28px;padding-top:22px}
 .fp-sem-head{margin-bottom:12px;font-size:13px;letter-spacing:.4px;text-transform:none;color:var(--ink)}
 .fp-sem-head span{color:var(--muted)}
+.fp-why-label{font-weight:700}
