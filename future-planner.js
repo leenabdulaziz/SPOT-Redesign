@@ -309,7 +309,7 @@
       '<section class="fp-browse" aria-label="Year ' + tab + ' modules"><div class="fp-browse-head"><h2>Year ' + tab + " modules</h2>" +
       '</div>' +
       '<div class="fp-status-key" aria-label="Prerequisite status key"><span><b class="is-covered">✓</b> Taken / current</span><span><b class="is-planned">◷</b> Planned</span><span><b>○</b> Unselected</span></div>' + semesterColumns(list, auto, q) +
-      '</section>' + plan(auto, tab) + '</div><p class="fp-foot">Optional modules only. Prerequisite links are examples. <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
+      '</section>' + plan(auto, tab) + '</div><p class="fp-foot"><a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
       (S.toast ? '<div class="fp-toast" role="status"><span>' + S.toast + '</span><button type="button" class="fp-x" data-fp-toast-close aria-label="Dismiss">×</button></div>' : "") +
       "</div>";
     const crumb = document.getElementById("breadcrumb-current");

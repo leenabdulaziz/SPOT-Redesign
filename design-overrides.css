@@ -487,3 +487,27 @@ html[data-theme="dark"] .dl-state.is-missed{color:#f0a782}
 
 .dl-page .dl-extension{display:inline-flex;align-items:center;gap:5px}
 .dl-page .dl-external-icon{display:block;width:12px;height:12px;flex:none}
+
+/* Submission palette: neutral surfaces, purple actions, semantic status colours. */
+:root{--bg:#f2f4f7;--paper:#ffffff;--ink:#232736;--muted:#626b7b;--border:#dce1e8;--purple:#493069;--purple-2:#674494;--purple-light:#ede6f6;--fp-sub:#f4f6f9;--fp-ok:#23734e}
+html[data-theme="dark"]{--bg:#15181f;--paper:#242933;--ink:#f1f3f7;--muted:#b4becd;--border:#414a59;--purple:#d1b5f0;--purple-2:#c3a0e7;--purple-light:#3d3151;--fp-sub:#303744;--fp-ok:#89d5ac;--fp-gold:#3b3324;--fp-gold-line:#b99a60;--fp-gold-ink:#e8c989}
+html[data-theme="dark"] .sidebar{background:#21182e!important}
+html[data-theme="dark"] .topbar{background:#1b2029!important;border-color:var(--border)!important}
+html[data-theme="dark"] #content :is(.card,.overview-profile-card,.compact-academic-picker,.overview-deadline-column,.deadline-preview,.ov-sem,.ov-year-mark,.fp-plan,.fp-browse,.fp-acard,.spot-calendar){background:var(--paper)!important;border-color:var(--border)!important}
+html[data-theme="dark"] #content :is(.ov-profile-activity,.ov-sem-head,.dl-list-head,.fp-tabs,.dl-date-time){background:var(--fp-sub)!important;border-color:var(--border)!important}
+html[data-theme="dark"] #content .dl-shared-day{background:var(--paper)!important;border-color:var(--border)!important}
+html[data-theme="dark"] #content .preview-deadline{background:transparent!important;border-color:var(--border)!important}
+html[data-theme="dark"] #content :is(.preview-date,.course-code-link,.text-link,.dl-extension,.extension-apply){color:#d1b5f0!important}
+html[data-theme="dark"] #content .spot-calendar-day{background:#242933!important;border-color:#414a59!important}
+html[data-theme="dark"] #content .spot-calendar-day.has-deadline{background:#303744!important;border-color:#786291!important}
+html[data-theme="dark"] #content .spot-calendar-event{background:#443653!important;color:#f2eafa!important;border-left-color:#c3a0e7!important}
+#content .ov-pill.is-mark{background:var(--purple-2);color:#fff}
+html[data-theme="dark"] #content .ov-pill.is-mark{background:#c3a0e7;color:#21182e}
+html[data-theme="dark"] #content .ov-pill:not(.is-mark){background:#303744;color:#c6cfdb}
+html[data-theme="dark"] #content .ov-bar-ex{background:#596b80}
+html[data-theme="dark"] #content .future-planner .fp-acard.is-mine{border-color:#a985d0!important;background:#2c2938!important}
+html[data-theme="dark"] #content .future-planner .fp-acard.is-auto{border-color:var(--fp-gold-line)!important}
+html[data-theme="dark"] #content .future-planner .fp-btn.is-on{background:#d1b5f0!important;color:#21182e!important}
+html[data-theme="dark"] #content .fp-req-symbol.is-covered{color:#89d5ac!important}
+html[data-theme="dark"] #content .fp-req-symbol.is-planned{color:#d1b5f0!important}
+html[data-theme="dark"] #content .fp-req-symbol.is-unselected{color:#b4becd!important}
