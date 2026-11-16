@@ -619,3 +619,6 @@ html[data-theme="dark"] .future-planner .fp-acard .fp-btn.is-on{background:#cbb1
 .future-planner .fp-desktop-req{width:100%;text-align:left}
 .future-planner .fp-desktop-req .fp-no-req{display:block;width:100%;margin:0;padding:0 0 0 25px;box-sizing:border-box;font-family:inherit;font-size:12px;font-weight:500;line-height:18px;text-align:left;justify-self:start;color:var(--muted)}
 .future-planner .fp-desktop-req .fp-req-name{font-size:12px;font-weight:500;line-height:18px}
+
+/* Empty prerequisite labels start at the column edge, without an icon gutter. */
+.future-planner .fp-acard .fp-desktop-req .fp-no-req{padding-left:0!important;margin-left:0!important;text-align:left;font-size:12px;font-weight:500;line-height:18px}
