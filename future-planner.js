@@ -194,11 +194,14 @@
 
   function planRow(m, auto) {
     if (S.planned.has(m.code)) {
-      return '<li class="fp-plan-row is-mine' + (S.fresh === m.code ? " is-fresh" : "") + '"><span class="fp-plan-name">' + label(m) + "</span>" +
-        '<button type="button" class="fp-x" data-fp-toggle="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + '" title="Remove">×</button></li>';
+      return '<li class="fp-pitem is-mine' + (S.fresh === m.code ? " is-fresh" : "") + '"><span class="fp-pitem-name">' + label(m) + "</span>" +
+        '<span class="fp-pitem-cr">' + m.credits + " cr</span>" +
+        '<button type="button" class="fp-pitem-x" data-fp-toggle="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + '" title="Remove">×</button></li>';
     }
-    return '<li class="fp-plan-row is-auto"><span class="fp-plan-name">' + label(m) + '</span><span class="fp-why"><span class="fp-why-label">Pre-req automatically added for:</span> ' + esc(joinNames(neededBy(m.code, auto))) + "</span></li>";
+    return '<li class="fp-pitem is-auto"><span class="fp-pitem-name">' + label(m) + '<small>Pre-req for ' + esc(joinNames(neededBy(m.code, auto))) + "</small></span>" +
+      '<span class="fp-pitem-cr">' + m.credits + " cr</span></li>";
   }
+
 
   const yearCredits = (y, auto) => MODULES.filter(m => m.year === y && (m.core || inPlan(m.code, auto))).reduce((t, m) => t + m.credits, 0);
 
@@ -209,25 +212,38 @@
     if (!core.length) return "";
     const cr = core.reduce((t, m) => t + m.credits, 0);
     const what = core.length === 1 ? core[0].name : core.length + " core modules";
-    return '<p class="fp-core-note" title="' + esc(core.map(m => m.name).join(", ")) + '">Includes ' + esc(what) + " (" + cr + " cr), which everyone takes.</p>";
+    return '<p class="fp-core-note" title="' + esc(core.map(m => m.name).join(", ")) + '">Includes ' + esc(what) + " (" + cr + " cr, core)</p>";
+  }
+
+  const CAL_ICON = '<svg class="fp-cal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"/></svg>';
+
+  // Credit ring: fills with the year's credits (core included); orange when over 120.
+  function creditRing(credits, y) {
+    const r = 30, c = 2 * Math.PI * r, pct = Math.min(1, credits / YEAR_CREDITS), over = credits > YEAR_CREDITS;
+    return '<div class="fp-ring' + (over ? " is-over" : "") + (S.wiggle.has(y) ? " is-wiggle" : "") + '" role="img" aria-label="' + credits + " of " + YEAR_CREDITS + ' credits">' +
+      '<svg viewBox="0 0 76 76"><circle class="fp-ring-track" cx="38" cy="38" r="' + r + '"/><circle class="fp-ring-fill" cx="38" cy="38" r="' + r + '" stroke-dasharray="' + (c * pct).toFixed(1) + " " + c.toFixed(1) + '"/></svg>' +
+      '<span class="fp-ring-text"><b>' + credits + "/" + YEAR_CREDITS + "</b><small>" + (over ? "too many" : "credits") + "</small></span></div>";
   }
 
   // My plan shows only the year selected at the top of the page.
   function plan(auto, y) {
     const mods = MODULES.filter(m => m.year === y && inPlan(m.code, auto))
       .sort((a, b) => (a.semester ?? 9) - (b.semester ?? 9) || a.code.localeCompare(b.code));
-    const credits = yearCredits(y, auto), over = credits > YEAR_CREDITS;
+    const credits = yearCredits(y, auto);
     const sems = [[1, "Semester 1"], [2, "Semester 2"], [0, "Full year"]].map(([sem, name]) => {
       const inSem = mods.filter(m => (m.semester ?? 0) === sem);
-      return inSem.length ? '<div class="fp-plan-sem"><h3>' + name + '</h3><ul class="fp-plan-list">' + inSem.map(m => planRow(m, auto)).join("") + "</ul></div>" : "";
+      if (!inSem.length) return "";
+      const cr = inSem.reduce((t, m) => t + m.credits, 0);
+      return '<div class="fp-psem"><h3>' + CAL_ICON + "<span>" + name + "</span><small>" + cr + " credits</small></h3>" +
+        '<ul class="fp-plist">' + inSem.map(m => planRow(m, auto)).join("") + "</ul></div>";
     }).join("");
-    return '<section class="fp-plan" aria-label="My Year ' + y + ' plan"><div class="fp-plan-head"><h2>My Year ' + y + " plan</h2>" +
-      (S.planned.size ? '<button type="button" class="text-link" data-fp-reset>Clear all</button>' : "") + "</div>" +
-      '<p class="fp-plan-credits"><span class="fp-cr' + (over ? " is-over" : "") + (S.wiggle.has(y) ? " is-wiggle" : "") + '">' + (over ? "⚠ " : "") + credits + " / " + YEAR_CREDITS + " credits" + (over ? " · too many" : "") + "</span></p>" +
-      coreNote(y) +
-      (mods.length ? sems : '<p class="fp-plan-start">Nothing planned for Year ' + y + " yet. Press <b>Plan</b> on a module to add it.</p>") +
+    return '<section class="fp-plan fp-plan-v2" aria-label="My Year ' + y + ' plan">' +
+      '<div class="fp-pv2-head"><div><h2>My Year ' + y + " plan</h2>" + coreNote(y) + "</div>" + creditRing(credits, y) + "</div>" +
+      (mods.length ? sems : '<p class="fp-pv2-empty">' + CAL_ICON + "<span>Nothing planned for Year " + y + " yet. Press <b>Plan</b> on a module to add it.</span></p>") +
+      (S.planned.size ? '<div class="fp-pv2-foot"><button type="button" class="text-link" data-fp-reset>Clear plan</button></div>' : "") +
       "</section>";
   }
+
 
   const SHOW = 3; // one row of cards per semester before "Show all"
 
