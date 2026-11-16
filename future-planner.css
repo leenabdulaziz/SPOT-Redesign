@@ -301,11 +301,11 @@ html[data-theme="dark"] .fp-mrow.is-auto{background:#332b20}
 .fp-asec-title span{font-size:12px;font-weight:500;color:var(--muted)}
 .fp-agrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
 .fp-layout .fp-agrid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.fp-acard{display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px 18px 16px;border:1px solid var(--border);border-radius:16px;background:var(--paper);box-shadow:0 1px 2px rgba(30,20,40,.04),0 6px 18px rgba(30,20,40,.04);transition:border-color .15s}
+.fp-acard{display:flex;flex-direction:column;gap:10px;min-width:0;padding:13px 14px 12px;border:1px solid var(--border);border-radius:16px;background:var(--paper);box-shadow:0 1px 2px rgba(30,20,40,.04),0 6px 18px rgba(30,20,40,.04);transition:border-color .15s}
 .fp-acard:hover{border-color:var(--purple-2)}
 html[data-theme="dark"] .fp-acard{background:#2a2433;border-color:#41374c;box-shadow:none}
 .fp-acard-code{font-size:11px;color:var(--muted)}
-.fp-acard-title{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:19px;font-weight:500;line-height:1.25;color:var(--ink)}
+.fp-acard-title{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:17px;font-weight:500;line-height:1.25;color:var(--ink)}
 .fp-acard-needs{margin:0;font-size:12.5px;line-height:1.5;color:var(--muted)}
 .fp-need b{font-weight:650;color:var(--ink)}
 .fp-need:not(.is-have) b{color:var(--fp-gold-ink)}
@@ -419,25 +419,38 @@ html[data-theme="dark"] .fp-acard.is-auto .fp-pre-tag{background:#2a2433}
 /* Clear sections on airy cards: title | divider | pre-requisites | button */
 .fp-acard{gap:0}
 .fp-acard-code{margin-bottom:6px}
-.fp-acard-title{padding-bottom:14px;border-bottom:1px solid var(--border)}
+.fp-acard-title{padding-bottom:0;border-bottom:0}
 html[data-theme="dark"] .fp-acard-title{border-bottom-color:#41374c}
-.fp-pq{margin-top:12px;gap:6px}
+.fp-pq{margin-top:10px;gap:4px}
 .fp-pq-label{font-size:11px;font-weight:700;letter-spacing:.2px;text-transform:none;color:var(--ink);opacity:.75}
 .fp-pq-ok{color:var(--ink);opacity:.85}
 .fp-pq-none{font-size:12.5px;color:var(--muted)}
-.fp-acard-foot{padding-top:16px}
+.fp-acard-foot{padding-top:12px}
 .fp-acard.is-auto .fp-acard-title{border-bottom-color:var(--fp-gold-line)}
 
-/* Align title / divider / pre-reqs / button across each row of cards */
-@supports (grid-template-rows: subgrid){
-  .fp-agrid{row-gap:16px}
-  .fp-acard{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0;align-content:start}
-  .fp-acard-title{align-self:stretch}
-  .fp-pq,.fp-acard-foot{align-self:start}
-  .fp-acard-foot{align-self:end}
+/* Each card flows independently: long titles do not create blank title and
+   prerequisite tracks in every neighbouring card. Grid still aligns footers. */
+.fp-layout .fp-agrid{gap:12px;align-items:stretch}
+.fp-acard{display:flex;flex-direction:column;grid-row:auto;min-height:0}
+.fp-acard-code{margin-bottom:5px}
+.fp-acard-title{overflow-wrap:anywhere}
+.fp-acard .fp-pq{flex:0 0 auto}
+.fp-acard-foot{margin-top:auto}
+.fp-acard .fp-btn{min-height:32px;padding:5px 14px}
+.fp-acard .fp-pre-tag-lg{padding:3px 9px;font-size:11px}
+.fp-acard .fp-pre-added{gap:3px}
+.fp-acard .fp-pre-for{font-size:11px}
+.fp-asec+.fp-asec{margin-top:20px;padding-top:16px}
+@media(min-width:1101px) and (max-width:1380px){
+  .fp-layout .fp-agrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@supports not (grid-template-rows: subgrid){
-  .fp-acard-title{min-height:calc(2 * 1.25em + 14px)}
+@media(max-width:760px){
+  .fp-acard{padding:14px}
+  .fp-acard .fp-btn{min-height:40px}
+}
+.fp-acard:focus-within{outline:2px solid var(--purple-2);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){
+  .fp-acard{transition:none}
 }
 /* "for <module>" line under pre-req tags */
 .fp-pre-added{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
