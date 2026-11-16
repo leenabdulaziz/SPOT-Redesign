@@ -315,3 +315,20 @@ END FONT PLAYGROUND */
 
 /* Temporary local visual styling tool. Remove this block after design approval. */
 const overrideLink=document.querySelector('link[href^="design-overrides.css"]');if(overrideLink)overrideLink.href='design-overrides.css?v='+Date.now();
+
+/* Desktop sidebar preference; existing mobile menu remains independent. */
+(() => {
+ const button=document.getElementById('sidebar-collapse');
+ if(!button)return;
+ function setCollapsed(value){
+  document.body.classList.toggle('sidebar-collapsed',value);
+  button.setAttribute('aria-expanded',String(!value));
+  button.setAttribute('aria-label',value?'Expand sidebar':'Collapse sidebar');
+  button.title=value?'Expand sidebar':'Collapse sidebar';
+  try{localStorage.setItem('spot-sidebar-collapsed',String(value));}catch(e){}
+ }
+ let initial=false;
+ try{initial=localStorage.getItem('spot-sidebar-collapsed')==='true';}catch(e){}
+ setCollapsed(initial);
+ button.addEventListener('click',()=>setCollapsed(!document.body.classList.contains('sidebar-collapsed')));
+})();

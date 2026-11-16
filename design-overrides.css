@@ -563,3 +563,23 @@ html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .t
 #content .overview-top-grid .overview-deadline-column .preview-deadline::before{background:#b69a65!important}
 html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-column .preview-date{color:#796039!important}
 html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-column .days-pill{background:#f5efE3!important;color:#796039!important;border-color:#e3d6be!important}
+
+/* Neutral navigation shell, coordinated with the page. */
+.sidebar,html[data-theme="dark"] .sidebar{background:#1c2129!important}
+.sidebar .nav-item.active{background:#35323f!important;box-shadow:inset 3px 0 0 #c7ad7f!important}
+.sidebar .nav-item:hover{background:#30333d!important}
+.sidebar-collapse{display:none}
+@media(min-width:1000px){
+ .sidebar{position:sticky!important}
+ .sidebar-collapse{display:flex;align-items:center;justify-content:center;align-self:flex-end;flex:none;width:28px;height:28px;margin:0 0 12px;padding:0;border:1px solid #4a4d58;border-radius:7px;background:transparent;color:#ddd6e7;cursor:pointer}
+ body.sidebar-collapsed .sidebar{width:76px!important;min-width:76px!important;padding-left:12px!important;padding-right:12px!important}
+ body.sidebar-collapsed .sidebar-collapse{align-self:center}
+ body.sidebar-collapsed .sidebar-collapse svg{transform:rotate(180deg)}
+ body.sidebar-collapsed .sidebar :is(.uni-lockup-top,.brand,.side-label,.nav-label,.quicklinks-heading){display:none!important}
+ body.sidebar-collapsed .sidebar .nav-item{justify-content:center;gap:0;padding:12px 0!important}
+ body.sidebar-collapsed .sidebar .nav-icon{margin:0!important;flex:none}
+ body.sidebar-collapsed .sidebar .sidebar-quicklinks{padding:12px 0!important}
+ body.sidebar-collapsed .sidebar .quicklinks-grid{display:grid!important;grid-template-columns:1fr!important;gap:10px}
+ body.sidebar-collapsed .sidebar .quicklinks-grid a{justify-content:center}
+ body.sidebar-collapsed .sidebar .quicklinks-grid small{display:none!important}
+}
