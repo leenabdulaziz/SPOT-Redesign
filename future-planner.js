@@ -203,34 +203,30 @@
   const yearCredits = (y, auto) => MODULES.filter(m => m.year === y && (m.core || inPlan(m.code, auto))).reduce((t, m) => t + m.credits, 0);
 
   // Core modules are counted in the credits, so show them (quietly) to make the total add up.
-  function coreLine(y) {
+  // One quiet line explaining the core credits that are already counted.
+  function coreNote(y) {
     const core = MODULES.filter(m => m.year === y && m.core && m.credits > 0);
     if (!core.length) return "";
     const cr = core.reduce((t, m) => t + m.credits, 0);
-    const names = core.map(m => m.name);
-    const text = core.length === 1 ? "Core: " + names[0] : core.length + " core modules (everyone takes these)";
-    return '<div class="fp-core-line" title="' + esc(names.join(", ")) + '"><span>' + esc(text) + '</span><span>' + cr + " cr</span></div>";
+    const what = core.length === 1 ? core[0].name : core.length + " core modules";
+    return '<p class="fp-core-note" title="' + esc(core.map(m => m.name).join(", ")) + '">Includes ' + esc(what) + " (" + cr + " cr), which everyone takes.</p>";
   }
 
-  function plan(auto) {
-    const any = S.planned.size > 0;
-    const years = futureYears().map(y => {
-      const mods = MODULES.filter(m => m.year === y && inPlan(m.code, auto))
-        .sort((a, b) => (a.semester ?? 9) - (b.semester ?? 9) || a.code.localeCompare(b.code));
-      const credits = yearCredits(y, auto);
-      const over = credits > YEAR_CREDITS;
-      return '<div class="fp-plan-year"><h3>Year ' + y + '<span class="fp-cr' + (over ? " is-over" : "") + (S.wiggle.has(y) ? " is-wiggle" : "") + '" title="Includes core modules">' + (over ? "⚠ " : "") + credits + " / " + YEAR_CREDITS + " credits" + (over ? " · too many" : "") + "</span></h3>" +
-        coreLine(y) +
-        (mods.length
-          ? [[1, "Semester 1"], [2, "Semester 2"], [0, "Full year"]].map(([sem, name]) => {
-              const inSem = mods.filter(m => (m.semester ?? 0) === sem);
-              return inSem.length ? '<div class="fp-sem-box"><h4>' + name + '</h4><ul class="fp-plan-list">' + inSem.map(m => planRow(m, auto)).join("") + "</ul></div>" : "";
-            }).join("")
-          : '<p class="fp-plan-empty">No optional modules planned yet.</p>') + "</div>";
+  // My plan shows only the year selected at the top of the page.
+  function plan(auto, y) {
+    const mods = MODULES.filter(m => m.year === y && inPlan(m.code, auto))
+      .sort((a, b) => (a.semester ?? 9) - (b.semester ?? 9) || a.code.localeCompare(b.code));
+    const credits = yearCredits(y, auto), over = credits > YEAR_CREDITS;
+    const sems = [[1, "Semester 1"], [2, "Semester 2"], [0, "Full year"]].map(([sem, name]) => {
+      const inSem = mods.filter(m => (m.semester ?? 0) === sem);
+      return inSem.length ? '<div class="fp-plan-sem"><h3>' + name + '</h3><ul class="fp-plan-list">' + inSem.map(m => planRow(m, auto)).join("") + "</ul></div>" : "";
     }).join("");
-    return '<section class="fp-plan" aria-label="My plan"><div class="fp-plan-head"><h2>My plan</h2>' +
-      (any ? '<span class="fp-key"><span class="fp-key-mine">You chose</span><span class="fp-key-auto">Added as prerequisite</span></span><button type="button" class="text-link" data-fp-reset>Clear</button>' : "") + "</div>" +
-      (any ? '<div class="fp-plan-years">' + years + "</div>" : '<p class="fp-plan-start">Your plan is empty. Press <b>Plan</b> on a module to add it.</p>') + "</section>";
+    return '<section class="fp-plan" aria-label="My Year ' + y + ' plan"><div class="fp-plan-head"><h2>My Year ' + y + " plan</h2>" +
+      (S.planned.size ? '<button type="button" class="text-link" data-fp-reset>Clear all</button>' : "") + "</div>" +
+      '<p class="fp-plan-credits"><span class="fp-cr' + (over ? " is-over" : "") + (S.wiggle.has(y) ? " is-wiggle" : "") + '">' + (over ? "⚠ " : "") + credits + " / " + YEAR_CREDITS + " credits" + (over ? " · too many" : "") + "</span></p>" +
+      coreNote(y) +
+      (mods.length ? sems : '<p class="fp-plan-start">Nothing planned for Year ' + y + " yet. Press <b>Plan</b> on a module to add it.</p>") +
+      "</section>";
   }
 
   const SHOW = 3; // one row of cards per semester before "Show all"
@@ -281,13 +277,17 @@
       '<div class="fp-header"><div><p class="eyebrow">ACADEMIC PLANNING</p><h1 class="page-title">Course planner</h1>' +
       '<p class="subtitle">Plan a module and its prerequisites are added for you.</p></div>' +
       '<label class="fp-year-select">I\'m in <select data-fp-year-now>' + [1, 2].map(y => '<option value="' + y + '"' + (S.currentYear === y ? " selected" : "") + ">Year " + y + "</option>").join("") + "</select></label></div>" +
+      '<div class="fp-years" role="tablist" aria-label="Year to plan">' +
+      futureYears().map(y => {
+        const cr = yearCredits(y, auto), over = cr > YEAR_CREDITS;
+        return '<button type="button" role="tab" aria-selected="' + (tab === y) + '" class="fp-year-tab' + (tab === y ? " active" : "") + '" data-fp-tab="' + y + '">Year ' + y +
+          '<span class="fp-cr' + (over ? " is-over" : "") + (S.wiggle.has(y) && tab !== y ? " is-wiggle" : "") + '">' + cr + "/" + YEAR_CREDITS + " cr</span></button>";
+      }).join("") + "</div>" +
       '<div class="fp-layout">' +
-      '<section class="fp-browse" aria-label="Browse modules"><div class="fp-browse-head"><h2>Browse modules</h2>' +
-      '<div class="fp-browse-tools"><div class="fp-tabs" role="tablist">' +
-      futureYears().map(y => '<button type="button" role="tab" aria-selected="' + (tab === y) + '" class="' + (tab === y ? "active" : "") + '" data-fp-tab="' + y + '">Year ' + y + "</button>").join("") +
-      '</div><input class="search fp-search" type="search" data-fp-search aria-label="Search modules" placeholder="Search…" value="' + esc(S.q) + '"></div></div>' +
+      '<section class="fp-browse" aria-label="Year ' + tab + ' modules"><div class="fp-browse-head"><h2>Year ' + tab + " modules</h2>" +
+      '<input class="search fp-search" type="search" data-fp-search aria-label="Search Year ' + tab + ' modules" placeholder="Search…" value="' + esc(S.q) + '"></div>' +
       semesterColumns(list, auto, q) +
-      '</section>' + plan(auto) + '</div><p class="fp-foot">Optional modules only. Prerequisite links are examples. <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
+      '</section>' + plan(auto, tab) + '</div><p class="fp-foot">Optional modules only. Prerequisite links are examples. <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
       (S.toast ? '<div class="fp-toast" role="status"><span>' + S.toast + '</span><button type="button" class="fp-x" data-fp-toast-close aria-label="Dismiss">×</button></div>' : "") +
       "</div>";
     const crumb = document.getElementById("breadcrumb-current");
@@ -347,7 +347,8 @@
       const over = futureYears().filter(y => yearCredits(y, after) > YEAR_CREDITS && yearCredits(y, after) > credBefore.get(y));
       S.wiggle = new Set(over);
       showToast("<b>" + esc(m.name) + "</b> added to Year " + m.year + "." +
-        (extra.length ? " Its prerequisite" + (extra.length > 1 ? "s " : " ") + esc(joinNames(extra)) + (extra.length > 1 ? " were" : " was") + " added too." : "") +
+        (extra.length ? " Its prerequisite" + (extra.length > 1 ? "s " : " ") + esc(joinNames(extra)) + (extra.length > 1 ? " were" : " was") + " added" +
+          ([...new Set(extra.map(x => BY_CODE.get(x).year))].filter(y => y !== m.year).length ? " to Year " + [...new Set(extra.map(x => BY_CODE.get(x).year))].join(" and ") : " too") + "." : "") +
         over.map(y => " <b>⚠ Year " + y + (credBefore.get(y) > YEAR_CREDITS ? " is still" : " is now") + " over " + YEAR_CREDITS + " credits.</b>").join(""), c);
     }
     persist(); render(); S.wiggle = new Set();

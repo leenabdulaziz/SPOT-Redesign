@@ -150,3 +150,23 @@ html[data-theme="dark"] .fp-cr.is-over{color:#f0a782}
 .fp-sem-head{margin-bottom:12px;font-size:13px;letter-spacing:.4px;text-transform:none;color:var(--ink)}
 .fp-sem-head span{color:var(--muted)}
 .fp-why-label{font-weight:700}
+
+/* ===== Simplified layout: one year at a time ===== */
+.fp-years{display:inline-flex;gap:4px;padding:4px;margin:0 0 16px;border:1px solid var(--border);border-radius:14px;background:var(--paper)}
+.fp-year-tab{display:flex;flex-direction:column;align-items:flex-start;gap:1px;min-width:120px;border:0;border-radius:10px;padding:8px 16px;background:transparent;color:var(--muted);font-size:14px;font-weight:700;text-align:left;cursor:pointer}
+.fp-year-tab .fp-cr{font-size:11px;font-weight:600;color:var(--muted)}
+.fp-year-tab.active{background:var(--purple);color:var(--paper)}
+.fp-year-tab.active .fp-cr{color:var(--paper);opacity:.85}
+.fp-year-tab .fp-cr.is-over{color:#c0562b;opacity:1}
+html[data-theme="dark"] .fp-year-tab .fp-cr.is-over{color:#f0a782}
+.fp-year-tab:not(.active):hover{background:var(--fp-sub);color:var(--ink)}
+
+/* Plan: plain list with semester headings, no nested boxes */
+.fp-plan-head{margin-bottom:2px}
+.fp-plan-credits{margin:0 0 2px;font-size:13px;font-weight:650;color:var(--ink)}
+.fp-plan-credits .fp-cr{font-size:13px}
+.fp-core-note{margin:0 0 14px;color:var(--muted);font-size:12px;line-height:1.4}
+.fp-plan-sem+.fp-plan-sem{margin-top:16px}
+.fp-plan-sem h3{margin:0 0 8px;font-size:12px;font-weight:700;color:var(--muted)}
+.fp-plan .fp-plan-list{gap:6px}
+.fp-plan-start{padding:0;border:0;text-align:left}
