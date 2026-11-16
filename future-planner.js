@@ -269,7 +269,7 @@
       : '<p class="fp-no-req">No prerequisites</p>';
     return '<li class="fp-acard' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
       '<span class="fp-acard-code">' + esc(m.code) + " · " + m.credits + " cr</span>" +
-      '<h3 class="fp-acard-title">' + esc(m.name) + "</h3>" + needs +
+      '<h3 class="fp-acard-title">' + esc(m.name) + "</h3>" + '<div class="fp-desktop-req">' + needs.replace(/<summary[\s\S]*?<\/summary>/, '').replace(/<details[^>]*>/, '').replace('</details>', '') + '</div><div class="fp-mobile-req">' + needs + '</div>' +
       '<div class="fp-acard-foot">' + action + "</div></li>";
   }
 
@@ -283,7 +283,7 @@
     const hidden = limited ? groups.reduce((t, [, ms]) => t + Math.max(0, ms.length - SHOW), 0) : 0;
     return groups.map(([name, ms]) =>
       '<section class="fp-asec" aria-label="' + name + '"><h3 class="fp-asec-title">' + name + "<span>" + ms.length + " module" + (ms.length > 1 ? "s" : "") + "</span></h3>" +
-      '<ul class="fp-agrid">' + (limited ? ms.slice(0, SHOW) : ms).map(m => moduleCard(m, auto)).join("") + "</ul></section>").join("") +
+      '<div class="fp-column-head" aria-hidden="true"><span>Module</span><span>Prerequisites</span><span></span></div><ul class="fp-agrid">' + (limited ? ms.slice(0, SHOW) : ms).map(m => moduleCard(m, auto)).join("") + "</ul></section>").join("") +
       (hidden || (S.all && !q) ? '<button type="button" class="fp-more" data-fp-more>' + (S.all ? "Show fewer" : "Show all " + list.length + " modules") + "</button>" : "");
   }
 

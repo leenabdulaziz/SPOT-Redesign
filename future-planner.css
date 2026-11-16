@@ -533,3 +533,14 @@ html[data-theme="dark"] .fp-acard .fp-btn.is-on{background:#3b3149;color:#d9c6f0
  .future-planner .fp-acard .fp-acard-foot{grid-column:2;grid-row:1 / span 3}
  .future-planner .fp-acard .fp-btn{min-height:40px}
 }
+
+/* Visible desktop prerequisite column; disclosures remain on small screens. */
+.fp-column-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,.65fr) 104px;gap:20px;padding:0 16px 8px;font-size:11px;color:var(--muted);font-weight:650}
+.future-planner .fp-acard .fp-desktop-req{grid-column:2;grid-row:1 / span 2;min-width:0}
+.future-planner .fp-desktop-req .fp-pq,.future-planner .fp-desktop-req .fp-no-req{margin:0}
+.future-planner .fp-desktop-req .fp-pq-ok{font-size:12px;line-height:1.4}
+.future-planner .fp-mobile-req{display:none}
+@media(max-width:760px){
+ .fp-column-head,.future-planner .fp-acard .fp-desktop-req{display:none}
+ .future-planner .fp-mobile-req{display:block;grid-column:1;grid-row:3}
+}
