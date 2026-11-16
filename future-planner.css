@@ -415,3 +415,15 @@ html[data-theme="dark"] .fp-pre-tag{background:#3a3122;border-color:#8a7350}
 .fp-pre-tag-lg{margin-left:0;padding:5px 12px;font-size:12px}
 .fp-acard.is-auto .fp-pre-tag{background:var(--paper)}
 html[data-theme="dark"] .fp-acard.is-auto .fp-pre-tag{background:#2a2433}
+
+/* Clear sections on airy cards: title | divider | pre-requisites | button */
+.fp-acard{gap:0}
+.fp-acard-code{margin-bottom:6px}
+.fp-acard-title{padding-bottom:14px;border-bottom:1px solid var(--border)}
+html[data-theme="dark"] .fp-acard-title{border-bottom-color:#41374c}
+.fp-pq{margin-top:12px;gap:6px}
+.fp-pq-label{font-size:11px;font-weight:700;letter-spacing:.2px;text-transform:none;color:var(--ink);opacity:.75}
+.fp-pq-ok{color:var(--ink);opacity:.85}
+.fp-pq-none{font-size:12.5px;color:var(--muted)}
+.fp-acard-foot{padding-top:16px}
+.fp-acard.is-auto .fp-acard-title{border-bottom-color:var(--fp-gold-line)}

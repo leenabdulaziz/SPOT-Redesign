@@ -260,11 +260,11 @@
     });
     // Quiet when covered, one small gold pill when missing.
     const needs = reqs.length
-      ? '<div class="fp-pq"><span class="fp-pq-label">Pre-req</span>' + reqs.map(x => x.have
+      ? '<div class="fp-pq"><span class="fp-pq-label">Pre-requisites:</span>' + reqs.map(x => x.have
           ? '<span class="fp-pq-ok" title="You already have this covered"><span aria-hidden="true">✓</span> ' + esc(x.rm.name) + "</span>"
           : '<span class="fp-pq-warn" title="Not in your plan yet. Planning this module adds it for you."><span aria-hidden="true">⚠</span> ' + esc(x.rm.name) +
             '<span class="fp-pq-when">' + x.when + "</span></span>").join("") + "</div>"
-      : '<p class="fp-prq-none">No pre-req</p>';
+      : '<div class="fp-pq"><span class="fp-pq-label">Pre-requisites:</span><span class="fp-pq-none">None</span></div>';
     return '<li class="fp-acard' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
       '<span class="fp-acard-code">' + esc(m.code) + " · " + m.credits + " cr</span>" +
       '<h3 class="fp-acard-title">' + esc(m.name) + "</h3>" + needs +
