@@ -193,7 +193,7 @@
   const label = m => esc(m.name) + (DUP.has(m.code) ? ' <span class="fp-dup">' + esc(m.code) + "</span>" : "");
 
   function planRow(m, auto) {
-    if (m.core) return '<li class="fp-pitem is-core"><span class="fp-pitem-name">' + label(m) + ' <span class="fp-core-tag">Core</span></span><span class="fp-pitem-cr">' + m.credits + " cr</span></li>";
+    if (m.core) return '<li class="fp-pitem is-core"><span class="fp-pitem-name">' + label(m) + '</span><span class="fp-core-tag">Core</span><span class="fp-pitem-cr">' + m.credits + " cr</span></li>";
     if (S.planned.has(m.code)) {
       return '<li class="fp-pitem is-mine' + (S.fresh === m.code ? " is-fresh" : "") + '"><span class="fp-pitem-name">' + label(m) + "</span>" +
         '<span class="fp-pitem-cr">' + m.credits + " cr</span>" +

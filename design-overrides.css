@@ -605,3 +605,15 @@ html[data-theme="dark"] body .main-shell{background:var(--bg)!important}
 
 /* Separate navigation without breaking the continuous dark header. */
 html[data-theme="dark"] body .sidebar{border-right:1px solid rgba(255,255,255,.20)!important}
+
+/* Fixed name / core status / credits columns prevent floating badges. */
+.future-planner .fp-plan-v2 .fp-pitem{display:grid;grid-template-columns:minmax(0,1fr) 38px 36px;gap:8px;align-items:start}
+.future-planner .fp-plan-v2 .fp-pitem>.fp-pitem-name{grid-column:1;min-width:0}
+.future-planner .fp-plan-v2 .fp-pitem>.fp-pitem-cr{grid-column:3;text-align:right;white-space:nowrap;line-height:18px}
+.future-planner .fp-plan-v2 .fp-pitem>.fp-core-tag{grid-column:2;margin:0;justify-self:start;align-self:start;padding:1px 6px;border:1px solid #dfcda5;border-radius:5px;background:#f7f0df;color:#79602d;font-size:9px;font-weight:600;line-height:16px;white-space:nowrap}
+html[data-theme="dark"] .future-planner .fp-plan-v2 .fp-pitem>.fp-core-tag{background:#3c3528;border-color:#6b5b3c;color:#dec797}
+/* Neutral dark structural surfaces; lavender remains for active choices. */
+html[data-theme="dark"] #content :is(.ov-sem-head,.dl-list-head,.semester-table-header>th){background:#292e37!important;border-color:var(--border)!important}
+html[data-theme="dark"] #content :is(input.search,input[type="search"],.fp-search,select){background:#242933!important;border-color:#4a5260!important;color:#edf0f5!important}
+html[data-theme="dark"] #content input::placeholder{color:#a7afbd!important;opacity:1}
+html[data-theme="dark"] #content .eyebrow{color:#aeb7c5!important}
