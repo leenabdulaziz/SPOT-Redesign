@@ -200,6 +200,16 @@
 
   const yearCredits = (y, auto) => MODULES.filter(m => m.year === y && (m.core || inPlan(m.code, auto))).reduce((t, m) => t + m.credits, 0);
 
+  // Core modules are counted in the credits, so show them (quietly) to make the total add up.
+  function coreLine(y) {
+    const core = MODULES.filter(m => m.year === y && m.core && m.credits > 0);
+    if (!core.length) return "";
+    const cr = core.reduce((t, m) => t + m.credits, 0);
+    const names = core.map(m => m.name);
+    const text = core.length === 1 ? "Core: " + names[0] : core.length + " core modules (everyone takes these)";
+    return '<div class="fp-core-line" title="' + esc(names.join(", ")) + '"><span>' + esc(text) + '</span><span>' + cr + " cr</span></div>";
+  }
+
   function plan(auto) {
     const any = S.planned.size > 0;
     const years = futureYears().map(y => {
@@ -208,7 +218,8 @@
       const credits = yearCredits(y, auto);
       const over = credits > YEAR_CREDITS;
       return '<div class="fp-plan-year"><h3>Year ' + y + '<span class="fp-cr' + (over ? " is-over" : "") + (S.wiggle.has(y) ? " is-wiggle" : "") + '" title="Includes core modules">' + (over ? "⚠ " : "") + credits + " / " + YEAR_CREDITS + " credits" + (over ? " · too many" : "") + "</span></h3>" +
-        (mods.length ? '<ul class="fp-plan-list">' + mods.map(m => planRow(m, auto)).join("") + "</ul>" : '<p class="fp-plan-empty">Nothing planned yet.</p>') + "</div>";
+        coreLine(y) +
+        (mods.length ? '<ul class="fp-plan-list">' + mods.map(m => planRow(m, auto)).join("") + "</ul>" : '<p class="fp-plan-empty">No optional modules planned yet.</p>') + "</div>";
     }).join("");
     return '<section class="fp-plan" aria-label="My plan"><div class="fp-plan-head"><h2>My plan</h2>' +
       (any ? '<span class="fp-key"><span class="fp-key-mine">You chose</span><span class="fp-key-auto">Added as prerequisite</span></span><button type="button" class="text-link" data-fp-reset>Clear</button>' : "") + "</div>" +
