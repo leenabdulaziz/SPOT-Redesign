@@ -200,3 +200,45 @@ html[data-theme="dark"] .fp-year-tab .fp-cr.is-over{color:#f0a782}
 .fp-plan-sem+.fp-plan-sem{margin-top:12px}
 @media(max-width:900px){.fp-header{flex-direction:column;align-items:flex-start}.fp-header-tools{justify-content:flex-start}}
 @media(min-width:1100px) and (max-width:1380px){.fp-layout{grid-template-columns:minmax(0,1fr) 300px}}
+
+/* ===== Clearer hierarchy: cards stand out, titles lead, prerequisites in their own strip ===== */
+/* No background panel behind the module cards, so each card stands out from the page */
+.fp-browse{padding:0;border:0;background:none;box-shadow:none}
+.fp-browse-head{margin-bottom:4px}
+.fp-list,.fp-layout .fp-list{gap:14px}
+.fp-card{padding:14px 16px 12px;border:1px solid var(--border);border-radius:14px;background:var(--paper);box-shadow:0 1px 2px rgba(30,20,40,.05),0 4px 14px rgba(30,20,40,.04);transition:border-color .15s,box-shadow .15s}
+.fp-card:hover{border-color:var(--purple-2)}
+html[data-theme="dark"] .fp-card{background:#2c2636;border-color:#463c52;box-shadow:none}
+/* Title leads */
+.fp-card-code{font-size:10px;letter-spacing:.6px;color:var(--muted)}
+.fp-card-name{margin:4px 0 10px;font-family:Georgia,"Times New Roman",serif;font-size:18px;font-weight:600;line-height:1.25;color:var(--ink)}
+/* Prerequisites: soft strip */
+.fp-prereqs{margin:0 0 12px;padding:8px 10px;border-radius:9px;background:var(--fp-sub)}
+html[data-theme="dark"] .fp-prereqs{background:#241f2c}
+.fp-prereq-label{margin-bottom:2px}
+.fp-prereqs ul{gap:6px}
+.fp-prereq{font-size:12.5px;color:var(--ink)}
+.fp-prereq-name{display:block;font-weight:600}
+.fp-prereq-when{display:block;margin-top:1px;font-size:11px;color:var(--muted);white-space:normal}
+.fp-prereq.is-have{color:var(--ink)}
+.fp-prereq.is-have .fp-prereq-mark{color:var(--fp-ok,#2f7d55)}
+.fp-prereq:not(.is-have) .fp-prereq-mark,.fp-prereq:not(.is-have) .fp-prereq-name{color:var(--fp-gold-ink)}
+.fp-prereqs .fp-prereq-none{display:block}
+.fp-card-auto{font-size:12px}
+/* Clearer Plan button */
+.fp-btn{padding:6px 16px;border:0;background:var(--purple-light);color:var(--purple-2);font-size:12.5px}
+.fp-btn:hover{background:var(--purple-2);color:var(--paper)}
+.fp-btn.is-on{background:var(--purple);color:var(--paper)}
+html[data-theme="dark"] .fp-btn{background:#3b3149;color:#d9c6f0}
+html[data-theme="dark"] .fp-btn.is-on{background:#cbb1e8;color:#241c2e}
+/* Plan / auto-added cards keep their state colours */
+.fp-card.is-mine{border-color:var(--purple-2);box-shadow:inset 0 0 0 1px var(--purple-2)}
+.fp-card.is-auto{background:var(--fp-gold);border-color:var(--fp-gold-line)}
+html[data-theme="dark"] .fp-card.is-auto{background:#3a3122}
+.fp-card.is-auto .fp-prereqs{background:rgba(255,255,255,.45)}
+html[data-theme="dark"] .fp-card.is-auto .fp-prereqs{background:rgba(0,0,0,.18)}
+:root{--fp-ok:#2f7d55}
+html[data-theme="dark"]{--fp-ok:#8fd3ad}
+.fp-prereqs{flex:0 0 auto}
+.fp-card-foot{margin-top:auto}
+.fp-prereqs:has(.fp-prereq-none){padding:6px 10px}

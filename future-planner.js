@@ -239,10 +239,10 @@
     const prereqs = m.requires.length
       ? '<div class="fp-prereqs"><span class="fp-prereq-label">Pre-requisites</span><ul>' + m.requires.map(r => {
           const rm = BY_CODE.get(r), have = isTaken(rm) || rm.core || inPlan(r, auto);
-          const when = "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Sem " + rm.semester : "");
+          const when = "Year " + rm.year + (rm.semester === 0 ? " · Full year" : rm.semester ? " · Sem " + rm.semester : "");
           const why = isTaken(rm) ? "You already take this" : rm.core ? "Core module, everyone takes it" : inPlan(r, auto) ? "Already in your plan" : "Will be added to your plan when you press Plan";
           return '<li class="fp-prereq' + (have ? " is-have" : "") + '" title="' + esc(why) + '"><span class="fp-prereq-mark" aria-hidden="true">' + (have ? "✓" : "+") + "</span>" +
-            '<span><span class="fp-prereq-name">' + esc(rm.name) + '</span> <span class="fp-prereq-when">· ' + when + "</span></span></li>";
+            '<span><span class="fp-prereq-name">' + esc(rm.name) + '</span><span class="fp-prereq-when">' + when + "</span></span></li>";
         }).join("") + "</ul></div>"
       : '<div class="fp-prereqs"><span class="fp-prereq-none">No pre-requisites</span></div>';
     return '<li class="fp-card' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
