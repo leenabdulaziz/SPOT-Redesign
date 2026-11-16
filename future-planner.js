@@ -252,12 +252,12 @@
   function moduleCard(m, auto) {
     const mine = S.planned.has(m.code), isAuto = auto.has(m.code);
     let action;
-    if (mine) action = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">✓ Planned</button>';
-    else if (isAuto) action = '<span class="fp-auto-status">✓ Auto-added</span>';
+    if (mine) action = '<button type="button" class="fp-btn is-on" data-fp-toggle="' + esc(m.code) + '" aria-pressed="true">Planned</button>';
+    else if (isAuto) action = '<span class="fp-auto-status">Auto-added</span>';
     else action = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
     const reqs = m.requires.map(r => {
       const rm = BY_CODE.get(r);
-      return { rm, status: isTaken(rm) ? "taken" : (rm.core || inPlan(r, auto)) ? "planned" : "missing", have: isTaken(rm) || rm.core || inPlan(r, auto), when: "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Semester " + rm.semester : "") };
+      return { rm, status: inPlan(r, auto) ? "planned" : isTaken(rm) ? "taken" : rm.core ? "planned" : "missing", have: isTaken(rm) || rm.core || inPlan(r, auto), when: "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Semester " + rm.semester : "") };
     });
     // Quiet when covered, one small gold pill when missing.
     const missing = reqs.filter(x => !x.have).length;
