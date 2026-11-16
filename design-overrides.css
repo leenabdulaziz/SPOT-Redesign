@@ -552,3 +552,14 @@ html[data-theme="dark"] #content .spot-calendar-day{background:#242933!important
 html[data-theme="dark"] #content .spot-calendar-day.has-deadline{background:#303744!important;border-color:#786291!important}
 html[data-theme="dark"] #content .ov-pill:not(.is-mark){background:#303744;color:#c6cfdb}
 html[data-theme="dark"] #content .ov-bar-ex{background:#5d506b}
+
+/* Upcoming deadlines: charcoal surface with restrained warm-gold accents. */
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .preview-deadlines{background:#282c34!important;border-color:#454952!important}
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .preview-deadline{background:transparent!important;border-color:#454952!important}
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .preview-deadline::before{background:#c7ad7f!important}
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .preview-date{color:#d9c29c!important}
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .days-pill{background:#39352e!important;color:#e1cda9!important;border-color:#625744!important}
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .text-link{color:#d9c29c!important}
+#content .overview-top-grid .overview-deadline-column .preview-deadline::before{background:#b69a65!important}
+html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-column .preview-date{color:#796039!important}
+html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-column .days-pill{background:#f5efE3!important;color:#796039!important;border-color:#e3d6be!important}
