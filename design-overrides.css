@@ -303,3 +303,17 @@ html[data-theme="dark"] .dl-state.is-missed{color:#f0a782}
 .ov-profile-disclosure summary:hover{color:var(--purple-2)}
 .ov-profile-disclosure summary:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px}
 .ov-profile-disclosure .ov-profile-details{margin-top:8px;padding-top:8px;border-top:1px solid var(--border);gap:6px}
+
+/* Distinct labels and values, grouped account fields and sync activity. */
+#content .ov-profile-disclosure .ov-profile-details{display:block;margin-top:12px;padding:0;border:0}
+#content .ov-profile-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 24px;margin:0}
+#content .ov-profile-fields>div{min-width:0}
+#content .ov-profile-fields dt{font-family:inherit;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.4;margin-bottom:4px}
+#content .ov-profile-fields dd{font-family:inherit;font-size:14px;font-weight:600;color:var(--ink);line-height:1.4;margin:0}
+#content .ov-profile-activity{margin-top:18px;padding:12px 14px;border-radius:10px;background:var(--fp-sub,var(--paper))}
+#content .ov-profile-activity h4{margin:0 0 9px;font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#content .ov-profile-activity dl{margin:0;display:grid;gap:7px}
+#content .ov-profile-activity dl>div{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+#content .ov-profile-activity dt{font-size:11px;color:var(--muted)}
+#content .ov-profile-activity dd{margin:0;font-size:12px;font-weight:500;color:var(--ink);text-align:right}
+#content .ov-profile-disclosure summary{display:list-item;width:fit-content;font-size:12px;color:var(--purple-2);font-weight:500}
