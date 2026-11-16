@@ -116,8 +116,6 @@
   // Semester comes from the unit code's last digit (University convention): 1 = Semester 1, 2 = Semester 2, 0 = full year.
   const semesterOf = code => ({ "1": 1, "2": 2, "0": 0 })[code.slice(-1)] ?? null;
   const MODULES = CATALOGUE.map(([code, name, year, credits, core]) => ({ code, name, year, credits, core, semester: semesterOf(code), requires: PREREQS[code] || [] }));
-  const semShort = m => m.semester === 0 ? "Full yr" : m.semester ? "S" + m.semester : "";
-  const semLong = m => m.semester === 0 ? "Full year" : m.semester ? "Semester " + m.semester : "";
   const BY_CODE = new Map(MODULES.map(m => [m.code, m]));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -196,10 +194,10 @@
 
   function planRow(m, auto) {
     if (S.planned.has(m.code)) {
-      return '<li class="fp-plan-row is-mine' + (S.fresh === m.code ? " is-fresh" : "") + '"><span class="fp-sem">' + semShort(m) + '</span><span class="fp-plan-name">' + label(m) + "</span>" +
+      return '<li class="fp-plan-row is-mine' + (S.fresh === m.code ? " is-fresh" : "") + '"><span class="fp-plan-name">' + label(m) + "</span>" +
         '<button type="button" class="fp-x" data-fp-toggle="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + '" title="Remove">×</button></li>';
     }
-    return '<li class="fp-plan-row is-auto"><span class="fp-sem">' + semShort(m) + '</span><span class="fp-plan-name">' + label(m) + '</span><span class="fp-why">for ' + esc(joinNames(neededBy(m.code, auto))) + "</span></li>";
+    return '<li class="fp-plan-row is-auto"><span class="fp-plan-name">' + label(m) + '</span><span class="fp-why">for ' + esc(joinNames(neededBy(m.code, auto))) + "</span></li>";
   }
 
   const yearCredits = (y, auto) => MODULES.filter(m => m.year === y && (m.core || inPlan(m.code, auto))).reduce((t, m) => t + m.credits, 0);
@@ -223,7 +221,12 @@
       const over = credits > YEAR_CREDITS;
       return '<div class="fp-plan-year"><h3>Year ' + y + '<span class="fp-cr' + (over ? " is-over" : "") + (S.wiggle.has(y) ? " is-wiggle" : "") + '" title="Includes core modules">' + (over ? "⚠ " : "") + credits + " / " + YEAR_CREDITS + " credits" + (over ? " · too many" : "") + "</span></h3>" +
         coreLine(y) +
-        (mods.length ? '<ul class="fp-plan-list">' + mods.map(m => planRow(m, auto)).join("") + "</ul>" : '<p class="fp-plan-empty">No optional modules planned yet.</p>') + "</div>";
+        (mods.length
+          ? [[1, "Semester 1"], [2, "Semester 2"], [0, "Full year"]].map(([sem, name]) => {
+              const inSem = mods.filter(m => (m.semester ?? 0) === sem);
+              return inSem.length ? '<div class="fp-sem-box"><h4>' + name + '</h4><ul class="fp-plan-list">' + inSem.map(m => planRow(m, auto)).join("") + "</ul></div>" : "";
+            }).join("")
+          : '<p class="fp-plan-empty">No optional modules planned yet.</p>') + "</div>";
     }).join("");
     return '<section class="fp-plan" aria-label="My plan"><div class="fp-plan-head"><h2>My plan</h2>' +
       (any ? '<span class="fp-key"><span class="fp-key-mine">You chose</span><span class="fp-key-auto">Added as prerequisite</span></span><button type="button" class="text-link" data-fp-reset>Clear</button>' : "") + "</div>" +
@@ -238,13 +241,14 @@
     else if (isAuto) foot = '<span class="fp-card-auto">Prerequisite for ' + esc(joinNames(neededBy(m.code, auto))) + "</span>";
     else foot = '<button type="button" class="fp-btn" data-fp-toggle="' + esc(m.code) + '" aria-pressed="false">Plan</button>';
     const prereqs = m.requires.length
-      ? '<div class="fp-prereqs"><span class="fp-prereq-label">Pre-req</span>' + m.requires.map(r => {
+      ? '<div class="fp-prereqs"><span class="fp-prereq-label">Pre-requisites</span><ul>' + m.requires.map(r => {
           const rm = BY_CODE.get(r), have = isTaken(rm) || rm.core || inPlan(r, auto);
-          const when = "Year " + rm.year + (semLong(rm) ? ", " + semLong(rm) : "") + (rm.year === m.year ? " (earlier in the same year)" : "");
-          const why = (isTaken(rm) ? "You take this" : rm.core ? "Core module" : inPlan(r, auto) ? "In your plan" : "Will be added to your plan") + " · " + when;
-          return '<span class="fp-prereq' + (have ? " is-have" : "") + '" title="' + esc(why) + '">' + (have ? "✓ " : "") + esc(rm.name) + '<b>Y' + rm.year + (semShort(rm) ? " · " + semShort(rm) : "") + "</b></span>";
-        }).join("") + "</div>"
-      : '<div class="fp-prereqs"><span class="fp-prereq-none">No pre-reqs</span></div>';
+          const when = "Year " + rm.year + (rm.semester === 0 ? ", full year" : rm.semester ? ", Sem " + rm.semester : "");
+          const why = isTaken(rm) ? "You already take this" : rm.core ? "Core module, everyone takes it" : inPlan(r, auto) ? "Already in your plan" : "Will be added to your plan when you press Plan";
+          return '<li class="fp-prereq' + (have ? " is-have" : "") + '" title="' + esc(why) + '"><span class="fp-prereq-mark" aria-hidden="true">' + (have ? "✓" : "+") + "</span>" +
+            '<span><span class="fp-prereq-name">' + esc(rm.name) + '</span><span class="fp-prereq-when">' + when + "</span></span></li>";
+        }).join("") + "</ul></div>"
+      : '<div class="fp-prereqs"><span class="fp-prereq-none">No pre-requisites</span></div>';
     return '<li class="fp-card' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
       '<span class="fp-card-code">' + esc(m.code) + " · " + m.credits + " cr" + (m.semester === 0 ? " · Full year" : m.semester ? " · Sem " + m.semester : "") + "</span>" +
       '<h3 class="fp-card-name">' + esc(m.name) + "</h3>" +

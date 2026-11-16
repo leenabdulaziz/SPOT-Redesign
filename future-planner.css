@@ -117,18 +117,23 @@ html[data-theme="dark"] .fp-cr.is-over{color:#f0a782}
 .fp-core-line span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .fp-core-line span:last-child{flex-shrink:0;font-weight:600}
 
-/* Prerequisite tags on module cards */
-.fp-prereqs{flex:1;display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0 12px;align-content:flex-start}
-.fp-prereq-label{font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-right:2px}
-.fp-prereq{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:3px 8px;border:1px solid var(--fp-gold-line);border-radius:6px;background:transparent;color:var(--ink);font-size:11px;font-weight:600;line-height:1.3}
-.fp-prereq b{flex-shrink:0;padding:0 4px;border-radius:4px;background:var(--fp-sub);color:var(--muted);font-size:9px;font-weight:800}
-.fp-prereq.is-have{border-color:var(--border);color:var(--muted);font-weight:500}
-.fp-prereq-none{font-size:11px;color:var(--muted)}
-.fp-card.is-auto .fp-prereq b{background:var(--paper)}
+/* Prerequisites on module cards: one readable line each */
+.fp-prereqs{flex:1;margin:8px 0 12px}
+.fp-prereqs ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}
+.fp-prereq-label{display:block;font-size:9px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.fp-prereq{display:flex;gap:6px;align-items:baseline;font-size:12px;line-height:1.35;color:var(--fp-gold-ink)}
+.fp-prereq-mark{flex-shrink:0;width:12px;font-weight:800;text-align:center}
+.fp-prereq-name{font-weight:650}
+.fp-prereq-when{color:var(--muted);font-weight:500;white-space:nowrap}
+.fp-prereq.is-have{color:var(--muted)}
+.fp-prereq.is-have .fp-prereq-name{font-weight:500}
+.fp-prereq-none{font-size:12px;color:var(--muted)}
 
-/* Semester tag in My plan */
-.fp-sem{flex-shrink:0;min-width:24px;padding:1px 5px;border-radius:4px;background:var(--fp-sub);color:var(--muted);font-size:10px;font-weight:800;text-align:center}
-.fp-plan-row.is-auto .fp-sem{background:var(--paper)}
-@media(min-width:1100px){.fp-layout .fp-plan-row .fp-why{padding-left:32px}}
+/* Semester boxes inside each year of My plan */
+.fp-sem-box{margin:0 0 8px;padding:8px;border:1px solid var(--border);border-radius:11px;background:var(--fp-sub)}
+.fp-sem-box h4{margin:0 2px 6px;font-size:11px;font-weight:700;color:var(--ink)}
+.fp-sem-box .fp-plan-list{gap:5px}
 .fp-card-code{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fp-prereq b{white-space:nowrap;letter-spacing:.3px}
+.fp-prereq-name,.fp-prereq-when{display:block}
+.fp-prereq-when{font-size:11px;white-space:normal}
+.fp-prereqs ul{gap:6px}
