@@ -60,20 +60,10 @@ const grouped=[["Semester 1",courses.filter(c=>c.semester==="Semester 1")],["Sem
 const tabs=grouped.map(([label,cs])=>'<div class="course-semester-cluster"><span class="course-semester-label">'+label+'</span><div class="course-semester-tabs">'+cs.map(c=>'<button class="course-tab course-code-link '+(state.courseId===c.id?'selected':'')+'" data-course="'+escape(c.id)+'" data-course-preview="'+escape(c.name&&c.name!==c.code?c.name:'Course title unavailable')+'" aria-label="'+escape(c.code+': '+(c.name&&c.name!==c.code?c.name:'Course title unavailable'))+'">'+escape(c.code)+'</button>').join('')+'</div></div>').join('');
 const releasedCount=courses.filter(c=>c.mark!=null).length;
 const totalCredits=courses.reduce((t,c)=>t+(Number(c.credits)||0),0);
-
-const resultRow=c=>{
- const parts=splitFor(c)?.split('/').map(x=>Number(x.trim()));
- const title=c.name&&c.name!==c.code?c.name:c.code;
- const score=v=>v!=null&&v!==''&&Number.isFinite(Number(v))?escape(String(v))+'%':null;
- const component=(label,weight,value)=>{
-  const mark=score(value),absent=weight===0;
-  return '<div class="ov-score-component"><span class="ov-score-label">'+label+'</span><small class="ov-score-weight">'+(weight==null?'Weight not published':'Weight: '+weight+'%')+'</small><strong class="ov-score-value'+(!mark||absent?' is-pending':'')+'">'+(absent?'—':mark||'Awaiting')+'</strong></div>';
- };
- const moduleMark=score(c.mark);
- return '<div class="ov-row ov-score-row"><div class="ov-module-cell"><button class="ov-title table-course-link" data-course="'+escape(c.id)+'">'+escape(title)+'</button><div class="ov-code">'+escape(c.code)+' · '+c.credits+' credits</div>'+(c.specialCircumstances?'<span class="special-badge" data-hint="'+(c.specialCircumstances==='S'?'Mark has been scaled.':'Special circumstances indicator')+'">'+escape(c.specialCircumstances)+'</span>':'')+'</div>'+
- component('Coursework',parts?.[0],c.cwMark)+component('Exam',parts?.[1],c.examMark)+
- '<div class="ov-module-score"><span class="ov-score-label">Module mark</span><strong class="'+(moduleMark?'ov-module-value':'ov-module-awaiting')+'">'+(moduleMark||'Awaiting')+'</strong></div></div>';
-};
+const resultRow=c=>{const sp=splitFor(c);const parts=sp?sp.split('/').map(x=>Number(x.trim())):null;const cw=parts?parts[0]:null,ex=parts?parts[1]:null;const title=c.name&&c.name!==c.code?c.name:c.code;
+const status=c.mark!=null?'<span class="ov-pill is-mark">'+escape(String(c.mark))+'%</span>':'<span class="ov-pill">Awaiting</span>';
+const bar=parts?'<div class="ov-bar" role="img" aria-label="Coursework '+cw+' percent'+(ex?', exam '+ex+' percent':'')+'"><span class="ov-bar-cw" style="width:'+cw+'%"></span>'+(ex?'<span class="ov-bar-ex" style="width:'+ex+'%"></span>':'')+'</div><div class="ov-legend"><span>Coursework '+cw+'%'+(c.cwMark!=null?' · <b>'+escape(String(c.cwMark))+'%</b>':'')+'</span>'+(ex?'<span>Exam '+ex+'%'+(c.examMark!=null?' · <b>'+escape(String(c.examMark))+'%</b>':'')+'</span>':'')+'</div>':'<div class="ov-legend"><span>Assessment split pending</span></div>';
+return '<div class="ov-row"><div class="ov-row-top"><button class="ov-title table-course-link" data-course="'+escape(c.id)+'">'+escape(title)+'</button>'+(c.specialCircumstances?'<span class="special-badge" data-hint="'+(c.specialCircumstances==='S'?'Mark has been scaled.':'Special circumstances indicator')+'">'+escape(c.specialCircumstances)+'</span>':'')+status+'</div><div class="ov-code">'+escape(c.code)+' · '+c.credits+' credits</div>'+bar+'</div>'};
 const semCard=([label,cs],full)=>'<section class="ov-sem'+(full?' is-full':'')+'" aria-label="'+escape(label)+'"><h3 class="ov-sem-head"><span>'+escape(label)+'</span><small>'+cs.reduce((t,c)=>t+(Number(c.credits)||0),0)+' credits</small></h3>'+cs.map(resultRow).join('')+'</section>';
 const halves=grouped.filter(g=>g[0]!=="Year-long"),yearLong=grouped.filter(g=>g[0]==="Year-long");
 const academic='<div class="ov-sems">'+halves.map(g=>semCard(g,halves.length===1)).join('')+yearLong.map(g=>semCard(g,true)).join('')+'</div><div class="ov-year-mark"><span>Overall year mark</span><strong>'+yearMarkValue+'</strong></div>';
