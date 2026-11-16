@@ -334,3 +334,17 @@ html[data-theme="dark"] .fp-prq.is-ok{background:rgba(143,211,173,.08);border-co
 .fp-prq-none{margin:0;font-size:12.5px;color:var(--muted)}
 .fp-acard.is-auto .fp-prq.is-ok{background:rgba(255,255,255,.4)}
 html[data-theme="dark"] .fp-acard.is-auto .fp-prq.is-ok{background:rgba(0,0,0,.15)}
+
+/* Pre-req strip: one line per prerequisite, each with its own symbol and status */
+.fp-prq{display:block;padding:8px 10px}
+.fp-prq-label{display:block;margin-bottom:4px;font-size:11px;letter-spacing:.3px}
+.fp-prq.is-warn .fp-prq-label{color:var(--fp-gold-ink)}
+.fp-prq-list{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.fp-prq-line{display:flex;gap:7px;align-items:baseline;font-size:12.5px;line-height:1.4}
+.fp-prq-line .fp-prq-icon{flex-shrink:0;width:14px;text-align:center;font-weight:800}
+.fp-prq-name{font-weight:650}
+.fp-prq-status{font-size:11.5px;font-weight:500}
+.fp-prq-line.is-need{color:var(--fp-gold-ink)}
+.fp-prq-line.is-have{color:var(--ink)}
+.fp-prq-line.is-have .fp-prq-icon{color:var(--fp-ok)}
+.fp-prq-line.is-have .fp-prq-status{color:var(--fp-ok)}

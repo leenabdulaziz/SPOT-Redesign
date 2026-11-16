@@ -244,10 +244,11 @@
     });
     const missing = reqs.some(x => !x.have);
     const needs = reqs.length
-      ? '<div class="fp-prq ' + (missing ? "is-warn" : "is-ok") + '" title="' + esc(missing ? "You don't have this yet. Planning this module adds it to your plan." : "You already have this covered.") + '">' +
-        '<span class="fp-prq-icon" aria-hidden="true">' + (missing ? "⚠" : "✓") + "</span>" +
-        '<span><b class="fp-prq-label">Pre-req:</b> ' + reqs.map(x => '<span class="fp-prq-item' + (x.have ? " is-have" : "") + '">' + esc(x.rm.name) +
-          (x.have ? "" : ' <span class="fp-prq-when">(' + x.when + ")</span>") + "</span>").join(", ") + "</span></div>"
+      ? '<div class="fp-prq ' + (missing ? "is-warn" : "is-ok") + '"><b class="fp-prq-label">Pre-req' + (reqs.length > 1 ? "s" : "") + ":</b>" +
+        '<ul class="fp-prq-list">' + reqs.map(x =>
+          '<li class="fp-prq-line ' + (x.have ? "is-have" : "is-need") + '"><span class="fp-prq-icon" aria-hidden="true">' + (x.have ? "✓" : "⚠") + "</span>" +
+          '<span><span class="fp-prq-name">' + esc(x.rm.name) + '</span> <span class="fp-prq-status">' +
+          (x.have ? "· covered" : "· " + x.when + " · not in your plan yet") + "</span></span></li>").join("") + "</ul></div>"
       : '<p class="fp-prq-none">No pre-req</p>';
     return '<li class="fp-acard' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
       '<span class="fp-acard-code">' + esc(m.code) + " · " + m.credits + " cr</span>" +
