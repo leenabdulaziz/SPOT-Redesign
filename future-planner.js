@@ -212,10 +212,10 @@
     }).join("");
     return '<section class="fp-plan" aria-label="My plan"><div class="fp-plan-head"><h2>My plan</h2>' +
       (any ? '<span class="fp-key"><span class="fp-key-mine">You chose</span><span class="fp-key-auto">Added as prerequisite</span></span><button type="button" class="text-link" data-fp-reset>Clear</button>' : "") + "</div>" +
-      (any ? '<div class="fp-plan-years">' + years + "</div>" : '<p class="fp-plan-start">Your plan is empty. Press <b>Plan</b> on a module below to add it.</p>') + "</section>";
+      (any ? '<div class="fp-plan-years">' + years + "</div>" : '<p class="fp-plan-start">Your plan is empty. Press <b>Plan</b> on a module to add it.</p>') + "</section>";
   }
 
-  const SHOW = 8; // two rows of cards
+  const SHOW = 9; // three rows of three cards
   function card(m, auto) {
     const mine = S.planned.has(m.code), isAuto = auto.has(m.code);
     let foot;
@@ -241,14 +241,14 @@
       '<div class="fp-header"><div><p class="eyebrow">ACADEMIC PLANNING</p><h1 class="page-title">Course planner</h1>' +
       '<p class="subtitle">Plan a module and its prerequisites are added for you.</p></div>' +
       '<label class="fp-year-select">I\'m in <select data-fp-year-now>' + [1, 2].map(y => '<option value="' + y + '"' + (S.currentYear === y ? " selected" : "") + ">Year " + y + "</option>").join("") + "</select></label></div>" +
-      plan(auto) +
+      '<div class="fp-layout">' +
       '<section class="fp-browse" aria-label="Browse modules"><div class="fp-browse-head"><h2>Browse modules</h2>' +
       '<div class="fp-browse-tools"><div class="fp-tabs" role="tablist">' +
       futureYears().map(y => '<button type="button" role="tab" aria-selected="' + (tab === y) + '" class="' + (tab === y ? "active" : "") + '" data-fp-tab="' + y + '">Year ' + y + "</button>").join("") +
       '</div><input class="search fp-search" type="search" data-fp-search aria-label="Search modules" placeholder="Search…" value="' + esc(S.q) + '"></div></div>' +
       '<ul class="fp-list">' + (list.length ? (S.all || q ? list : list.slice(0, SHOW)).map(m => card(m, auto)).join("") : '<li class="fp-none">No modules match.</li>') + "</ul>" +
       (!q && list.length > SHOW ? '<button type="button" class="fp-more" data-fp-more>' + (S.all ? "Show fewer" : "Show all " + list.length + " Year " + tab + " modules") + "</button>" : "") +
-      '</section><p class="fp-foot">Optional modules only. Prerequisite links are examples. <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
+      '</section>' + plan(auto) + '</div><p class="fp-foot">Optional modules only. Prerequisite links are examples. <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
       (S.toast ? '<div class="fp-toast" role="status"><span>' + S.toast + '</span><button type="button" class="fp-x" data-fp-toast-close aria-label="Dismiss">×</button></div>' : "") +
       "</div>";
     const crumb = document.getElementById("breadcrumb-current");
