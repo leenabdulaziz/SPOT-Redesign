@@ -657,3 +657,14 @@ html[data-theme="dark"] #content .future-planner .fp-plan-v2 .fp-pitem{border-bo
  #content .dl-page .spot-calendar-day:has(.dl-expand-day) .spot-calendar-number{padding-right:0!important;margin-bottom:20px!important}
  #content .dl-page .spot-calendar-day .dl-expand-day>summary{top:22px!important}
 }
+
+/* Richer course actions and clean calendar navigation. */
+html[data-theme="dark"] #content .fp-entry .button,
+html[data-theme="dark"] #content .courses-search-row .filter.active{background:#70528c!important;color:#ffffff!important;border-color:#9273ad!important}
+html[data-theme="dark"] #content .courses-search-row .filter:not(.active){background:#242933!important;color:#d5dbe5!important;border-color:#4a5260!important}
+html[data-theme="dark"] #content .fp-entry .button:hover,
+html[data-theme="dark"] #content .courses-search-row .filter.active:hover{background:#80619c!important}
+#content .dl-page .spot-calendar-header>button{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--ink)!important;width:36px!important;height:36px!important;padding:0!important;line-height:1!important;font-family:"Manrope",sans-serif!important;font-size:28px!important;font-weight:500!important}
+#content .dl-page .spot-calendar-header>button:hover{color:var(--purple-2)!important}
+#content .dl-page .spot-calendar-header>button:focus-visible{outline:2px solid var(--purple-2)!important;outline-offset:3px!important}
+#content .dl-page .spot-calendar-header .spot-calendar-month{font-family:"Manrope","Avenir Next",sans-serif!important;font-size:23px!important;font-weight:600!important;letter-spacing:-.3px!important;line-height:1.35!important}
