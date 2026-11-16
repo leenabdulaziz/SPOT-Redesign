@@ -544,3 +544,13 @@ html[data-theme="dark"] .fp-acard .fp-btn.is-on{background:#3b3149;color:#d9c6f0
  .fp-column-head,.future-planner .fp-acard .fp-desktop-req{display:none}
  .future-planner .fp-mobile-req{display:block;grid-column:1;grid-row:3}
 }
+
+/* Prerequisites are peer modules; status is a caption, not a warning box. */
+.future-planner .fp-pq{gap:9px}
+.future-planner .fp-pq-ok,.future-planner .fp-pq-warn{display:block;padding:0;border:0;border-radius:0;background:transparent!important;color:var(--ink);font-size:12px;font-weight:500;opacity:1;line-height:1.4}
+.future-planner .fp-req-name{display:block;color:var(--ink);font-weight:500}
+.future-planner .fp-req-status{display:block;margin-top:2px;font-size:10.5px;font-weight:500;color:var(--muted)}
+.future-planner .fp-pq-ok .fp-req-status{color:var(--fp-ok)}
+.future-planner .fp-pq-warn .fp-req-status{color:var(--fp-gold-ink)}
+.future-planner .fp-pq-when{margin:1px 0 0;font-size:10px;color:var(--muted)}
+.future-planner .fp-pq-ok+.fp-pq-warn,.future-planner .fp-pq-warn+.fp-pq-ok{padding-top:7px;border-top:1px solid var(--border)}
