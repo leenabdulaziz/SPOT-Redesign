@@ -540,3 +540,7 @@ html[data-theme="dark"] #content .preview-deadline .days-pill{background:#44354f
  #content .overview-top-grid>.overview-deadline-column>.overview-deadlines-content>.deadline-preview{display:flex!important;flex-direction:column!important;flex:1!important;min-height:0!important;height:100%!important;max-height:none!important;box-sizing:border-box!important;margin:0!important}
  #content .overview-top-grid>.overview-deadline-column>.overview-deadlines-content>.deadline-preview>.preview-deadlines{flex:1 1 0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important}
 }
+
+/* Plan confirmations stay at the top, below the application header. */
+body .fp-toast{top:92px!important;bottom:auto!important;background:#332b3c!important;color:#f2edf5!important;border:1px solid #685575!important}
+@media(max-width:640px){body .fp-toast{top:76px!important}}
