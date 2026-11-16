@@ -518,3 +518,6 @@ html[data-theme="dark"] #content .fp-req-symbol.is-unselected{color:#b4becd!impo
 #content .preview-deadline::before{background:#69b8c0!important}
 #content .preview-deadline .days-pill{background:#e4f2f3!important;color:#245c64!important;border-color:#b1d6da!important}
 html[data-theme="dark"] #content .preview-deadline .days-pill{background:#253f48!important;color:#b0e1e6!important;border-color:#46666e!important}
+
+/* Anchor each shared date beside its first assessment, including busy days. */
+#content .dl-page .dl-agenda.dl-grouped .dl-shared-day>.dl-shared-date{align-self:start!important;justify-content:flex-start!important;padding-top:13px!important}
