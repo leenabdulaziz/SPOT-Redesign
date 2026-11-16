@@ -581,3 +581,12 @@ html[data-theme="dark"] .future-planner .fp-acard .fp-btn.is-on{background:#cbb1
 
 .fp-core-tag{display:inline-block;margin-left:5px;font-size:10px;font-weight:500;color:var(--muted)}
 .fp-pitem.is-core::before{background:var(--muted)}
+
+/* One icon family and a shared connector for multi-prerequisite lists. */
+.future-planner .fp-req-symbol{display:inline-flex;align-items:center;justify-content:center;flex:0 0 18px;width:18px;height:18px;font-size:inherit!important;line-height:1}
+.future-planner .fp-req-symbol svg{display:block;width:18px;height:18px;flex:none}
+.future-planner .fp-pq-ok,.future-planner .fp-pq-warn{align-items:flex-start;gap:7px;position:relative}
+.future-planner .fp-req-name{padding-top:0;line-height:18px}
+.future-planner .fp-pq:has(>span:nth-child(2)){position:relative;padding-left:12px}
+.future-planner .fp-pq:has(>span:nth-child(2))::before{content:"";position:absolute;left:0;top:9px;bottom:9px;width:1px;background:var(--border)}
+.future-planner .fp-pq:has(>span:nth-child(2))>span::before{content:"";position:absolute;left:-12px;top:9px;width:8px;height:1px;background:var(--border)}

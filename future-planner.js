@@ -264,9 +264,9 @@
     const missing = reqs.filter(x => !x.have).length;
     const needs = reqs.length
       ? '<details class="fp-req-details"><summary' + (missing ? ' class="is-missing"' : '') + '>Prerequisites (' + reqs.length + ')' + (missing ? ' · ' + missing + ' to add' : '') + '</summary><div class="fp-pq">' + reqs.map(x => x.status === "taken"
-          ? '<span class="fp-pq-ok"><span class="fp-req-symbol is-covered" aria-label="Taken or currently studying">✓</span><span class="fp-req-name">' + esc(x.rm.name) + '</span></span>'
-          : x.status === "planned" ? '<span class="fp-pq-ok"><span class="fp-req-symbol is-planned" aria-label="Planned, not yet taken">◷</span><span class="fp-req-name">' + esc(x.rm.name) + '</span></span>'
-          : '<span class="fp-pq-warn"><span class="fp-req-symbol is-unselected" aria-label="Not yet chosen">○</span><span class="fp-req-name">' + esc(x.rm.name) + "</span></span>").join("") + "</div></details>"
+          ? '<span class="fp-pq-ok"><span class="fp-req-symbol is-covered" aria-label="Taken or currently studying"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 10 3.5 3.5 7.5-7.5"/></svg></span><span class="fp-req-name">' + esc(x.rm.name) + '</span></span>'
+          : x.status === "planned" ? '<span class="fp-pq-ok"><span class="fp-req-symbol is-planned" aria-label="Planned, not yet taken"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><path d="M10 6v4l2.5 1.5"/></svg></span><span class="fp-req-name">' + esc(x.rm.name) + '</span></span>'
+          : '<span class="fp-pq-warn"><span class="fp-req-symbol is-unselected" aria-label="Not yet chosen"><svg viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/></svg></span><span class="fp-req-name">' + esc(x.rm.name) + "</span></span>").join("") + "</div></details>"
       : '<p class="fp-no-req">No prerequisites</p>';
     return '<li class="fp-acard' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
       '<span class="fp-acard-code">' + esc(m.code) + " · " + m.credits + " cr</span>" +
