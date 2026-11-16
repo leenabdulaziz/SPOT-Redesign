@@ -55,7 +55,7 @@ const courses=orderedCourses(currentYearCourses());
 // Illustrative year marks for the prototype, independent of recorded module results.
 const demoYearMarks={2024:67.5,2025:69.2,2026:72.4};
 const yearMarkLabel='Year mark';
-const yearMarkValue=demoYearMarks[state.year].toFixed(1)+'%';
+const yearMarkValue=state.year===2026?'Awaiting results':demoYearMarks[state.year].toFixed(1)+'%';
 const grouped=[["Semester 1",courses.filter(c=>c.semester==="Semester 1")],["Semester 2",courses.filter(c=>c.semester==="Semester 2")],["Year-long",courses.filter(c=>!["Semester 1","Semester 2"].includes(c.semester))]].filter(g=>g[1].length);
 const tabs=grouped.map(([label,cs])=>'<div class="course-semester-cluster"><span class="course-semester-label">'+label+'</span><div class="course-semester-tabs">'+cs.map(c=>'<button class="course-tab course-code-link '+(state.courseId===c.id?'selected':'')+'" data-course="'+escape(c.id)+'" data-course-preview="'+escape(c.name&&c.name!==c.code?c.name:'Course title unavailable')+'" aria-label="'+escape(c.code+': '+(c.name&&c.name!==c.code?c.name:'Course title unavailable'))+'">'+escape(c.code)+'</button>').join('')+'</div></div>').join('');
 const releasedCount=courses.filter(c=>c.mark!=null).length;
@@ -103,7 +103,7 @@ function deadlinesPage(){
  const groups=new Map();
  ordered.forEach(a=>{if(!groups.has(a.due))groups.set(a.due,[]);groups.get(a.due).push(a);});
  let earlier=false;
- const agenda=ordered.length?'<div class="dl-agenda dl-compact dl-grouped"><div class="dl-list-head" aria-hidden="true"><span>Due date &amp; time</span><span>Assessment / Course</span><span>Submission</span><span>Extension</span></div>'+[...groups].map(([day,entries])=>{
+ const agenda=ordered.length?'<div class="dl-agenda dl-compact dl-grouped"><div class="dl-list-head" aria-hidden="true"><span>Due</span><span>Assessment / Course</span><span>Submission</span><span>Extension</span></div>'+[...groups].map(([day,entries])=>{
   const d=date(day),times=[...new Set(entries.map(clock))];
   const archive=dueDays(day)<0&&!earlier?(earlier=true,'</div><details class="dl-past-section"><summary>Earlier deadlines</summary><div class="dl-agenda dl-compact dl-grouped dl-past-list">'):'';
   return archive+'<section class="dl-shared-day" aria-label="'+formatDate(day)+'"><div class="dl-shared-date"><div class="dl-small-calendar"><strong>'+d.getDate()+'</strong><span>'+d.toLocaleDateString('en-GB',{month:'short'})+'</span><small>'+d.getFullYear()+'</small></div><div class="dl-date-time"><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.2"/><path d="M10 5.7V10l2.8 1.7"/></svg><span>'+(times.length===1?escape(entries[0].dueTime||'14:00'):'Times vary')+'</span></div></div><div class="dl-shared-entries">'+entries.map(a=>{

@@ -439,3 +439,5 @@ html[data-theme="dark"] .dl-state.is-missed{color:#f0a782}
  #content .dl-page .spot-calendar-event{padding:3px!important}
  #content .dl-page .spot-calendar-event>span{-webkit-line-clamp:1}
 }
+
+.dl-grouped .dl-list-head>span{white-space:nowrap}
