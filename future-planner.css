@@ -619,3 +619,20 @@ html[data-theme="dark"] .future-planner .fp-acard .fp-btn.is-on{background:#cbb1
 .future-planner .fp-desktop-req{width:100%;text-align:left}
 .future-planner .fp-desktop-req .fp-no-req{display:block;width:100%;margin:0;padding:0 0 0 25px;box-sizing:border-box;font-family:inherit;font-size:12px;font-weight:500;line-height:18px;text-align:left;justify-self:start;color:var(--muted)}
 .future-planner .fp-desktop-req .fp-req-name{font-size:12px;font-weight:500;line-height:18px}
+
+/* Quieter plan summary: preserve structure, content and interactions. */
+.future-planner .fp-plan-v2 .fp-pv2-head h2{font-size:17px;font-weight:650;letter-spacing:0}
+.future-planner .fp-plan-v2 .fp-pv2-head .fp-core-note{font-size:11px;line-height:1.5;color:var(--muted)}
+.future-planner .fp-plan-v2 .fp-psem{padding:12px 0}
+.future-planner .fp-plan-v2 .fp-psem+.fp-psem{border-top-color:color-mix(in srgb,var(--border) 45%,transparent)}
+.future-planner .fp-plan-v2 .fp-psem h3{font-size:12px;font-weight:600;gap:0;margin-bottom:9px}
+.future-planner .fp-plan-v2 .fp-psem h3>svg{display:none}
+.future-planner .fp-plan-v2 .fp-psem h3 small{font-size:10.5px;font-weight:400}
+.future-planner .fp-plan-v2 .fp-plist{padding-left:0;gap:8px}
+.future-planner .fp-plan-v2 .fp-pitem::before{display:none}
+.future-planner .fp-plan-v2 .fp-pitem-name{font-size:12px;font-weight:400;line-height:1.5}
+.future-planner .fp-plan-v2 .fp-core-tag{font-size:9px;font-weight:400;color:var(--muted);margin-left:5px}
+.future-planner .fp-plan-v2 .fp-pitem-cr{font-size:10.5px;font-weight:400}
+.future-planner .fp-plan-v2 .fp-ring circle{stroke-width:4}
+.future-planner .fp-plan-v2 .fp-ring-text b{font-weight:600}
+.future-planner .fp-plan-v2 .fp-pitem.is-fresh .fp-pitem-name{font-weight:500}
