@@ -511,3 +511,20 @@ html[data-theme="dark"] #content .future-planner .fp-btn.is-on{background:#d1b5f
 html[data-theme="dark"] #content .fp-req-symbol.is-covered{color:#89d5ac!important}
 html[data-theme="dark"] #content .fp-req-symbol.is-planned{color:#d1b5f0!important}
 html[data-theme="dark"] #content .fp-req-symbol.is-unselected{color:#b4becd!important}
+
+/* Top anchored dates and notifications; balanced overview columns. */
+#content .dl-page .dl-grouped .dl-shared-date{align-self:start;justify-content:flex-start;padding-top:13px}
+.fp-toast{top:92px!important;bottom:auto!important;background:#244b53!important;color:#f2fbfc!important;border:1px solid #75b5bb;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+@media(max-width:640px){.fp-toast{top:78px!important}}
+@media(min-width:768px){
+ #content .overview-top-grid{align-items:stretch!important}
+ #content .overview-top-grid>.overview-academic-column{display:flex!important;flex-direction:column!important;min-width:0!important}
+ #content .overview-top-grid>.overview-deadline-column{align-self:stretch!important;height:auto!important;min-height:0!important;display:flex!important;flex-direction:column!important}
+ #content .overview-top-grid>.overview-deadline-column>.overview-deadlines-content{display:flex!important;flex-direction:column!important;flex:1!important;height:auto!important;min-height:0!important}
+ #content .overview-top-grid>.overview-deadline-column>.overview-deadlines-content>.deadline-preview{display:flex!important;flex-direction:column!important;flex:1!important;height:auto!important;min-height:0!important}
+ #content .overview-top-grid>.overview-deadline-column>.overview-deadlines-content>.deadline-preview>.preview-deadlines{display:flex!important;flex-direction:column!important;flex:1!important;max-height:none!important;height:auto!important;min-height:0!important;overflow:visible!important;clip-path:none!important}
+ #content .overview-top-grid>.overview-deadline-column>.overview-deadlines-content>.deadline-preview>.preview-deadlines>.preview-deadline{flex:1!important;justify-content:center!important}
+}
+#content .preview-deadline::before{background:#69b8c0!important}
+#content .preview-deadline .days-pill{background:#e4f2f3!important;color:#245c64!important;border-color:#b1d6da!important}
+html[data-theme="dark"] #content .preview-deadline .days-pill{background:#253f48!important;color:#b0e1e6!important;border-color:#46666e!important}
