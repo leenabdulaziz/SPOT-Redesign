@@ -127,6 +127,7 @@
     toast: null, // message after planning a module
     fresh: null, // module just planned (briefly highlighted)
     all: false, // show the whole module list
+    wiggle: new Set(), // years that just went over the credit limit (animate once)
     planned: new Set()
   };
   try {
@@ -197,14 +198,16 @@
     return '<li class="fp-plan-row is-auto"><span class="fp-plan-name">' + label(m) + '</span><span class="fp-why">for ' + esc(joinNames(neededBy(m.code, auto))) + "</span></li>";
   }
 
+  const yearCredits = (y, auto) => MODULES.filter(m => m.year === y && (m.core || inPlan(m.code, auto))).reduce((t, m) => t + m.credits, 0);
+
   function plan(auto) {
     const any = S.planned.size > 0;
     const years = futureYears().map(y => {
       const mods = MODULES.filter(m => m.year === y && inPlan(m.code, auto))
         .sort((a, b) => Number(S.planned.has(b.code)) - Number(S.planned.has(a.code)) || a.code.localeCompare(b.code));
-      const credits = MODULES.filter(m => m.year === y && (m.core || inPlan(m.code, auto))).reduce((t, m) => t + m.credits, 0);
+      const credits = yearCredits(y, auto);
       const over = credits > YEAR_CREDITS;
-      return '<div class="fp-plan-year"><h3>Year ' + y + '<span class="fp-cr' + (over ? " is-over" : "") + '" title="Includes core modules">' + credits + " / " + YEAR_CREDITS + " credits" + (over ? " · too many" : "") + "</span></h3>" +
+      return '<div class="fp-plan-year"><h3>Year ' + y + '<span class="fp-cr' + (over ? " is-over" : "") + (S.wiggle.has(y) ? " is-wiggle" : "") + '" title="Includes core modules">' + (over ? "⚠ " : "") + credits + " / " + YEAR_CREDITS + " credits" + (over ? " · too many" : "") + "</span></h3>" +
         (mods.length ? '<ul class="fp-plan-list">' + mods.map(m => planRow(m, auto)).join("") + "</ul>" : '<p class="fp-plan-empty">Nothing planned yet.</p>') + "</div>";
     }).join("");
     return '<section class="fp-plan" aria-label="My plan"><div class="fp-plan-head"><h2>My plan</h2>' +
@@ -297,12 +300,18 @@
       showToast("Removed <b>" + esc(m.name) + "</b> from your plan.", null);
     } else {
       const before = autoAdded();
+      const credBefore = new Map(futureYears().map(y => [y, yearCredits(y, before)]));
       S.planned.add(c);
-      const extra = [...autoAdded().keys()].filter(x => !before.has(x));
+      const after = autoAdded();
+      const extra = [...after.keys()].filter(x => !before.has(x));
+      // Wiggle every year that gained credits and is over the limit.
+      const over = futureYears().filter(y => yearCredits(y, after) > YEAR_CREDITS && yearCredits(y, after) > credBefore.get(y));
+      S.wiggle = new Set(over);
       showToast("<b>" + esc(m.name) + "</b> added to Year " + m.year + "." +
-        (extra.length ? " Its prerequisite" + (extra.length > 1 ? "s " : " ") + esc(joinNames(extra)) + (extra.length > 1 ? " were" : " was") + " added too." : ""), c);
+        (extra.length ? " Its prerequisite" + (extra.length > 1 ? "s " : " ") + esc(joinNames(extra)) + (extra.length > 1 ? " were" : " was") + " added too." : "") +
+        over.map(y => " <b>⚠ Year " + y + (credBefore.get(y) > YEAR_CREDITS ? " is still" : " is now") + " over " + YEAR_CREDITS + " credits.</b>").join(""), c);
     }
-    persist(); render();
+    persist(); render(); S.wiggle = new Set();
     document.querySelector('.fp-list [data-fp-toggle="' + c + '"]')?.focus({ preventScroll: true });
   });
 
