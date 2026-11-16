@@ -232,6 +232,12 @@
     const mods = MODULES.filter(m => m.year === y && (m.core || inPlan(m.code, auto)))
       .sort((a, b) => (a.semester ?? 9) - (b.semester ?? 9) || a.code.localeCompare(b.code));
     const credits = yearCredits(y, auto);
+    const fullYearCredits = mods.filter(m => (m.semester ?? 0) === 0).reduce((t,m) => t + m.credits, 0);
+    const loads = [1,2].map(sem => mods.filter(m => m.semester === sem).reduce((t,m) => t + m.credits, 0) + fullYearCredits / 2);
+    const loadSummary = '<div class="fp-load-summary" aria-label="Estimated semester credit load">' + loads.map((cr,i) =>
+      '<div class="' + (cr > 60 ? 'is-over' : '') + '"><span>Semester ' + (i+1) + '</span><strong>' + cr + ' / 60 cr</strong>' +
+      (cr >= 60 ? '<small>' + (cr > 60 ? 'Above usual target · review choices' : 'Usual credit target reached') + '</small>' : '') + '</div>').join('') +
+      '<p>Planning target · year-long credits split equally.</p></div>';
     const sems = [[1, "Semester 1"], [2, "Semester 2"], [0, "Full year"]].map(([sem, name]) => {
       const inSem = mods.filter(m => (m.semester ?? 0) === sem);
       if (!inSem.length) return "";
@@ -241,7 +247,7 @@
     }).join("");
     return '<section class="fp-plan fp-plan-v2" aria-label="My Year ' + y + ' plan">' +
       '<div class="fp-pv2-head"><div><h2>My Year ' + y + " plan</h2>" + coreNote(y) + "</div>" + creditRing(credits, y) + "</div>" +
-      (mods.length ? sems : '<p class="fp-pv2-empty">' + CAL_ICON + "<span>Nothing planned for Year " + y + " yet. Press <b>Plan</b> on a module to add it.</span></p>") +
+      loadSummary + (mods.length ? sems : '<p class="fp-pv2-empty">' + CAL_ICON + "<span>Nothing planned for Year " + y + " yet. Press <b>Plan</b> on a module to add it.</span></p>") +
       (S.planned.size ? '<div class="fp-pv2-foot"><button type="button" class="text-link" data-fp-reset>Clear plan</button></div>' : "") +
       "</section>";
   }
