@@ -126,6 +126,7 @@
     q: "",
     toast: null, // message after planning a module
     fresh: null, // module just planned (briefly highlighted)
+    all: false, // show the whole module list
     planned: new Set()
   };
   try {
@@ -184,12 +185,16 @@
   // Modules in the plan that directly need `code` (so "Machine Learning" is a prerequisite for "NLP", not for everything above it).
   const neededBy = (code, auto) => MODULES.filter(m => inPlan(m.code, auto) && m.requires.includes(code)).map(m => m.code);
 
+  // Two catalogue entries share a title (e.g. "Exploring Enterprise"); show the code only for those.
+  const DUP = new Set(MODULES.filter((m, i) => MODULES.some((o, j) => j !== i && o.name === m.name)).map(m => m.code));
+  const label = m => esc(m.name) + (DUP.has(m.code) ? ' <span class="fp-dup">' + esc(m.code) + "</span>" : "");
+
   function planRow(m, auto) {
     if (S.planned.has(m.code)) {
-      return '<li class="fp-plan-row is-mine' + (S.fresh === m.code ? " is-fresh" : "") + '"><div><strong>' + esc(m.name) + '</strong><span class="fp-why fp-why-mine">You chose this</span></div>' +
+      return '<li class="fp-plan-row is-mine' + (S.fresh === m.code ? " is-fresh" : "") + '"><span class="fp-plan-name">' + label(m) + "</span>" +
         '<button type="button" class="fp-x" data-fp-toggle="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + '" title="Remove">×</button></li>';
     }
-    return '<li class="fp-plan-row is-auto"><div><strong>' + esc(m.name) + '</strong><span class="fp-why">Added as prerequisite for ' + esc(joinNames(neededBy(m.code, auto))) + "</span></div></li>";
+    return '<li class="fp-plan-row is-auto"><span class="fp-plan-name">' + label(m) + '</span><span class="fp-why">for ' + esc(joinNames(neededBy(m.code, auto))) + "</span></li>";
   }
 
   function plan(auto) {
@@ -197,14 +202,17 @@
     const years = futureYears().map(y => {
       const mods = MODULES.filter(m => m.year === y && inPlan(m.code, auto))
         .sort((a, b) => Number(S.planned.has(b.code)) - Number(S.planned.has(a.code)) || a.code.localeCompare(b.code));
-      return '<div class="fp-plan-year"><h3>Year ' + y + "</h3>" +
-        (mods.length ? '<ul class="fp-plan-list">' + mods.map(m => planRow(m, auto)).join("") + "</ul>" : '<p class="fp-plan-empty">Nothing planned for Year ' + y + " yet.</p>") + "</div>";
+      const credits = MODULES.filter(m => m.year === y && (m.core || inPlan(m.code, auto))).reduce((t, m) => t + m.credits, 0);
+      const over = credits > YEAR_CREDITS;
+      return '<div class="fp-plan-year"><h3>Year ' + y + '<span class="fp-cr' + (over ? " is-over" : "") + '" title="Includes core modules">' + credits + " / " + YEAR_CREDITS + " credits" + (over ? " · too many" : "") + "</span></h3>" +
+        (mods.length ? '<ul class="fp-plan-list">' + mods.map(m => planRow(m, auto)).join("") + "</ul>" : '<p class="fp-plan-empty">Nothing planned yet.</p>') + "</div>";
     }).join("");
     return '<section class="fp-plan" aria-label="My plan"><div class="fp-plan-head"><h2>My plan</h2>' +
-      (any ? '<button type="button" class="text-link" data-fp-reset>Clear plan</button>' : "") + "</div>" +
+      (any ? '<span class="fp-key"><span class="fp-key-mine">You chose</span><span class="fp-key-auto">Added as prerequisite</span></span><button type="button" class="text-link" data-fp-reset>Clear</button>' : "") + "</div>" +
       (any ? '<div class="fp-plan-years">' + years + "</div>" : '<p class="fp-plan-start">Your plan is empty. Press <b>Plan</b> on a module below to add it.</p>') + "</section>";
   }
 
+  const SHOW = 8;
   function card(m, auto) {
     const mine = S.planned.has(m.code), isAuto = auto.has(m.code);
     const sub = isAuto ? "Added as prerequisite"
@@ -234,7 +242,8 @@
       '<div class="fp-browse-tools"><div class="fp-tabs" role="tablist">' +
       futureYears().map(y => '<button type="button" role="tab" aria-selected="' + (tab === y) + '" class="' + (tab === y ? "active" : "") + '" data-fp-tab="' + y + '">Year ' + y + "</button>").join("") +
       '</div><input class="search fp-search" type="search" data-fp-search aria-label="Search modules" placeholder="Search…" value="' + esc(S.q) + '"></div></div>' +
-      '<ul class="fp-list">' + (list.length ? list.map(m => card(m, auto)).join("") : '<li class="fp-none">No modules match.</li>') + "</ul>" +
+      '<ul class="fp-list">' + (list.length ? (S.all || q ? list : list.slice(0, SHOW)).map(m => card(m, auto)).join("") : '<li class="fp-none">No modules match.</li>') + "</ul>" +
+      (!q && list.length > SHOW ? '<button type="button" class="fp-more" data-fp-more>' + (S.all ? "Show fewer" : "Show all " + list.length + " Year " + tab + " modules") + "</button>" : "") +
       '</section><p class="fp-foot">Optional modules only. Prerequisite links are examples. <a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
       (S.toast ? '<div class="fp-toast" role="status"><span>' + S.toast + '</span><button type="button" class="fp-x" data-fp-toast-close aria-label="Dismiss">×</button></div>' : "") +
       "</div>";
@@ -277,7 +286,8 @@
     if (t.closest("[data-fp-toast-close]")) { S.toast = null; S.fresh = null; render(); return; }
     if (t.closest("[data-fp-reset]")) { if (confirm("Remove everything from your plan?")) { S.planned.clear(); S.toast = null; persist(); render(); } return; }
     const tab = t.closest("[data-fp-tab]");
-    if (tab) { S.tab = Number(tab.dataset.fpTab); S.q = ""; render(); return; }
+    if (tab) { S.tab = Number(tab.dataset.fpTab); S.q = ""; S.all = false; render(); return; }
+    if (t.closest("[data-fp-more]")) { S.all = !S.all; render(); return; }
     const tg = t.closest("[data-fp-toggle]");
     if (!tg) return;
     const c = tg.dataset.fpToggle, m = BY_CODE.get(c);
