@@ -578,3 +578,6 @@ html[data-theme="dark"] .future-planner .fp-acard .fp-btn.is-on{background:#cbb1
 @media(min-width:1100px){
  .future-planner .fp-layout .fp-plan{margin-top:145px;top:16px}
 }
+
+.fp-core-tag{display:inline-block;margin-left:5px;font-size:10px;font-weight:500;color:var(--muted)}
+.fp-pitem.is-core::before{background:var(--muted)}

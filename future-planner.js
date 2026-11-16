@@ -193,6 +193,7 @@
   const label = m => esc(m.name) + (DUP.has(m.code) ? ' <span class="fp-dup">' + esc(m.code) + "</span>" : "");
 
   function planRow(m, auto) {
+    if (m.core) return '<li class="fp-pitem is-core"><span class="fp-pitem-name">' + label(m) + ' <span class="fp-core-tag">Core</span></span><span class="fp-pitem-cr">' + m.credits + " cr</span></li>";
     if (S.planned.has(m.code)) {
       return '<li class="fp-pitem is-mine' + (S.fresh === m.code ? " is-fresh" : "") + '"><span class="fp-pitem-name">' + label(m) + "</span>" +
         '<span class="fp-pitem-cr">' + m.credits + " cr</span>" +
@@ -228,7 +229,7 @@
 
   // My plan shows only the year selected at the top of the page.
   function plan(auto, y) {
-    const mods = MODULES.filter(m => m.year === y && inPlan(m.code, auto))
+    const mods = MODULES.filter(m => m.year === y && (m.core || inPlan(m.code, auto)))
       .sort((a, b) => (a.semester ?? 9) - (b.semester ?? 9) || a.code.localeCompare(b.code));
     const credits = yearCredits(y, auto);
     const sems = [[1, "Semester 1"], [2, "Semester 2"], [0, "Full year"]].map(([sem, name]) => {
