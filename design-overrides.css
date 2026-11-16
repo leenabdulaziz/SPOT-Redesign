@@ -583,3 +583,17 @@ html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-col
  body.sidebar-collapsed .sidebar .quicklinks-grid a{justify-content:center}
  body.sidebar-collapsed .sidebar .quicklinks-grid small{display:none!important}
 }
+
+/* Theme-specific sidebar, continuous dark shell and neutral deadline accents. */
+html:not([data-theme="dark"]) .sidebar{background:#322148!important}
+html:not([data-theme="dark"]) .sidebar .nav-item.active{background:#4b3662!important;box-shadow:inset 3px 0 0 #bfa4dc!important}
+html:not([data-theme="dark"]) .sidebar .nav-item:hover{background:#4b3662!important}
+html[data-theme="dark"] .sidebar,html[data-theme="dark"] .topbar{background:#1b2029!important}
+html[data-theme="dark"] .topbar{border-bottom-color:transparent!important}
+html[data-theme="dark"] .sidebar .nav-item.active{background:#35323f!important;box-shadow:inset 3px 0 0 #b9b5c4!important}
+#content .overview-top-grid .overview-deadline-column .preview-deadline::before,
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .preview-deadline::before{background:#aeb7c3!important}
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column :is(.preview-date,.text-link){color:#d5dbe3!important}
+html[data-theme="dark"] #content .overview-top-grid .overview-deadline-column .days-pill{background:#343a44!important;color:#e0e5ec!important;border-color:#525a67!important}
+html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-column :is(.preview-date,.text-link){color:#555566!important}
+html:not([data-theme="dark"]) #content .overview-top-grid .overview-deadline-column .days-pill{background:#f0f0f4!important;color:#555566!important;border-color:#d9dae2!important}
