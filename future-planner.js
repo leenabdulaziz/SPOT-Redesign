@@ -263,8 +263,8 @@
     const missing = reqs.filter(x => !x.have).length;
     const needs = reqs.length
       ? '<details class="fp-req-details"><summary' + (missing ? ' class="is-missing"' : '') + '>Prerequisites (' + reqs.length + ')' + (missing ? ' · ' + missing + ' to add' : '') + '</summary><div class="fp-pq">' + reqs.map(x => x.have
-          ? '<span class="fp-pq-ok"><span class="fp-req-name">' + esc(x.rm.name) + '</span><small class="fp-req-status">✓ Already covered</small></span>'
-          : '<span class="fp-pq-warn"><span class="fp-req-name">' + esc(x.rm.name) + '</span><small class="fp-req-status">+ Will be added to your plan</small><span class="fp-pq-when">' + x.when + "</span></span>").join("") + "</div></details>"
+          ? '<span class="fp-pq-ok"><span class="fp-req-symbol is-covered" aria-label="Already covered">✓</span><span class="fp-req-name">' + esc(x.rm.name) + '</span></span>'
+          : '<span class="fp-pq-warn"><span class="fp-req-symbol is-unselected" aria-label="Not yet chosen">○</span><span class="fp-req-name">' + esc(x.rm.name) + "</span></span>").join("") + "</div></details>"
       : '<p class="fp-no-req">No prerequisites</p>';
     return '<li class="fp-acard' + (mine ? " is-mine" : "") + (isAuto ? " is-auto" : "") + '">' +
       '<span class="fp-acard-code">' + esc(m.code) + " · " + m.credits + " cr</span>" +
