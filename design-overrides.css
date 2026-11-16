@@ -455,3 +455,5 @@ html[data-theme="dark"] .dl-state.is-missed{color:#f0a782}
 .dl-course-title:hover{color:var(--purple-2)}
 .dl-course-code{font-size:10px;color:var(--muted);margin:2px 0 5px}
 .dl-assessment-name{font-family:inherit;font-size:12px;font-weight:400;line-height:1.45;color:var(--muted);overflow-wrap:anywhere}
+
+.dl-inline-code{font-family:inherit;font-size:12px;font-weight:400;color:var(--muted);white-space:nowrap;vertical-align:baseline}
