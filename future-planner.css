@@ -101,3 +101,9 @@ html[data-theme="dark"]{--fp-hl:#3a3122;--fp-hl-border:#d2b27f;--fp-hl-ink:#e6c9
   .fp-prereq-list li .fp-status,.fp-prereq-list li .text-link{grid-column:2}
   .fp-seg{flex-wrap:wrap;border-radius:12px}
 }
+
+/* Prerequisites auto-selected for planned modules */
+.fp-card.is-auto{background:var(--fp-hl);border-color:var(--fp-hl-border);box-shadow:inset 4px 0 0 var(--fp-hl-border)}
+.fp-for{display:block;margin:0 0 4px;color:var(--fp-hl-ink);font-size:11px;font-weight:650}
+.fp-chip.is-covered{background:var(--fp-ok-bg);border-color:var(--fp-ok)}
+.fp-chip-flag-ok{color:var(--fp-ok)}
