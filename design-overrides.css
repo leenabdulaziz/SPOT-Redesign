@@ -831,3 +831,6 @@ body .fp-toast .fp-toast-part+.fp-toast-part{margin-top:8px}
 body .fp-toast .fp-toast-prereqs{list-style:none!important;padding-left:0!important;margin-left:0!important}
 body .fp-toast .fp-toast-prereqs>li{position:relative;display:block!important;padding-left:15px!important}
 body .fp-toast .fp-toast-prereqs>li::before{content:"";position:absolute;left:0;top:.63em;width:4px;height:4px;border-radius:50%;background:currentColor}
+
+/* Respect the course-list disclosure after the semester selector redesign. */
+#content .overview-top-grid .spot-course-strip .semester-clusters.ov-semester-picker[hidden]{display:none!important}
