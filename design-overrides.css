@@ -877,3 +877,8 @@ html[data-theme="dark"] #content .ov-sem .ov-legend>span>b{background:#493b56;co
  #content .ov-module-grid>.ov-module-choice:nth-child(odd):not(:last-child)::after{display:block!important;content:""!important;right:-12px;top:calc(50% - 12px);height:24px;width:1px;background:var(--border);border:0;transform:none}
 }
 @media(max-width:480px){#content .ov-module-grid{grid-template-columns:1fr!important}#content .ov-module-grid>.ov-module-choice::after{display:none!important}}
+
+/* Match semester panel edges while preserving compact, consistently padded rows. */
+#content .ov-sems{align-items:stretch!important}
+#content .ov-sems .ov-sem{align-self:stretch!important}
+#content .ov-sems .ov-sem .ov-row{flex:0 0 auto!important;justify-content:flex-start!important}
