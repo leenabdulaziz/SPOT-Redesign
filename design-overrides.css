@@ -806,3 +806,17 @@ html[data-theme="dark"] #content .component-summary h2{color:var(--ink)!importan
 html[data-theme="dark"] #content .component-stat strong{color:var(--purple-2)!important}
 html[data-theme="dark"] #content .component-track,html[data-theme="dark"] #content .weighting-item .weight-track{background:#4c4359!important}
 html[data-theme="dark"] #content .component-track>span,html[data-theme="dark"] #content .weighting-item .weight-track>div{background:var(--purple-2)!important}
+
+/* Compact two-column course navigation without enclosing card boxes. */
+#content .ov-module-grid,
+#content .ov-module-grid:has(>.ov-module-choice:nth-child(3)):not(:has(>.ov-module-choice:nth-child(4))){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 18px!important}
+#content .ov-module-grid>.ov-module-choice,
+#content .ov-module-grid:has(>.ov-module-choice:nth-child(3)):not(:has(>.ov-module-choice:nth-child(4)))>.ov-module-choice{position:relative;width:100%!important;padding:11px 22px 11px 0!important;border:0!important;border-bottom:1px solid var(--border)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+#content .ov-module-choice::after{content:"";position:absolute;right:5px;top:calc(50% - 3px);width:6px;height:6px;border-right:1.5px solid var(--muted);border-top:1.5px solid var(--muted);transform:rotate(45deg)}
+#content .ov-module-choice:hover>span,#content .ov-module-choice.is-selected>span{color:var(--purple-2)}
+@media(max-width:480px){#content .ov-module-grid{grid-template-columns:1fr!important}}
+/* Keep mitigation alongside the title rather than floating above it. */
+#content .inline-course-panel .course-title-with-badge{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px 0 20px}
+#content .inline-course-panel .course-title-with-badge h3{margin:0!important;width:auto!important;max-width:calc(100% - 42px)!important}
+#content .inline-course-panel .course-title-with-badge .mitigation-wrap{display:inline-flex!important;position:static!important;align-items:center;flex:none;margin:0!important;transform:none!important}
+#content .inline-course-panel .course-title-with-badge .mitigation-badge{position:static!important;transform:none!important;margin:0!important}
