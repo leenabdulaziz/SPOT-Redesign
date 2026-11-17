@@ -759,3 +759,6 @@ body .fp-toast{max-width:min(480px,calc(100vw - 32px))!important;align-items:fle
 .fp-toast .fp-toast-prereqs li{display:list-item;line-height:1.5}
 .fp-toast .fp-toast-prereqs b{font-weight:600}
 
+
+/* Keep the module-mark treatment; use a cleaner numeral face. */
+#content .ov-final-mark strong{font-family:"Avenir Next",Avenir,"Segoe UI",sans-serif!important;font-weight:600!important}
