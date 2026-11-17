@@ -717,3 +717,20 @@ html[data-theme="dark"] .fp-sem-load-note.is-over{color:#edba89}
 /* Empty prerequisite states use the same symbol gutter and text baseline. */
 #content .future-planner .fp-desktop-req .fp-no-req{display:grid!important;grid-template-columns:18px minmax(0,1fr)!important;column-gap:7px!important;align-items:start!important;padding:0!important;margin:0!important;font-family:inherit!important;font-size:12px!important;font-weight:500!important;line-height:18px!important;text-align:left!important}
 #content .future-planner .fp-desktop-req .fp-no-req::before{content:"–";display:block;width:18px;height:18px;text-align:center;line-height:18px;color:var(--muted)}
+
+/* Compact semester disclosures keep the growing plan manageable. */
+#content .future-planner .fp-plan-v2 .fp-psem>summary{list-style:none;cursor:pointer}
+#content .future-planner .fp-plan-v2 .fp-psem>summary::-webkit-details-marker{display:none}
+#content .future-planner .fp-plan-v2 .fp-psem>summary h3{margin-bottom:0}
+#content .future-planner .fp-plan-v2 .fp-psem>summary h3::after{content:"";width:6px;height:6px;flex:none;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:0 2px 3px 6px}
+#content .future-planner .fp-plan-v2 .fp-psem[open]>summary h3::after{transform:rotate(225deg);margin-top:5px}
+#content .future-planner .fp-plan-v2 .fp-psem[open] .fp-plist{margin-top:12px}
+#content .future-planner .fp-plan-v2 .fp-sem-load-note{font-size:12px!important;line-height:1.5!important;margin:9px 2px 0!important;font-weight:500}
+#content .future-planner .fp-plan-v2 .fp-pitem{grid-template-columns:minmax(0,1fr) 54px 36px}
+#content .future-planner .fp-plan-v2 .fp-pitem>:is(.fp-core-tag,.fp-pre-tag){grid-column:2;justify-self:start;align-self:start;display:inline-block;margin:0!important;padding:1px 6px!important;border:1px solid #dfcda5;border-radius:5px!important;background:#f7f0df;color:#79602d;font-size:9px!important;font-weight:600!important;line-height:16px!important;white-space:nowrap}
+html[data-theme="dark"] #content .future-planner .fp-plan-v2 .fp-pitem>:is(.fp-core-tag,.fp-pre-tag){background:#3c3528;border-color:#6b5b3c;color:#dec797}
+body .fp-toast{max-width:min(480px,calc(100vw - 32px))!important;align-items:flex-start!important}
+.fp-toast>span{display:grid;gap:8px;min-width:0}
+.fp-toast-part{display:block;line-height:1.5}
+.fp-toast-part+.fp-toast-part{border-top:1px solid rgba(255,255,255,.15);padding-top:8px}
+.fp-toast-part.is-auto{font-size:12px;color:#d8c9e2}

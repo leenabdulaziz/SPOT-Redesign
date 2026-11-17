@@ -199,7 +199,7 @@
         '<span class="fp-pitem-cr">' + m.credits + " cr</span>" +
         '<button type="button" class="fp-pitem-x" data-fp-toggle="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + '" title="Remove">×</button></li>';
     }
-    return '<li class="fp-pitem is-auto"><span class="fp-pitem-name">' + label(m) + ' <span class="fp-pre-tag">Pre-req</span><small class="fp-pre-for">for ' + esc(joinNames(neededBy(m.code, auto))) + "</small></span>" +
+    return '<li class="fp-pitem is-auto"><span class="fp-pitem-name">' + label(m) + '<small class="fp-pre-for">for ' + esc(joinNames(neededBy(m.code, auto))) + '</small></span><span class="fp-pre-tag">Pre-req</span>' +
       '<span class="fp-pitem-cr">' + m.credits + " cr</span>" +
       '<button type="button" class="fp-pitem-x" data-fp-remove="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + ' and the modules that need it" title="Remove (also removes modules that need it)">×</button></li>';
   }
@@ -242,8 +242,7 @@
       const totalLabel = sem ? load + " / 60 cr" : cr + " credits";
       const loadHint = sem ? ' title="Estimated semester load, including half of year-long credits"' : "";
       const warning = sem && load >= 60 ? '<p class="fp-sem-load-note' + (load > 60 ? ' is-over' : '') + '">' + (load > 60 ? 'Above usual credit target · review choices' : 'Usual credit target reached') + '</p>' : "";
-      return '<div class="fp-psem"><h3>' + CAL_ICON + "<span>" + name + "</span><small" + loadHint + ">" + totalLabel + "</small></h3>" +
-        warning + '<ul class="fp-plist">' + inSem.map(m => planRow(m, auto)).join("") + "</ul></div>";
+      return '<details class="fp-psem"' + (sem === 1 ? ' open' : '') + '><summary><h3>' + CAL_ICON + "<span>" + name + "</span><small" + loadHint + ">" + totalLabel + "</small></h3>" + warning + "</summary>" + '<ul class="fp-plist">' + inSem.map(m => planRow(m, auto)).join("") + "</ul></details>";
     }).join("");
     return '<section class="fp-plan fp-plan-v2" aria-label="My Year ' + y + ' plan">' +
       '<div class="fp-pv2-head"><div><h2>My Year ' + y + " plan</h2>" + coreNote(y) + "</div>" + creditRing(credits, y) + "</div>" +
@@ -385,10 +384,9 @@
       // Wiggle every year that gained credits and is over the limit.
       const over = futureYears().filter(y => yearCredits(y, after) > YEAR_CREDITS && yearCredits(y, after) > credBefore.get(y));
       S.wiggle = new Set(over);
-      showToast("<b>" + esc(m.name) + "</b> added to Year " + m.year + "." +
-        (extra.length ? " Its prerequisite" + (extra.length > 1 ? "s " : " ") + esc(joinNames(extra)) + (extra.length > 1 ? " were" : " was") + " added" +
-          ([...new Set(extra.map(x => BY_CODE.get(x).year))].filter(y => y !== m.year).length ? " to Year " + [...new Set(extra.map(x => BY_CODE.get(x).year))].join(" and ") : " too") + "." : "") +
-        over.map(y => " <b>⚠ Year " + y + (credBefore.get(y) > YEAR_CREDITS ? " is still" : " is now") + " over " + YEAR_CREDITS + " credits.</b>").join(""), c);
+      showToast('<span class="fp-toast-part"><b>' + esc(m.name) + '</b> added to Year ' + m.year + '.</span>' +
+        (extra.length ? '<span class="fp-toast-part is-auto">Prerequisite' + (extra.length > 1 ? 's' : '') + ' added automatically: <b>' + esc(joinNames(extra)) + '</b> · Year ' + [...new Set(extra.map(x => BY_CODE.get(x).year))].join(' and ') + '.</span>' : '') +
+        over.map(y => '<span class="fp-toast-part">Year ' + y + ' is over ' + YEAR_CREDITS + ' credits.</span>').join(''), c);
     }
     persist(); render(); S.wiggle = new Set();
     document.querySelector('.fp-agrid [data-fp-toggle="' + c + '"]')?.focus({ preventScroll: true });
