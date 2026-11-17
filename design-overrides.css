@@ -785,3 +785,10 @@ html[data-theme="dark"] #content .inline-course-panel .inline-close{background:#
 html[data-theme="dark"] #content .inline-course-panel .assessment-grade-ring::before{background:var(--paper)!important}
 html[data-theme="dark"] #content .inline-course-panel .git-tag{background:#393044!important;color:#dfc8f2!important;border-color:#655175!important}
 html[data-theme="dark"] #content .inline-course-panel .course-fact+.course-fact{border-left-color:var(--border)!important}
+
+/* Content-sized module choices fill each row without an empty grid slot. */
+#content .ov-module-grid{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+#content .ov-module-grid .ov-module-choice{flex:1 1 160px!important;min-width:0!important;padding:8px 10px!important}
+#content .ov-semester-nav{flex-wrap:wrap;gap:6px 18px}
+#content .ov-semester-nav button:focus:not(:focus-visible){outline:none!important}
+@media(max-width:480px){#content .ov-module-grid .ov-module-choice{flex-basis:100%!important}#content .ov-semester-nav{gap:6px 12px}}
