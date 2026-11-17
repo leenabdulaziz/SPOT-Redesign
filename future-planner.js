@@ -199,7 +199,7 @@
         '<span class="fp-pitem-cr">' + m.credits + " cr</span>" +
         '<button type="button" class="fp-pitem-x" data-fp-toggle="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + '" title="Remove">×</button></li>';
     }
-    return '<li class="fp-pitem is-auto"><span class="fp-pitem-name">' + label(m) + '<small class="fp-pre-for">for ' + esc(joinNames(neededBy(m.code, auto))) + '</small></span><span class="fp-pre-tag">Pre-req</span>' +
+    return '<li class="fp-pitem is-auto"><div class="fp-pitem-name">' + label(m) + '<div class="fp-pre-for"><span>Required for:</span><ul class="fp-required-list">' + neededBy(m.code, auto).map(code => '<li>' + esc(BY_CODE.get(code).name) + '</li>').join('') + '</ul></div></div><span class="fp-pre-tag">Pre-req</span>' +
       '<span class="fp-pitem-cr">' + m.credits + " cr</span>" +
       '<button type="button" class="fp-pitem-x" data-fp-remove="' + esc(m.code) + '" aria-label="Remove ' + esc(m.name) + ' and the modules that need it" title="Remove (also removes modules that need it)">×</button></li>';
   }
