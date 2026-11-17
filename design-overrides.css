@@ -886,3 +886,8 @@ html[data-theme="dark"] #content .ov-sem .ov-legend>span>b{background:#493b56;co
 /* Assessment weights are important labels, distinct from the marks beneath. */
 #content .ov-sem .ov-legend .ov-weight-label{color:var(--ink);font-weight:600;line-height:1.5}
 #content .ov-sem .ov-legend .ov-weight-label strong{font-size:inherit;font-weight:700;color:var(--purple-2);margin-left:3px}
+
+/* Grade targets use dark surfaces rather than bright white tiles. */
+html[data-theme="dark"] #content .progress-target-panel .planner-goal{background:#303540!important;color:#d8dce5!important;border-color:#505866!important;box-shadow:none!important}
+html[data-theme="dark"] #content .progress-target-panel .planner-goal:hover{background:#3b3e4c!important;border-color:#9c84b5!important}
+html[data-theme="dark"] #content .progress-target-panel .planner-goal.selected{background:#59416f!important;color:#f3ebfa!important;border-color:#af8dce!important}
