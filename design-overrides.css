@@ -977,3 +977,6 @@ html[data-theme="dark"] #content .ov-profile-disclosure .ov-profile-activity{bac
   #content .overview-top-grid .spot-course-strip .overview-course-header{gap:14px!important}
   #content .overview-top-grid .spot-course-strip .overview-course-header .ov-semester-nav{gap:16px!important}
 }
+
+/* The tab row already supplies the divider; do not repeat it above the course links. */
+#content .overview-top-grid .spot-course-strip .semester-clusters.ov-semester-picker{border-top:0!important}
