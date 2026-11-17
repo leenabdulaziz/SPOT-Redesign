@@ -848,3 +848,14 @@ html[data-theme="dark"] #content .ov-sem .ov-legend>span>b{background:#493b56;co
 #content .ov-module-grid{position:relative}
 #content .ov-module-grid::before{content:"";position:absolute;left:50%;top:9px;bottom:9px;width:1px;background:var(--border);pointer-events:none}
 @media(max-width:480px){#content .ov-module-grid::before{display:none}}
+
+/* Modest two-line component labels and a vertically centred module total. */
+#content .ov-sem .ov-row{position:relative}
+#content .ov-sem .ov-row:has(.ov-final-mark){padding-right:112px}
+#content .ov-sem .ov-row-top .ov-final-mark{position:absolute;right:18px;top:50%;transform:translateY(-50%);margin:0;align-items:center;text-align:center;min-width:76px;padding-left:14px}
+#content .ov-sem .ov-legend{margin-top:7px;gap:16px}
+#content .ov-sem .ov-legend>.ov-mark-component{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#content .ov-sem .ov-legend>.ov-mark-component+.ov-mark-component{align-items:flex-end;text-align:right}
+#content .ov-sem .ov-legend>.ov-mark-component>b{font-size:inherit!important;margin-left:0;align-self:flex-start}
+#content .ov-sem .ov-legend>.ov-mark-component+.ov-mark-component>b{align-self:flex-end}
+@media(max-width:480px){#content .ov-sem .ov-row:has(.ov-final-mark){padding-right:100px}#content .ov-sem .ov-row-top .ov-final-mark{right:12px;min-width:70px;padding-left:10px}}
