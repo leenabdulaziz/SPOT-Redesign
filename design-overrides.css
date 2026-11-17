@@ -753,3 +753,8 @@ body .fp-toast{max-width:min(480px,calc(100vw - 32px))!important;align-items:fle
 #content .ov-final-mark small{font-family:"Manrope",sans-serif;font-size:10px;font-weight:500;line-height:1.4;color:var(--muted)}
 #content .ov-final-mark strong{font-family:"Manrope",sans-serif;font-size:25px;font-weight:650;line-height:1.2;color:var(--purple-2);font-variant-numeric:tabular-nums}
 @media(max-width:480px){#content .ov-row-top .ov-final-mark{min-width:65px;padding-left:10px;margin-left:3px}#content .ov-final-mark strong{font-size:22px}}
+
+.fp-toast>.fp-toast-content{display:grid;gap:8px;min-width:0}
+.fp-toast .fp-toast-prereqs{display:grid;gap:5px;margin:7px 0 0;padding-left:18px;list-style:disc}
+.fp-toast .fp-toast-prereqs li{display:list-item;line-height:1.5}
+.fp-toast .fp-toast-prereqs b{font-weight:600}

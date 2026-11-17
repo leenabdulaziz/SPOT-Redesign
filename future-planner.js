@@ -315,7 +315,7 @@
       '</div>' +
       '<div class="fp-status-key" aria-label="Prerequisite status key"><span><b class="is-covered">✓</b> Taken / current</span><span><b class="is-planned">◷</b> Planned</span><span><b>○</b> Unselected</span></div>' + semesterColumns(list, auto, q) +
       '</section>' + plan(auto, tab) + '</div><p class="fp-foot"><a href="' + SOURCE + '" target="_blank" rel="noopener noreferrer">Course page ↗</a></p>' +
-      (S.toast ? '<div class="fp-toast" role="status"><span>' + S.toast + '</span><button type="button" class="fp-x" data-fp-toast-close aria-label="Dismiss">×</button></div>' : "") +
+      (S.toast ? '<div class="fp-toast" role="status"><div class="fp-toast-content">' + S.toast + '</div><button type="button" class="fp-x" data-fp-toast-close aria-label="Dismiss">×</button></div>' : "") +
       "</div>";
     const crumb = document.getElementById("breadcrumb-current");
     if (crumb) crumb.textContent = "Course planner";
@@ -385,7 +385,7 @@
       const over = futureYears().filter(y => yearCredits(y, after) > YEAR_CREDITS && yearCredits(y, after) > credBefore.get(y));
       S.wiggle = new Set(over);
       showToast('<span class="fp-toast-part"><b>' + esc(m.name) + '</b> added to Year ' + m.year + '.</span>' +
-        (extra.length ? '<span class="fp-toast-part is-auto">Prerequisite' + (extra.length > 1 ? 's' : '') + ' added automatically: <b>' + esc(joinNames(extra)) + '</b> · Year ' + [...new Set(extra.map(x => BY_CODE.get(x).year))].join(' and ') + '.</span>' : '') +
+        (extra.length ? '<div class="fp-toast-part is-auto"><span>Prerequisites added automatically:</span><ul class="fp-toast-prereqs">' + extra.map(code => '<li><b>' + esc(BY_CODE.get(code).name) + '</b><span> · Year ' + BY_CODE.get(code).year + '</span></li>').join('') + '</ul></div>' : '') +
         over.map(y => '<span class="fp-toast-part">Year ' + y + ' is over ' + YEAR_CREDITS + ' credits.</span>').join(''), c);
     }
     persist(); render(); S.wiggle = new Set();
