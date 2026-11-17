@@ -826,3 +826,8 @@ body .fp-toast>.fp-toast-content{display:block!important}
 body .fp-toast .fp-toast-content>b{display:inline!important}
 body .fp-toast{width:max-content!important;max-width:min(600px,calc(100vw - 32px))!important}
 body .fp-toast .fp-toast-part+.fp-toast-part{margin-top:8px}
+
+/* Notification bullets begin at the same left edge as their section label. */
+body .fp-toast .fp-toast-prereqs{list-style:none!important;padding-left:0!important;margin-left:0!important}
+body .fp-toast .fp-toast-prereqs>li{position:relative;display:block!important;padding-left:15px!important}
+body .fp-toast .fp-toast-prereqs>li::before{content:"";position:absolute;left:0;top:.63em;width:4px;height:4px;border-radius:50%;background:currentColor}
