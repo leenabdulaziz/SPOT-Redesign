@@ -820,3 +820,9 @@ html[data-theme="dark"] #content .component-track>span,html[data-theme="dark"] #
 #content .inline-course-panel .course-title-with-badge h3{margin:0!important;width:auto!important;max-width:calc(100% - 42px)!important}
 #content .inline-course-panel .course-title-with-badge .mitigation-wrap{display:inline-flex!important;position:static!important;align-items:center;flex:none;margin:0!important;transform:none!important}
 #content .inline-course-panel .course-title-with-badge .mitigation-badge{position:static!important;transform:none!important;margin:0!important}
+
+/* Plain confirmations stay inline; explicit multi-action parts keep their structure. */
+body .fp-toast>.fp-toast-content{display:block!important}
+body .fp-toast .fp-toast-content>b{display:inline!important}
+body .fp-toast{width:max-content!important;max-width:min(600px,calc(100vw - 32px))!important}
+body .fp-toast .fp-toast-part+.fp-toast-part{margin-top:8px}
