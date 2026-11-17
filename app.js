@@ -4,7 +4,7 @@ const data=window.SPOT_DEMO;
 const root=document.getElementById("content");
 const nav=document.getElementById("nav");
 const breadcrumb=document.getElementById("breadcrumb-current");
-const state={view:"overview",semester:"All",search:"",courseId:null,year:2026,deadlineMode:"list",showFormative:true,deadlinePeriod:"upcoming",deadlineSearch:"",deadlineCourse:"",calendarMonth:null,calendarFont:"avenir",overviewSemester:"Semester 1",overviewCoursesOpen:window.matchMedia("(min-width: 768px)").matches,overviewDeadlinesOpen:false};
+const state={view:"overview",semester:"All",search:"",courseId:null,year:2026,deadlineMode:"list",showFormative:true,deadlinePeriod:"upcoming",deadlineSearch:"",deadlineCourse:"",calendarMonth:null,calendarFont:"avenir",overviewSemester:"Semester 1",overviewCoursesOpen:true,overviewDeadlinesOpen:false};
 document.addEventListener("click",e=>{const tab=e.target.closest("[data-overview-semester]");if(!tab)return;state.overviewSemester=tab.dataset.overviewSemester;overview();document.querySelector('[data-overview-semester="'+state.overviewSemester+'"]')?.focus({preventScroll:true});});
 const labels={overview:"Overview",courses:"My courses",deadlines:"Deadlines",grades:"Grades & progress"};
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
