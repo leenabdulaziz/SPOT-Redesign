@@ -834,3 +834,7 @@ body .fp-toast .fp-toast-prereqs>li::before{content:"";position:absolute;left:0;
 
 /* Respect the course-list disclosure after the semester selector redesign. */
 #content .overview-top-grid .spot-course-strip .semester-clusters.ov-semester-picker[hidden]{display:none!important}
+
+/* Course choices are separated by spacing; retain the semester tab baseline. */
+#content .ov-module-grid>.ov-module-choice,
+#content .ov-module-grid:has(>.ov-module-choice:nth-child(3)):not(:has(>.ov-module-choice:nth-child(4)))>.ov-module-choice{border-bottom:0!important}
