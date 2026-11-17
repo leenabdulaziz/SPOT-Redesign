@@ -842,3 +842,9 @@ body .fp-toast .fp-toast-prereqs>li::before{content:"";position:absolute;left:0;
 /* Highlight component scores through contrast rather than larger typography. */
 #content .ov-sem .ov-legend>span>b{display:inline-block;padding:1px 6px;margin-left:3px;border-radius:4px;background:#eee5f6;color:#503568;font-weight:650;line-height:1.4;white-space:nowrap;vertical-align:baseline}
 html[data-theme="dark"] #content .ov-sem .ov-legend>span>b{background:#493b56;color:#f5edfc}
+
+/* A quiet column divider replaces repeated course-navigation chevrons. */
+#content .ov-module-choice::after{display:none!important;content:none!important}
+#content .ov-module-grid{position:relative}
+#content .ov-module-grid::before{content:"";position:absolute;left:50%;top:9px;bottom:9px;width:1px;background:var(--border);pointer-events:none}
+@media(max-width:480px){#content .ov-module-grid::before{display:none}}
