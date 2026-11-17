@@ -713,3 +713,7 @@ html[data-theme="dark"] .fp-sem-load-note.is-over{color:#edba89}
 
 /* Align the sidebar toggle with the topbar breadcrumb without shifting the logo. */
 @media(min-width:1000px){body .sidebar .sidebar-collapse{position:relative;top:-6px}}
+
+/* Empty prerequisite states use the same symbol gutter and text baseline. */
+#content .future-planner .fp-desktop-req .fp-no-req{display:grid!important;grid-template-columns:18px minmax(0,1fr)!important;column-gap:7px!important;align-items:start!important;padding:0!important;margin:0!important;font-family:inherit!important;font-size:12px!important;font-weight:500!important;line-height:18px!important;text-align:left!important}
+#content .future-planner .fp-desktop-req .fp-no-req::before{content:"–";display:block;width:18px;height:18px;text-align:center;line-height:18px;color:var(--muted)}
