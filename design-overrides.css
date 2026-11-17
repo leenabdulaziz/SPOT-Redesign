@@ -891,3 +891,20 @@ html[data-theme="dark"] #content .ov-sem .ov-legend>span>b{background:#493b56;co
 html[data-theme="dark"] #content .progress-target-panel .planner-goal{background:#303540!important;color:#d8dce5!important;border-color:#505866!important;box-shadow:none!important}
 html[data-theme="dark"] #content .progress-target-panel .planner-goal:hover{background:#3b3e4c!important;border-color:#9c84b5!important}
 html[data-theme="dark"] #content .progress-target-panel .planner-goal.selected{background:#59416f!important;color:#f3ebfa!important;border-color:#af8dce!important}
+
+/* Equal semester panels distribute their own rows rather than leaving a blank footer. */
+#content .ov-sems .ov-sem .ov-row{flex:1 0 auto!important;justify-content:center!important}
+/* Four courses form two pairs; two year-long courses share the full width. */
+#content .ov-module-grid:has(>.ov-module-choice:nth-child(4)):not(:has(>.ov-module-choice:nth-child(5))),
+#content .ov-module-grid:has(>.ov-module-choice:nth-child(2)):not(:has(>.ov-module-choice:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#content .ov-module-grid:has(>.ov-module-choice:nth-child(4)):not(:has(>.ov-module-choice:nth-child(5)))>.ov-module-choice::after,
+#content .ov-module-grid:has(>.ov-module-choice:nth-child(2)):not(:has(>.ov-module-choice:nth-child(3)))>.ov-module-choice::after{display:none!important}
+#content .ov-module-grid:has(>.ov-module-choice:nth-child(4)):not(:has(>.ov-module-choice:nth-child(5)))>.ov-module-choice:nth-child(odd)::after,
+#content .ov-module-grid:has(>.ov-module-choice:nth-child(2)):not(:has(>.ov-module-choice:nth-child(3)))>.ov-module-choice:first-child::after{display:block!important;content:""!important;position:absolute;right:-12px;top:calc(50% - 12px);height:24px;width:1px;background:var(--border);border:0;transform:none}
+#content .ov-module-grid:has(>.ov-module-choice:nth-child(2)):not(:has(>.ov-module-choice:nth-child(3)))>.ov-module-choice{align-items:center!important;text-align:center!important}
+@media(max-width:480px){
+ #content .ov-module-grid,
+ #content .ov-module-grid:has(>.ov-module-choice:nth-child(4)):not(:has(>.ov-module-choice:nth-child(5))),
+ #content .ov-module-grid:has(>.ov-module-choice:nth-child(2)):not(:has(>.ov-module-choice:nth-child(3))){grid-template-columns:1fr!important}
+ #content .ov-module-grid>.ov-module-choice::after{display:none!important}
+}
