@@ -882,3 +882,7 @@ html[data-theme="dark"] #content .ov-sem .ov-legend>span>b{background:#493b56;co
 #content .ov-sems{align-items:stretch!important}
 #content .ov-sems .ov-sem{align-self:stretch!important}
 #content .ov-sems .ov-sem .ov-row{flex:0 0 auto!important;justify-content:flex-start!important}
+
+/* Assessment weights are important labels, distinct from the marks beneath. */
+#content .ov-sem .ov-legend .ov-weight-label{color:var(--ink);font-weight:600;line-height:1.5}
+#content .ov-sem .ov-legend .ov-weight-label strong{font-size:inherit;font-weight:700;color:var(--purple-2);margin-left:3px}
