@@ -242,7 +242,7 @@
       const totalLabel = sem ? load + " / 60 cr" : cr + " credits";
       const loadHint = sem ? ' title="Estimated semester load, including half of year-long credits"' : "";
       const warning = sem && load >= 60 ? '<p class="fp-sem-load-note' + (load > 60 ? ' is-over' : '') + '">' + (load > 60 ? 'Above usual credit target · review choices' : 'Usual credit target reached') + '</p>' : "";
-      return '<details class="fp-psem"' + (sem === 1 ? ' open' : '') + '><summary><h3>' + CAL_ICON + "<span>" + name + "</span><small" + loadHint + ">" + totalLabel + "</small></h3>" + warning + "</summary>" + '<ul class="fp-plist">' + inSem.map(m => planRow(m, auto)).join("") + "</ul></details>";
+      return '<details class="fp-psem" open><summary><h3>' + CAL_ICON + "<span>" + name + "</span><small" + loadHint + ">" + totalLabel + "</small></h3>" + warning + "</summary>" + '<ul class="fp-plist">' + inSem.map(m => planRow(m, auto)).join("") + "</ul></details>";
     }).join("");
     return '<section class="fp-plan fp-plan-v2" aria-label="My Year ' + y + ' plan">' +
       '<div class="fp-pv2-head"><div><h2>My Year ' + y + " plan</h2>" + coreNote(y) + "</div>" + creditRing(credits, y) + "</div>" +

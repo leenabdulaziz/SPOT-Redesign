@@ -734,3 +734,10 @@ body .fp-toast{max-width:min(480px,calc(100vw - 32px))!important;align-items:fle
 .fp-toast-part{display:block;line-height:1.5}
 .fp-toast-part+.fp-toast-part{border-top:1px solid rgba(255,255,255,.15);padding-top:8px}
 .fp-toast-part.is-auto{font-size:12px;color:#d8c9e2}
+
+/* Let the entire plan participate in page scrolling; never clip lower modules. */
+#content .future-planner .fp-layout .fp-plan.fp-plan-v2{position:static!important;top:auto!important;height:auto!important;max-height:none!important;overflow:visible!important}
+#content .future-planner .fp-plan-v2 .fp-pv2-head{border-radius:15px 15px 0 0}
+#content .future-planner .fp-plan-v2 .fp-psem>summary{border-radius:7px}
+#content .future-planner .fp-plan-v2 .fp-psem>summary:focus:not(:focus-visible){outline:none!important}
+#content .future-planner .fp-plan-v2 .fp-psem>summary:focus-visible{outline:2px solid var(--purple-2);outline-offset:3px}
