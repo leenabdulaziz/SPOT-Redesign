@@ -747,3 +747,9 @@ body .fp-toast{max-width:min(480px,calc(100vw - 32px))!important;align-items:fle
 #content .future-planner .fp-plan-v2 .fp-required-list{display:grid;gap:3px;list-style:disc;margin:4px 0 0;padding-left:15px;color:var(--muted)}
 #content .future-planner .fp-plan-v2 .fp-required-list>li{display:list-item;padding:0;border:0;font-size:11px;font-weight:400;line-height:1.5}
 #content .future-planner .fp-plan-v2 .fp-required-list>li::marker{color:var(--muted)}
+
+/* A separated, labelled final mark is easier to find than a small pill. */
+#content .ov-row-top .ov-final-mark{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;flex:none;min-width:74px;border-left:1px solid var(--border);padding-left:14px;margin-left:8px;gap:2px}
+#content .ov-final-mark small{font-family:"Manrope",sans-serif;font-size:10px;font-weight:500;line-height:1.4;color:var(--muted)}
+#content .ov-final-mark strong{font-family:"Manrope",sans-serif;font-size:25px;font-weight:650;line-height:1.2;color:var(--purple-2);font-variant-numeric:tabular-nums}
+@media(max-width:480px){#content .ov-row-top .ov-final-mark{min-width:65px;padding-left:10px;margin-left:3px}#content .ov-final-mark strong{font-size:22px}}
