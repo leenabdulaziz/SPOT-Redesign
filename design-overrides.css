@@ -798,3 +798,11 @@ html[data-theme="dark"] #content .inline-course-panel .course-fact+.course-fact{
  #content .ov-module-grid:has(>.ov-module-choice:nth-child(3)):not(:has(>.ov-module-choice:nth-child(4))){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
  #content .ov-module-grid:has(>.ov-module-choice:nth-child(3)):not(:has(>.ov-module-choice:nth-child(4)))>.ov-module-choice{width:100%!important;min-width:0!important;padding:9px 10px!important}
 }
+
+/* Assessment breakdown follows the same dark charcoal surfaces as course details. */
+html[data-theme="dark"] #content :is(.component-summary,.component-stat,.weighting-item){background:var(--paper)!important;border-color:var(--border)!important;color:var(--ink)!important}
+html[data-theme="dark"] #content .component-summary :is(h2,p),html[data-theme="dark"] #content .component-stat :is(span,small){color:var(--muted)!important}
+html[data-theme="dark"] #content .component-summary h2{color:var(--ink)!important}
+html[data-theme="dark"] #content .component-stat strong{color:var(--purple-2)!important}
+html[data-theme="dark"] #content .component-track,html[data-theme="dark"] #content .weighting-item .weight-track{background:#4c4359!important}
+html[data-theme="dark"] #content .component-track>span,html[data-theme="dark"] #content .weighting-item .weight-track>div{background:var(--purple-2)!important}
