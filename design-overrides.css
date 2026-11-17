@@ -812,7 +812,6 @@ html[data-theme="dark"] #content .component-track>span,html[data-theme="dark"] #
 #content .ov-module-grid:has(>.ov-module-choice:nth-child(3)):not(:has(>.ov-module-choice:nth-child(4))){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 18px!important}
 #content .ov-module-grid>.ov-module-choice,
 #content .ov-module-grid:has(>.ov-module-choice:nth-child(3)):not(:has(>.ov-module-choice:nth-child(4)))>.ov-module-choice{position:relative;width:100%!important;padding:11px 22px 11px 0!important;border:0!important;border-bottom:1px solid var(--border)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
-#content .ov-module-choice::after{content:"";position:absolute;right:5px;top:calc(50% - 3px);width:6px;height:6px;border-right:1.5px solid var(--muted);border-top:1.5px solid var(--muted);transform:rotate(45deg)}
 #content .ov-module-choice:hover>span,#content .ov-module-choice.is-selected>span{color:var(--purple-2)}
 @media(max-width:480px){#content .ov-module-grid{grid-template-columns:1fr!important}}
 /* Keep mitigation alongside the title rather than floating above it. */
@@ -842,9 +841,6 @@ body .fp-toast .fp-toast-prereqs>li::before{content:"";position:absolute;left:0;
 /* Highlight component scores through contrast rather than larger typography. */
 #content .ov-sem .ov-legend>span>b{display:inline-block;padding:1px 6px;margin-left:3px;border-radius:4px;background:#eee5f6;color:#503568;font-weight:650;line-height:1.4;white-space:nowrap;vertical-align:baseline}
 html[data-theme="dark"] #content .ov-sem .ov-legend>span>b{background:#493b56;color:#f5edfc}
-
-/* A quiet column divider replaces repeated course-navigation chevrons. */
-#content .ov-module-choice::after{display:none!important;content:none!important}
 #content .ov-module-grid{position:relative}
 #content .ov-module-grid::before{content:"";position:absolute;left:50%;top:9px;bottom:9px;width:1px;background:var(--border);pointer-events:none}
 @media(max-width:480px){#content .ov-module-grid::before{display:none}}
@@ -870,13 +866,10 @@ html[data-theme="dark"] #content .ov-sem .ov-legend>span>b{background:#493b56;co
 #content .ov-module-grid:has(>.ov-module-choice:nth-child(3)):not(:has(>.ov-module-choice:nth-child(4))){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px 24px!important}
 #content .ov-module-grid>.ov-module-choice,
 #content .ov-module-grid:has(>.ov-module-choice:nth-child(3)):not(:has(>.ov-module-choice:nth-child(4)))>.ov-module-choice{position:relative;padding:8px 0!important;justify-content:center!important}
-#content .ov-module-grid>.ov-module-choice:not(:nth-child(3n)):not(:last-child)::after{content:""!important;display:block!important;position:absolute;right:-12px;top:calc(50% - 12px);height:24px;width:1px;background:var(--border);border:0;transform:none}
 @media(max-width:760px){
  #content .ov-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #content .ov-module-grid>.ov-module-choice::after{display:none!important}
- #content .ov-module-grid>.ov-module-choice:nth-child(odd):not(:last-child)::after{display:block!important;content:""!important;right:-12px;top:calc(50% - 12px);height:24px;width:1px;background:var(--border);border:0;transform:none}
 }
-@media(max-width:480px){#content .ov-module-grid{grid-template-columns:1fr!important}#content .ov-module-grid>.ov-module-choice::after{display:none!important}}
+@media(max-width:480px){#content .ov-module-grid{grid-template-columns:1fr!important}}
 
 /* Match semester panel edges while preserving compact, consistently padded rows. */
 #content .ov-sems{align-items:stretch!important}
@@ -897,16 +890,11 @@ html[data-theme="dark"] #content .progress-target-panel .planner-goal.selected{b
 /* Four courses form two pairs; two year-long courses share the full width. */
 #content .ov-module-grid:has(>.ov-module-choice:nth-child(4)):not(:has(>.ov-module-choice:nth-child(5))),
 #content .ov-module-grid:has(>.ov-module-choice:nth-child(2)):not(:has(>.ov-module-choice:nth-child(3))){grid-template-columns:repeat(2,minmax(0,1fr))!important}
-#content .ov-module-grid:has(>.ov-module-choice:nth-child(4)):not(:has(>.ov-module-choice:nth-child(5)))>.ov-module-choice::after,
-#content .ov-module-grid:has(>.ov-module-choice:nth-child(2)):not(:has(>.ov-module-choice:nth-child(3)))>.ov-module-choice::after{display:none!important}
-#content .ov-module-grid:has(>.ov-module-choice:nth-child(4)):not(:has(>.ov-module-choice:nth-child(5)))>.ov-module-choice:nth-child(odd)::after,
-#content .ov-module-grid:has(>.ov-module-choice:nth-child(2)):not(:has(>.ov-module-choice:nth-child(3)))>.ov-module-choice:first-child::after{display:block!important;content:""!important;position:absolute;right:-12px;top:calc(50% - 12px);height:24px;width:1px;background:var(--border);border:0;transform:none}
 #content .ov-module-grid:has(>.ov-module-choice:nth-child(2)):not(:has(>.ov-module-choice:nth-child(3)))>.ov-module-choice{align-items:center!important;text-align:center!important}
 @media(max-width:480px){
  #content .ov-module-grid,
  #content .ov-module-grid:has(>.ov-module-choice:nth-child(4)):not(:has(>.ov-module-choice:nth-child(5))),
  #content .ov-module-grid:has(>.ov-module-choice:nth-child(2)):not(:has(>.ov-module-choice:nth-child(3))){grid-template-columns:1fr!important}
- #content .ov-module-grid>.ov-module-choice::after{display:none!important}
 }
 
 /* Compact inline course links, sized to their text rather than column tracks. */
@@ -915,8 +903,6 @@ html[data-theme="dark"] #content .progress-target-panel .planner-goal.selected{b
 #content .overview-top-grid .ov-module-grid::before{display:none!important}
 #content .overview-top-grid .ov-module-grid>.ov-module-choice{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;flex:0 1 auto!important;width:auto!important;min-width:0!important;max-width:100%!important;padding:4px 16px!important;gap:6px!important;text-align:left!important;border:0!important}
 #content .overview-top-grid .ov-module-grid>.ov-module-choice:first-child{padding-left:0!important}
-#content .overview-top-grid .ov-module-grid>.ov-module-choice::after{display:none!important;content:none!important}
-#content .overview-top-grid .ov-module-grid>.ov-module-choice+.ov-module-choice::before{content:"";position:absolute;left:0;top:calc(50% - 7px);width:1px;height:14px;background:var(--border)}
 #content .overview-top-grid .ov-module-grid>.ov-module-choice>span{font-size:12px!important;line-height:1.5!important}
 #content .overview-top-grid .ov-module-grid>.ov-module-choice>small{display:none!important}
 
@@ -924,6 +910,9 @@ html[data-theme="dark"] #content .progress-target-panel .planner-goal.selected{b
 #content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice{flex:0 1 auto!important;width:auto!important;max-width:100%!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;padding:4px 15px!important}
 #content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice:first-child{padding-left:0!important}
 #content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice>small{display:block!important;font-size:10px!important;line-height:1.4!important;color:var(--muted)}
-#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice::after{display:none!important;content:none!important;border:0!important}
-#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice::before{display:none!important;content:none!important}
-#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice+.ov-module-choice::before{display:block!important;content:""!important;position:absolute;left:0;top:calc(50% - 9px);height:18px;width:1px;background:var(--border);border:0;transform:none}
+
+/* Reserve a real gutter before each course; separator sits clear of the text. */
+#content .overview-top-grid .spot-course-strip .ov-module-grid{gap:10px 30px!important}
+#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice{padding:4px 0!important;position:relative!important}
+#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice::after{display:none!important;content:none!important}
+#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice+.ov-module-choice::before{content:"";display:block;position:absolute;left:-15px;top:calc(50% - 9px);height:18px;width:1px;background:var(--border);pointer-events:none}
