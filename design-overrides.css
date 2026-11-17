@@ -776,3 +776,12 @@ body .fp-toast{max-width:min(480px,calc(100vw - 32px))!important;align-items:fle
 #content .ov-module-choice>small{font-size:10px;color:var(--muted)}
 #content .ov-module-choice:hover,#content .ov-module-choice.is-selected{border-color:var(--purple-2);background:var(--purple-light)}
 @media(max-width:480px){#content .ov-semester-nav{gap:12px}#content .ov-semester-nav button{font-size:11px}#content .ov-module-grid{grid-template-columns:1fr}}
+
+/* Expanded course details share the current charcoal surface palette. */
+html[data-theme="dark"] #content .inline-course-panel{background:var(--paper)!important;border-color:var(--border)!important;color:var(--ink)!important}
+html[data-theme="dark"] #content .inline-course-panel :is(.inline-course-top,.table-scroll,.spot-table,.spot-table tbody,.spot-table tr,.spot-table td){background:var(--paper)!important;border-color:var(--border)!important}
+html[data-theme="dark"] #content .inline-course-panel :is(.spot-table thead,.spot-table th,.inline-course-foot){background:#292e37!important;border-color:var(--border)!important;color:var(--ink)!important}
+html[data-theme="dark"] #content .inline-course-panel .inline-close{background:#343a45!important;color:#d1b5f0!important}
+html[data-theme="dark"] #content .inline-course-panel .assessment-grade-ring::before{background:var(--paper)!important}
+html[data-theme="dark"] #content .inline-course-panel .git-tag{background:#393044!important;color:#dfc8f2!important;border-color:#655175!important}
+html[data-theme="dark"] #content .inline-course-panel .course-fact+.course-fact{border-left-color:var(--border)!important}
