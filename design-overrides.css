@@ -908,3 +908,21 @@ html[data-theme="dark"] #content .progress-target-panel .planner-goal.selected{b
  #content .ov-module-grid:has(>.ov-module-choice:nth-child(2)):not(:has(>.ov-module-choice:nth-child(3))){grid-template-columns:1fr!important}
  #content .ov-module-grid>.ov-module-choice::after{display:none!important}
 }
+
+/* Compact content-sized rows: separators occupy their own generous gutter. */
+#content .ov-module-grid.ov-inline-links{display:flex!important;flex-direction:column!important;gap:6px!important}
+#content .ov-module-grid.ov-inline-links::before{display:none!important}
+#content .ov-inline-course-row{display:flex;align-items:stretch;gap:0;min-width:0}
+#content .ov-inline-course-row>.ov-module-choice{position:relative;display:flex;flex:1 1 0;min-width:0;width:auto!important;align-items:flex-start!important;text-align:left!important;padding:7px 14px!important;border:0!important;background:transparent!important;gap:2px}
+#content .ov-inline-course-row>.ov-module-choice:first-child{padding-left:0!important}
+#content .ov-inline-course-row>.ov-module-choice:last-child{padding-right:0!important}
+#content .ov-inline-course-row>.ov-module-choice::after{display:none!important}
+#content .ov-inline-course-row>.ov-module-choice+.ov-module-choice::before{content:"";position:absolute;left:0;top:calc(50% - 10px);height:20px;width:1px;background:var(--border)}
+#content .ov-inline-course-row .ov-module-choice>span{font-size:11.5px;line-height:1.4;font-weight:500}
+#content .ov-inline-course-row .ov-module-choice>small{font-size:10px;line-height:1.4}
+#content .ov-selector-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#content .ov-selector-tools .ov-semester-nav{flex:1;margin-bottom:8px}
+#content .ov-layout-preview-label{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--muted);margin-bottom:8px}
+#content .ov-layout-preview-label select{font:inherit;padding:4px 5px;border:1px solid var(--border);border-radius:5px;background:var(--paper);color:var(--ink)}
+#content .ov-layout-caption{margin:0 0 6px;font-size:10px;color:var(--muted)}
+@media(max-width:480px){#content .ov-inline-course-row{flex-direction:column}#content .ov-inline-course-row>.ov-module-choice{padding:7px 0!important}#content .ov-inline-course-row>.ov-module-choice::before{display:none}}
