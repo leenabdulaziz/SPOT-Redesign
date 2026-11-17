@@ -916,3 +916,9 @@ html[data-theme="dark"] #content .progress-target-panel .planner-goal.selected{b
 #content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice{padding:4px 0!important;position:relative!important}
 #content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice::after{display:none!important;content:none!important}
 #content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice+.ov-module-choice::before{content:"";display:block;position:absolute;left:-15px;top:calc(50% - 9px);height:18px;width:1px;background:var(--border);pointer-events:none}
+
+/* Share the available width evenly and align names and codes from the top. */
+#content .overview-top-grid .spot-course-strip .ov-module-grid{display:flex!important;flex-wrap:wrap!important;align-items:stretch!important;gap:16px 40px!important}
+#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice{flex:1 1 170px!important;min-width:0!important;align-items:flex-start!important;justify-content:flex-start!important;padding:5px 0!important}
+#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice+.ov-module-choice::before{left:-20px!important;top:calc(50% - 9px)!important}
+@media(max-width:480px){#content .overview-top-grid .spot-course-strip .ov-module-grid{gap:12px 28px!important}#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice{flex-basis:140px!important}#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice+.ov-module-choice::before{left:-14px!important}}
