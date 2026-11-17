@@ -792,3 +792,9 @@ html[data-theme="dark"] #content .inline-course-panel .course-fact+.course-fact{
 #content .ov-semester-nav{flex-wrap:wrap;gap:6px 18px}
 #content .ov-semester-nav button:focus:not(:focus-visible){outline:none!important}
 @media(max-width:480px){#content .ov-module-grid .ov-module-choice{flex-basis:100%!important}#content .ov-semester-nav{gap:6px 12px}}
+
+/* Three-module semesters use one balanced row at desktop widths. */
+@media(min-width:1100px){
+ #content .ov-module-grid:has(>.ov-module-choice:nth-child(3)):not(:has(>.ov-module-choice:nth-child(4))){display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+ #content .ov-module-grid:has(>.ov-module-choice:nth-child(3)):not(:has(>.ov-module-choice:nth-child(4)))>.ov-module-choice{width:100%!important;min-width:0!important;padding:9px 10px!important}
+}
