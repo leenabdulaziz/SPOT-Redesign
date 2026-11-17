@@ -710,3 +710,6 @@ html[data-theme="dark"] .fp-load-summary .is-over small,html[data-theme="dark"] 
 .fp-sem-load-note{margin:-4px 0 10px;font-size:10px;line-height:1.5;color:var(--purple-2)}
 .fp-sem-load-note.is-over{color:#b56533}
 html[data-theme="dark"] .fp-sem-load-note.is-over{color:#edba89}
+
+/* Align the sidebar toggle with the topbar breadcrumb without shifting the logo. */
+@media(min-width:1000px){body .sidebar .sidebar-collapse{position:relative;top:-6px}}
