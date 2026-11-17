@@ -919,3 +919,11 @@ html[data-theme="dark"] #content .progress-target-panel .planner-goal.selected{b
 #content .overview-top-grid .ov-module-grid>.ov-module-choice+.ov-module-choice::before{content:"";position:absolute;left:0;top:calc(50% - 7px);width:1px;height:14px;background:var(--border)}
 #content .overview-top-grid .ov-module-grid>.ov-module-choice>span{font-size:12px!important;line-height:1.5!important}
 #content .overview-top-grid .ov-module-grid>.ov-module-choice>small{display:none!important}
+
+/* Restore unit codes and remove inherited column separators from inline links. */
+#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice{flex:0 1 auto!important;width:auto!important;max-width:100%!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;padding:4px 15px!important}
+#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice:first-child{padding-left:0!important}
+#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice>small{display:block!important;font-size:10px!important;line-height:1.4!important;color:var(--muted)}
+#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice::after{display:none!important;content:none!important;border:0!important}
+#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice::before{display:none!important;content:none!important}
+#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice+.ov-module-choice::before{display:block!important;content:""!important;position:absolute;left:0;top:calc(50% - 9px);height:18px;width:1px;background:var(--border);border:0;transform:none}
