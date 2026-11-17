@@ -922,3 +922,6 @@ html[data-theme="dark"] #content .progress-target-panel .planner-goal.selected{b
 #content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice{flex:1 1 170px!important;min-width:0!important;align-items:flex-start!important;justify-content:flex-start!important;padding:5px 0!important}
 #content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice+.ov-module-choice::before{left:-20px!important;top:calc(50% - 9px)!important}
 @media(max-width:480px){#content .overview-top-grid .spot-course-strip .ov-module-grid{gap:12px 28px!important}#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice{flex-basis:140px!important}#content .overview-top-grid .spot-course-strip .ov-module-grid>.ov-module-choice+.ov-module-choice::before{left:-14px!important}}
+
+/* Account activity uses a neutral inset surface in dark mode. */
+html[data-theme="dark"] #content .ov-profile-disclosure .ov-profile-activity{background:#303540!important;border-color:var(--border)!important}
