@@ -213,8 +213,8 @@
     const core = MODULES.filter(m => m.year === y && m.core && m.credits > 0);
     if (!core.length) return "";
     const cr = core.reduce((t, m) => t + m.credits, 0);
-    const what = core.length === 1 ? core[0].name : core.length + " core modules";
-    return '<p class="fp-core-note" title="' + esc(core.map(m => m.name).join(", ")) + '">Includes ' + esc(what) + " (" + cr + (core.length === 1 ? " cr, core)" : " cr)") + "</p>";
+    const what = core.length + (core.length === 1 ? " core module" : " core modules");
+    return '<p class="fp-core-note" title="' + esc(core.map(m => m.name).join(", ")) + '">Includes ' + esc(what) + " (" + cr + " cr)" + "</p>";
   }
 
   const CAL_ICON = '<svg class="fp-cal" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 9.5h17M8 3v4M16 3v4M8 13h.01M12 13h.01M16 13h.01M8 16.5h.01M12 16.5h.01"/></svg>';
@@ -234,20 +234,20 @@
     const credits = yearCredits(y, auto);
     const fullYearCredits = mods.filter(m => (m.semester ?? 0) === 0).reduce((t,m) => t + m.credits, 0);
     const loads = [1,2].map(sem => mods.filter(m => m.semester === sem).reduce((t,m) => t + m.credits, 0) + fullYearCredits / 2);
-    const loadSummary = '<div class="fp-load-summary" aria-label="Estimated semester credit load">' + loads.map((cr,i) =>
-      '<div class="' + (cr > 60 ? 'is-over' : '') + '"><span>Semester ' + (i+1) + '</span><strong>' + cr + ' / 60 cr</strong>' +
-      (cr >= 60 ? '<small>' + (cr > 60 ? 'Above usual target · review choices' : 'Usual credit target reached') + '</small>' : '') + '</div>').join('') +
-      '<p>Planning target · year-long credits split equally.</p></div>';
     const sems = [[1, "Semester 1"], [2, "Semester 2"], [0, "Full year"]].map(([sem, name]) => {
       const inSem = mods.filter(m => (m.semester ?? 0) === sem);
-      if (!inSem.length) return "";
+      if (!inSem.length && sem === 0) return "";
       const cr = inSem.reduce((t, m) => t + m.credits, 0);
-      return '<div class="fp-psem"><h3>' + CAL_ICON + "<span>" + name + "</span><small>" + cr + " credits</small></h3>" +
-        '<ul class="fp-plist">' + inSem.map(m => planRow(m, auto)).join("") + "</ul></div>";
+      const load = sem ? loads[sem-1] : cr;
+      const totalLabel = sem ? load + " / 60 cr" : cr + " credits";
+      const loadHint = sem ? ' title="Estimated semester load, including half of year-long credits"' : "";
+      const warning = sem && load >= 60 ? '<p class="fp-sem-load-note' + (load > 60 ? ' is-over' : '') + '">' + (load > 60 ? 'Above usual credit target · review choices' : 'Usual credit target reached') + '</p>' : "";
+      return '<div class="fp-psem"><h3>' + CAL_ICON + "<span>" + name + "</span><small" + loadHint + ">" + totalLabel + "</small></h3>" +
+        warning + '<ul class="fp-plist">' + inSem.map(m => planRow(m, auto)).join("") + "</ul></div>";
     }).join("");
     return '<section class="fp-plan fp-plan-v2" aria-label="My Year ' + y + ' plan">' +
       '<div class="fp-pv2-head"><div><h2>My Year ' + y + " plan</h2>" + coreNote(y) + "</div>" + creditRing(credits, y) + "</div>" +
-      loadSummary + (mods.length ? sems : '<p class="fp-pv2-empty">' + CAL_ICON + "<span>Nothing planned for Year " + y + " yet. Press <b>Plan</b> on a module to add it.</span></p>") +
+      (mods.length ? sems : '<p class="fp-pv2-empty">' + CAL_ICON + "<span>Nothing planned for Year " + y + " yet. Press <b>Plan</b> on a module to add it.</span></p>") +
       (S.planned.size ? '<div class="fp-pv2-foot"><button type="button" class="text-link" data-fp-reset>Clear plan</button></div>' : "") +
       "</section>";
   }

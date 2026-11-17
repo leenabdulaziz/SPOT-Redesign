@@ -703,3 +703,10 @@ html[data-theme="dark"] .fp-load-summary .is-over small,html[data-theme="dark"] 
 #content .dl-page .spot-calendar-grid{align-items:stretch!important}
 #content .dl-page .spot-calendar-day{height:100%!important;max-height:none!important;min-height:112px!important}
 @media(max-width:640px){#content .dl-page .spot-calendar-day{min-height:76px!important}}
+
+/* More separation between browsing and the plan, with totals at their point of use. */
+@media(min-width:1100px){#content .future-planner .fp-layout{column-gap:64px!important}}
+#content .future-planner .fp-plan-v2 .fp-psem h3 small{font-weight:600;white-space:nowrap}
+.fp-sem-load-note{margin:-4px 0 10px;font-size:10px;line-height:1.5;color:var(--purple-2)}
+.fp-sem-load-note.is-over{color:#b56533}
+html[data-theme="dark"] .fp-sem-load-note.is-over{color:#edba89}
