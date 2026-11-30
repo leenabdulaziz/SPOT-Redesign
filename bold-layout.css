@@ -1,0 +1,94 @@
+/* ===== SPOT bold layer: top navigation, purple Manchester header band, colourful module tiles =====
+   Desktop only (>=1000px); phones keep the existing mobile layout. Features and content unchanged. */
+@media (min-width:1000px){
+  /* Header band behind the top of every page */
+  html:not(#spot-bold) body .app-shell{flex-direction:column;position:relative;
+    background:radial-gradient(900px 340px at 88% -40px,rgba(255,204,51,.30),transparent 62%),linear-gradient(118deg,#4a0a78 0%,#660099 46%,#2e0b4a 100%) top/100% 330px no-repeat,var(--bg)!important}
+  /* Sidebar becomes a top navigation bar */
+  html:not(#spot-bold) body .sidebar{position:relative!important;top:auto!important;width:100%!important;min-height:0!important;height:auto!important;flex-direction:row!important;align-items:center!important;gap:28px;
+    padding:20px clamp(22px,5vw,72px)!important;padding-right:calc(clamp(22px,5vw,72px) + 340px)!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important}
+  html:not(#spot-bold) body .sidebar .sidebar-collapse,html:not(#spot-bold) body .sidebar .side-label,html:not(#spot-bold) body .sidebar .uni-lockup,html:not(#spot-bold) body .sidebar .quicklinks-heading{display:none!important}
+  html:not(#spot-bold) body .sidebar .brand{margin:0!important;padding:0!important;flex-shrink:0}
+  html:not(#spot-bold) body .sidebar .brand::before{content:"THE UNIVERSITY OF MANCHESTER";display:block;font:800 10px/1.4 "Plus Jakarta Sans",sans-serif;letter-spacing:2px;color:#ffcc33;margin-bottom:2px}
+  html:not(#spot-bold) body .sidebar .brand strong{font-family:Georgia,"Times New Roman",serif!important;font-weight:500!important;font-size:24px!important;letter-spacing:.5px!important;color:#fff!important}
+  html:not(#spot-bold) body .sidebar .brand small{display:none!important}
+  html:not(#spot-bold) body .sidebar nav{display:flex!important;flex-direction:row!important;gap:4px!important;margin:0!important}
+  html:not(#spot-bold) body .sidebar .nav-item{width:auto!important;padding:8px 16px!important;border-radius:999px!important;color:#ead9f7!important;opacity:1!important;background:transparent!important;box-shadow:none!important;font-size:14px!important;gap:8px}
+  html:not(#spot-bold) body .sidebar .nav-item .nav-icon{display:none!important}
+  html:not(#spot-bold) body .sidebar .nav-item:hover:not(.active){background:rgba(255,255,255,.10)!important;color:#fff!important}
+  html:not(#spot-bold) body .sidebar .nav-item.active,html:not(#spot-bold):not([data-theme="dark"]) body .sidebar .nav-item.active,html:not(#spot-bold)[data-theme="dark"] body .sidebar .nav-item.active{background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:none!important}
+  html:not(#spot-bold) body .sidebar .sidebar-quicklinks{margin:0 0 0 auto!important;padding:0!important;border:0!important}
+  html:not(#spot-bold) body .sidebar .quicklinks-grid{display:flex!important;gap:4px!important}
+  html:not(#spot-bold) body .sidebar .quicklinks-grid a{flex-direction:row!important;gap:6px;padding:7px 11px!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;color:#ead9f7!important;font-size:12px}
+  html:not(#spot-bold) body .sidebar .quicklinks-grid a:hover{background:rgba(255,255,255,.16)!important;color:#fff!important}
+  html:not(#spot-bold) body .sidebar .quicklinks-grid a small{font-size:12px!important;color:inherit!important}
+  /* Top bar controls sit on the same row, top right */
+  html:not(#spot-bold) body .main-shell{position:static!important}
+  html:not(#spot-bold) body .topbar{position:absolute!important;top:0;right:0;height:auto!important;padding:20px clamp(22px,5vw,72px)!important;background:transparent!important;border:0!important;backdrop-filter:none!important;width:auto!important}
+  html:not(#spot-bold) body .topbar .top-left{display:none!important}
+  html:not(#spot-bold) body .topbar .spot-theme-toggle,html:not(#spot-bold) body .topbar .profile-display,html:not(#spot-bold) body .topbar .spot-notification>button{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:none!important}
+  html:not(#spot-bold) body .topbar svg{color:#fff}
+  /* Page header in the band */
+  html:not(#spot-bold) body .main-content{padding-top:34px!important}
+  html:not(#spot-bold) body #content .page-header .eyebrow{background:transparent!important;padding:0!important;color:#ffcc33!important;letter-spacing:2px!important}
+  html:not(#spot-bold) body #content .page-header .page-title{font-family:Georgia,"Times New Roman",serif!important;font-weight:500!important;letter-spacing:-.5px!important;color:#fff!important;font-size:46px!important}
+  html:not(#spot-bold) body #content .page-header .subtitle{color:#ead9f7!important}
+  html:not(#spot-bold) body #content .back-button{color:#ead9f7!important}
+  /* Things that sit directly in the band need light text */
+  html:not(#spot-bold) body #content .dl-agenda-tools,html:not(#spot-bold) body #content .dl-agenda-tools label{color:#ead9f7!important}
+  html:not(#spot-bold) body #content .fp-header .page-title{color:#fff!important}
+}
+
+/* ===== Colourful module tiles (all sizes) ===== */
+html:not(#spot-bold) body #content .course-grid .course-card{color:#fff!important;border:0!important;box-shadow:0 10px 26px rgba(30,10,50,.18)!important}
+html:not(#spot-bold) body #content .course-grid .course-card *{color:inherit!important;border-color:rgba(255,255,255,.22)!important}
+html:not(#spot-bold) body #content .course-grid .course-card .course-code{opacity:.85;letter-spacing:.6px}
+html:not(#spot-bold) body #content .course-grid .course-card:nth-child(6n+1){background:linear-gradient(140deg,#7a24b8,#4a0a78)!important}
+html:not(#spot-bold) body #content .course-grid .course-card:nth-child(6n+2){background:linear-gradient(140deg,#b37a00,#7a4f00)!important}
+html:not(#spot-bold) body #content .course-grid .course-card:nth-child(6n+3){background:linear-gradient(140deg,#16806a,#0c5446)!important}
+html:not(#spot-bold) body #content .course-grid .course-card:nth-child(6n+4){background:linear-gradient(140deg,#b0365c,#7a1d3a)!important}
+html:not(#spot-bold) body #content .course-grid .course-card:nth-child(6n+5){background:linear-gradient(140deg,#3352b5,#1f3378)!important}
+html:not(#spot-bold) body #content .course-grid .course-card:nth-child(6n+6){background:linear-gradient(140deg,#5a5a6e,#36364a)!important}
+/* Overview course links get matching colour chips */
+html:not(#spot-bold) body #content .ov-module-choice{position:relative}
+html:not(#spot-bold) body #content .ov-module-choice::before{content:"";position:absolute;left:-10px;top:4px;bottom:4px;width:4px;border-radius:4px;background:#7a24b8}
+html:not(#spot-bold) body #content .ov-module-choice:nth-of-type(6n+2)::before{background:#d29a12}
+html:not(#spot-bold) body #content .ov-module-choice:nth-of-type(6n+3)::before{background:#1f9a80}
+html:not(#spot-bold) body #content .ov-module-choice:nth-of-type(6n+4)::before{background:#c94a72}
+html:not(#spot-bold) body #content .ov-module-choice:nth-of-type(6n+5)::before{background:#4064d6}
+html:not(#spot-bold) body #content .ov-module-choice:nth-of-type(6n+6)::before{background:#7a7a90}
+/* Gold countdown pills, bigger stat numbers */
+html:not(#spot-bold):not([data-theme="dark"]) body #content .days-pill{background:#fff1c7!important;color:#7a5a00!important}
+html:not(#spot-bold)[data-theme="dark"] body #content .days-pill{background:#4a3a14!important;color:#ffcc33!important}
+
+@media (min-width:1000px){
+  html:not(#spot-bold) body .sidebar .nav-item,html:not(#spot-bold) body .sidebar .nav-item *{white-space:nowrap!important}
+  html:not(#spot-bold) body .sidebar .brand{display:block!important}
+  html:not(#spot-bold) body .sidebar .quicklinks-grid a small{display:none!important}
+  html:not(#spot-bold) body .sidebar .quicklinks-grid a{width:36px;height:36px;padding:0!important;justify-content:center;align-items:center;display:flex!important}
+  html:not(#spot-bold) body .sidebar .quicklinks-grid a span{color:#ead9f7!important}
+  html:not(#spot-bold) body #content .ov-module-grid{padding-left:10px}
+}
+@media (min-width:1000px){
+  html:not(#spot-bold) body .main-shell,html:not(#spot-bold) body .main-content,html:not(#spot-bold)[data-theme="dark"] body .main-shell,html:not(#spot-bold)[data-theme="dark"] body .main-content{background:transparent!important}
+}
+@media (min-width:1000px){
+  html:not(#spot-bold) body #content .fp-header .page-title{font-family:Georgia,"Times New Roman",serif!important;font-weight:500!important;letter-spacing:-.5px!important;color:#fff!important;font-size:46px!important}
+  html:not(#spot-bold) body #content .fp-header .subtitle,html:not(#spot-bold) body #content .fp-year-select,html:not(#spot-bold) body #content .fp-toolbar label{color:#ead9f7!important}
+  html:not(#spot-bold) body #content .fp-header .eyebrow{background:transparent!important;padding:0!important;color:#ffcc33!important;letter-spacing:2px!important}
+}
+
+/* ===== Dark mode: midnight navy palette (replaces charcoal grey) ===== */
+html:not(#spot-bold)[data-theme="dark"]{--bg:#0e1222;--paper:#161b2e;--fp-sub:#1e2439;--sk-sub:#1e2439;--border:#2a3150;--ink:#eef1f8;--muted:#a9b1c9;--purple-light:#2a2546}
+html:not(#spot-bold)[data-theme="dark"] body{background-color:var(--bg)!important}
+@media (max-width:999px){
+  html:not(#spot-bold)[data-theme="dark"] body .app-shell,html:not(#spot-bold)[data-theme="dark"] body .main-shell{background:var(--bg)!important}
+  html:not(#spot-bold)[data-theme="dark"] body .sidebar,html:not(#spot-bold)[data-theme="dark"] body .topbar{background:#121730!important;border-color:var(--border)!important}
+}
+html:not(#spot-bold)[data-theme="dark"] body #content :is(.card,.overview-profile-card,.spot-switcher,.deadline-preview,.ov-sem,.ov-summary,.progress-panel,.course-stat,.dl-agenda,.dl-shared-day,.fp-entry,.fp-plan,.fp-acard,.spot-calendar,.grade-overview-panel,.progress-target-panel,table,.spot-table){background:var(--paper)!important;border-color:var(--border)!important}
+html:not(#spot-bold)[data-theme="dark"] body #content :is(.preview-deadline,.ov-sem-head,.grade-year-chip,.ov-pill:not(.is-mark),.spot-calendar-day,.fp-psem h3,.dl-list-head,thead th,.spot-table th,.ov-profile-details){background:var(--fp-sub)!important;border-color:var(--border)!important}
+html:not(#spot-bold)[data-theme="dark"] body #content .spot-calendar-day.has-deadline{background:#24294a!important;border-color:#5b4f8a!important}
+html:not(#spot-bold)[data-theme="dark"] body #content :is(input.search,input[type="search"],.fp-search,select),html:not(#spot-bold)[data-theme="dark"] body #content .courses-search-row .filter:not(.active),html:not(#spot-bold)[data-theme="dark"] body #content .filter:not(.active){background:var(--paper)!important;border-color:#343c5e!important;color:var(--ink)!important}
+html:not(#spot-bold)[data-theme="dark"] body #content :is(.ov-bar,.progress-chart-track,.fp-meter){background:#252c47!important}
+html:not(#spot-bold)[data-theme="dark"] body #content .ov-bar-ex{background:#4a4278!important}
+html:not(#spot-bold)[data-theme="dark"] body .spot-notification-popover{background:var(--paper)!important;border-color:var(--border)!important}
