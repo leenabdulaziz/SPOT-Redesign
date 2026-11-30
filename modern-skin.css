@@ -1,0 +1,128 @@
+/* ===== SPOT modern skin: same features and layout, refreshed look =====
+   UoM purple #660099 + gold #FFCC33, Plus Jakarta Sans, soft cards, light sidebar. */
+html{--purple:#660099;--purple-2:#7a2db3;--purple-light:#f1e8f8;--gold:#ffcc33;--ink:#1e1729;--muted:#6f6680;--border:#ece7f2;--paper:#ffffff;--bg:#f6f3fa;
+  --sk-soft:0 1px 2px rgba(40,20,70,.04),0 8px 24px rgba(40,20,70,.06);--sk-radius:20px;--sk-sub:#f7f3fb;--sk-gold-ink:#7a5a00;--sk-gold-bg:#fff4d1}
+html[data-theme="dark"]{--purple:#c79bf0;--purple-2:#b585e6;--purple-light:#2c2140;--gold:#ffcc33;--ink:#f3eef8;--muted:#a99fb8;--border:#2c2537;--paper:#1b1623;--bg:#110d17;
+  --sk-soft:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.25);--sk-sub:#231d2d;--sk-gold-ink:#ffd966;--sk-gold-bg:#3a3018}
+html body,html .app-shell{background:var(--bg)!important;color:var(--ink);font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif!important}
+html body *{font-family:inherit}
+html button,html input,html select{font-family:"Plus Jakarta Sans","Inter",system-ui,sans-serif!important}
+
+/* --- Sidebar: light, airy, purple active pill with gold edge --- */
+html .sidebar{background:var(--paper)!important;border-right:1px solid var(--border)!important;color:var(--ink)!important}
+html .sidebar .brand strong{font-family:"Plus Jakarta Sans",sans-serif!important;font-weight:800!important;letter-spacing:-.5px;color:var(--purple)!important;font-size:26px!important}
+html .sidebar .brand small,html .side-label,html .quicklinks-heading{color:var(--muted)!important}
+html .side-label,html .quicklinks-heading{letter-spacing:1.4px!important;font-weight:800!important}
+html .nav-item{color:var(--muted)!important;border-radius:14px!important;font-weight:600!important;border:0!important;box-shadow:none!important;transition:background .15s,color .15s}
+html .nav-item:hover{background:var(--sk-sub)!important;color:var(--ink)!important}
+html .nav-item.active{background:var(--purple-light)!important;color:var(--purple)!important;font-weight:700!important;box-shadow:inset 3px 0 0 var(--gold)!important}
+html .nav-item .nav-icon{color:inherit!important;opacity:.9}
+html .quicklinks-grid a{color:var(--muted)!important;border-radius:14px!important}
+html .quicklinks-grid a:hover{background:var(--sk-sub)!important;color:var(--purple)!important}
+html .sidebar-collapse{background:var(--sk-sub)!important;border-color:var(--border)!important;color:var(--muted)!important;border-radius:10px!important}
+html .uni-lockup img{filter:none}
+html[data-theme="dark"] .nav-item.active{background:#2c2140!important}
+
+/* --- Top bar --- */
+html .topbar{background:color-mix(in srgb,var(--bg) 85%,transparent)!important;backdrop-filter:blur(10px);border-bottom:1px solid var(--border)!important}
+html .breadcrumb{color:var(--muted)!important}
+html .breadcrumb b{color:var(--ink)!important}
+html .spot-theme-toggle,html .profile-display,html .spot-notification>button{border-radius:999px!important;background:var(--paper)!important;border:1px solid var(--border)!important;color:var(--ink)!important;box-shadow:var(--sk-soft)}
+html .profile-display{font-weight:700!important}
+
+/* --- Page headers: modern sans, gold eyebrow chip --- */
+html .page-title{font-family:"Plus Jakarta Sans",sans-serif!important;font-weight:800!important;letter-spacing:-1.2px!important;color:var(--ink)!important}
+html .eyebrow{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--sk-gold-bg);color:var(--sk-gold-ink)!important;letter-spacing:1.2px!important;font-weight:800!important}
+html .subtitle{color:var(--muted)!important}
+html .section-title,html .spot-section h2,html #content h2,html #content h3{font-family:"Plus Jakarta Sans",sans-serif!important;letter-spacing:-.3px}
+html .section-title{font-weight:800!important}
+
+/* --- Cards everywhere: no hard borders, soft shadow, bigger radius --- */
+html #content .card,html #content .overview-profile-card,html #content .spot-switcher,html #content .deadline-preview,html #content .ov-sem,html #content .progress-panel,html #content .course-card,html #content .course-stat,html #content .dl-agenda,html #content .fp-entry,html #content .fp-plan,html #content .fp-acard,html #content .ov-summary{
+  background:var(--paper)!important;border:1px solid var(--border)!important;border-radius:var(--sk-radius)!important;box-shadow:var(--sk-soft)!important}
+html[data-theme="dark"] #content .card,html[data-theme="dark"] #content .overview-profile-card,html[data-theme="dark"] #content .spot-switcher,html[data-theme="dark"] #content .deadline-preview,html[data-theme="dark"] #content .ov-sem,html[data-theme="dark"] #content .progress-panel,html[data-theme="dark"] #content .course-card,html[data-theme="dark"] #content .course-stat,html[data-theme="dark"] #content .dl-agenda,html[data-theme="dark"] #content .fp-acard,html[data-theme="dark"] #content .fp-plan{background:var(--paper)!important;border-color:var(--border)!important}
+
+/* --- Overview: profile, year tabs, courses --- */
+html #content .student-avatar-mini{background:linear-gradient(135deg,var(--purple),#8a3fbf)!important;color:#fff!important;border-radius:14px!important;font-weight:800!important}
+html[data-theme="dark"] #content .student-avatar-mini{background:linear-gradient(135deg,#660099,#8a3fbf)!important}
+html #content .compact-profile-info strong{font-family:"Plus Jakarta Sans",sans-serif!important;font-weight:800!important;letter-spacing:-.4px}
+html #content .year-tab{border-radius:999px!important;font-weight:700!important;color:var(--muted)!important;border:0!important}
+html #content .year-tab.selected{background:var(--purple)!important;color:#fff!important;box-shadow:0 4px 14px rgba(102,0,153,.25)}
+html[data-theme="dark"] #content .year-tab.selected{background:#660099!important}
+html #content .ov-semester-picker button,html #content .ov-semester-nav button{font-weight:700!important}
+html #content .ov-module-choice{border-radius:12px!important;transition:background .15s}
+html #content .ov-module-choice:hover{background:var(--sk-sub)!important}
+
+/* --- Upcoming deadlines --- */
+html #content .preview-deadline{border-radius:14px!important;background:var(--sk-sub)!important;border:0!important;margin-bottom:8px}
+html #content .preview-deadline::before{background:var(--gold)!important}
+html #content .preview-date{color:var(--purple)!important;font-weight:800!important}
+html #content .days-pill{border-radius:999px!important;background:var(--purple-light)!important;color:var(--purple)!important;border:0!important;font-weight:800!important}
+html #content .days-pill.days-warning{background:var(--sk-gold-bg)!important;color:var(--sk-gold-ink)!important}
+
+/* --- Course results --- */
+html #content .ov-sem-head{background:var(--sk-sub)!important;border-bottom:1px solid var(--border)!important;font-weight:800!important}
+html #content .ov-title{font-family:"Plus Jakarta Sans",sans-serif!important;font-weight:700!important;letter-spacing:-.2px}
+html #content .ov-pill{border-radius:999px!important;background:var(--purple-light)!important;color:var(--purple)!important}
+html #content .ov-bar{height:10px!important;border-radius:999px!important;background:var(--sk-sub)!important}
+html #content .ov-bar-cw{background:linear-gradient(90deg,#660099,#8a3fbf)!important;border-radius:999px}
+html #content .ov-bar-ex{background:#ffd966!important}
+html[data-theme="dark"] #content .ov-bar-cw{background:linear-gradient(90deg,#9b5fd6,#c79bf0)!important}
+html[data-theme="dark"] #content .ov-bar-ex{background:#c9a43a!important}
+
+/* --- Buttons, pills, filters, search --- */
+html #content .button{background:var(--purple)!important;color:#fff!important;border-radius:12px!important;font-weight:800!important;box-shadow:0 4px 14px rgba(102,0,153,.22)}
+html[data-theme="dark"] #content .button{background:#660099!important}
+html #content .text-link{color:var(--purple)!important;font-weight:800!important}
+html #content .filter,html #content .dl-toggle button,html #content .spot-deadline-views button{border-radius:999px!important;font-weight:700!important}
+html #content .filter.active,html #content .dl-toggle .selected{background:var(--purple)!important;color:#fff!important;border-color:var(--purple)!important}
+html[data-theme="dark"] #content .filter.active,html[data-theme="dark"] #content .dl-toggle .selected{background:#660099!important;border-color:#660099!important}
+html #content .search,html #content input[type="search"]{border-radius:14px!important;background:var(--paper)!important;border:1px solid var(--border)!important;color:var(--ink)!important;box-shadow:var(--sk-soft)}
+
+/* --- My courses --- */
+html #content .course-stat-icon{background:var(--purple-light)!important;color:var(--purple)!important;border-radius:14px!important}
+html #content .course-card{transition:transform .15s,box-shadow .15s}
+html #content .course-card:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(40,20,70,.12)!important}
+html #content .course-code{color:var(--purple)!important;font-weight:800!important;letter-spacing:.5px}
+html #content .course-card h3,html #content .course-card .course-title{font-family:"Plus Jakarta Sans",sans-serif!important;font-weight:800!important;letter-spacing:-.3px}
+
+/* --- Deadlines --- */
+html #content .dl-shared-day{border-color:var(--border)!important}
+html #content .dl-small-calendar{border-radius:14px!important;background:var(--purple-light)!important;color:var(--purple)!important;border:0!important}
+html #content .dl-course-title,html #content .dl-assessment-name{font-family:"Plus Jakarta Sans",sans-serif!important}
+html #content .dl-extension{border-radius:999px!important;font-weight:800!important}
+
+/* --- Grades --- */
+html #content .grade-year-chip{border-radius:14px!important;background:var(--sk-sub)!important;border:0!important}
+html #content .progress-chart-track{height:10px!important;border-radius:999px!important;background:var(--sk-sub)!important}
+html #content .progress-chart-fill{background:linear-gradient(90deg,#660099,#8a3fbf)!important;border-radius:999px!important}
+html[data-theme="dark"] #content .progress-chart-fill{background:linear-gradient(90deg,#9b5fd6,#c79bf0)!important}
+html #content .planner-goal{border-radius:14px!important}
+html #content .planner-goal.selected{background:var(--purple)!important;color:#fff!important;border-color:var(--purple)!important}
+
+/* --- Planner (keeps its features, adopts the skin) --- */
+html #content .fp-acard-title{font-family:"Plus Jakarta Sans",sans-serif!important;font-weight:800!important;letter-spacing:-.3px}
+html #content .fp-years .fp-year-tab.active{background:var(--purple)!important;color:#fff!important}
+html[data-theme="dark"] #content .fp-years .fp-year-tab.active{background:#660099!important}
+html #content .fp-btn.is-on{background:var(--purple)!important;color:#fff!important}
+html[data-theme="dark"] #content .fp-btn.is-on{background:#660099!important}
+html #content .fp-ring-fill{stroke:var(--purple)!important}
+
+/* --- Specificity fixes --- */
+html:not([data-theme="dark"]) body .sidebar,html body .sidebar{background:var(--paper)!important}
+html body .sidebar .nav-item.active{background:var(--purple-light)!important;box-shadow:inset 3px 0 0 var(--gold)!important;color:var(--purple)!important}
+html body .sidebar .nav-item:hover:not(.active){background:var(--sk-sub)!important}
+html body .sidebar .nav-item{color:var(--ink)!important;opacity:.78}
+html body .sidebar .nav-item.active,html body .sidebar .nav-item:hover{opacity:1}
+html body #content .ov-sem .ov-title{font-family:"Plus Jakarta Sans",sans-serif!important;font-size:16px!important;font-weight:700!important;color:var(--ink)!important}
+html body #content .spot-switcher h2,html body #content .overview-course-title,html body #content .section-title{font-family:"Plus Jakarta Sans",sans-serif!important;font-weight:800!important}
+html body #content .page-title{font-size:40px!important}
+html[data-theme="dark"] body #content .card,html[data-theme="dark"] body #content .overview-profile-card,html[data-theme="dark"] body #content .spot-switcher,html[data-theme="dark"] body #content .deadline-preview,html[data-theme="dark"] body #content .ov-sem{background:#1b1623!important;border-color:#2c2537!important}
+html[data-theme="dark"] body #content .preview-deadline{background:#231d2d!important}
+html[data-theme="dark"] body #content .ov-sem-head{background:#231d2d!important}
+html body #content .preview-deadline .preview-detail strong,html body #content .preview-deadline b{font-weight:700}
+
+html:not([data-theme="dark"]) body .sidebar .nav-item.active{background:#f1e8f8!important;color:#660099!important;box-shadow:inset 3px 0 0 #ffcc33!important}
+html[data-theme="dark"] body .sidebar .nav-item.active{background:#2c2140!important;color:#e2c9f7!important;box-shadow:inset 3px 0 0 #ffcc33!important}
+html body .sidebar .nav-item.active *{color:inherit!important}
+html body #content .dl-course-title{font-weight:700!important}html body #content .dl-assessment-name{color:var(--muted)!important}

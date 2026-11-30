@@ -13,6 +13,7 @@ Open `index.html` in a browser. This is a static frontend prototype; no login, u
 - `styles.css` — responsive interface styling
 - `app.js` — frontend rendering and interactions
 - `data.js` — **fictional** example student/course/assessment data
+- `modern-skin.css` — modern visual theme (UoM purple/gold, Plus Jakarta Sans, light sidebar, soft cards). Loaded last; remove its `<link>` in `index.html` to switch it off. Changes appearance only.
 - `future-planner.js` / `future-planner.css` — course planner, opened from **My courses**: browse optional modules by year and press Plan; the module goes into "My plan" under its year and its prerequisites are added to their own year, labelled "Prerequisite for ...". Most prerequisite links are illustrative examples (see the `PREREQS` table) and must be replaced with official requirements.
 
 ## Integration considerations
