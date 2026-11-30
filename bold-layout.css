@@ -92,3 +92,54 @@ html:not(#spot-bold)[data-theme="dark"] body #content :is(input.search,input[typ
 html:not(#spot-bold)[data-theme="dark"] body #content :is(.ov-bar,.progress-chart-track,.fp-meter){background:#252c47!important}
 html:not(#spot-bold)[data-theme="dark"] body #content .ov-bar-ex{background:#4a4278!important}
 html:not(#spot-bold)[data-theme="dark"] body .spot-notification-popover{background:var(--paper)!important;border-color:var(--border)!important}
+
+/* ===== Course results: modern rows ===== */
+html:not(#spot-bold) body #content .ov-sem{border-radius:22px!important;overflow:hidden}
+html:not(#spot-bold) body #content .ov-sem-head{padding:16px 22px!important;font-size:15px!important;background:transparent!important;border-bottom:1px solid var(--border)!important}
+html:not(#spot-bold) body #content .ov-sem-head small{padding:3px 10px;border-radius:999px;background:var(--purple-light);color:var(--purple-2)!important;font-weight:700!important;font-size:11.5px!important}
+html:not(#spot-bold) body #content .ov-row{position:relative;padding:18px 128px 18px 22px!important;border-top:1px solid var(--border)!important;transition:background .15s;min-height:0}
+html:not(#spot-bold) body #content .ov-sem-head+.ov-row{border-top:0!important}
+html:not(#spot-bold) body #content .ov-row:hover{background:color-mix(in srgb,var(--purple-light) 45%,transparent)!important}
+html:not(#spot-bold) body #content .ov-row-top{display:block!important}
+html:not(#spot-bold) body #content .ov-title{font-family:"Plus Jakarta Sans",sans-serif!important;font-size:15.5px!important;font-weight:700!important;letter-spacing:-.2px;color:var(--ink)!important}
+html:not(#spot-bold) body #content .ov-code{margin-top:3px!important;font-size:12px!important;color:var(--muted)!important}
+/* Slim split bar with a gap between coursework and exam */
+html:not(#spot-bold) body #content .ov-bar{display:flex!important;gap:4px;height:6px!important;margin-top:14px!important;background:transparent!important;border-radius:0!important;overflow:visible!important}
+html:not(#spot-bold) body #content .ov-bar>span{border-radius:999px!important;min-width:0}
+html:not(#spot-bold) body #content .ov-bar-cw{background:linear-gradient(90deg,#7a24b8,#a35ee0)!important}
+html:not(#spot-bold) body #content .ov-bar-ex{background:#f2c94c!important}
+html:not(#spot-bold)[data-theme="dark"] body #content .ov-bar-cw{background:linear-gradient(90deg,#9b5fd6,#c79bf0)!important}
+html:not(#spot-bold)[data-theme="dark"] body #content .ov-bar-ex{background:#d9b44a!important}
+/* Component marks as soft stat chips */
+html:not(#spot-bold) body #content .ov-legend{display:flex!important;justify-content:space-between;gap:10px;margin-top:10px!important}
+html:not(#spot-bold) body #content .ov-mark-component{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;padding:5px 6px 5px 10px;border-radius:12px;background:var(--fp-sub,var(--sk-sub));font-size:12px!important}
+html:not(#spot-bold) body #content .ov-mark-component:only-child{margin-right:auto}
+html:not(#spot-bold) body #content .ov-weight-label{color:var(--muted)!important;font-weight:600!important}
+html:not(#spot-bold) body #content .ov-weight-label strong{color:var(--ink)!important;font-weight:700!important}
+html:not(#spot-bold) body #content .ov-mark-component>b{padding:2px 8px;border-radius:8px;background:var(--paper)!important;color:var(--ink)!important;font-weight:800!important;font-size:12px!important;border:1px solid var(--border)}
+html:not(#spot-bold) body #content .ov-mark-component:first-child::before{content:"";width:8px;height:8px;border-radius:50%;background:#8a3fc8;order:-1}
+html:not(#spot-bold) body #content .ov-mark-component:nth-child(2)::before{content:"";width:8px;height:8px;border-radius:50%;background:#e2b532;order:-1}
+/* Module mark as a ring, coloured by grade band */
+html:not(#spot-bold) body #content .ov-final-mark{--band:#7a24b8;position:absolute!important;right:22px;top:50%;transform:translateY(-50%);width:84px;height:84px;margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+  background:radial-gradient(closest-side,var(--paper) 78%,transparent 79% 100%),conic-gradient(var(--band) calc(var(--m,0)*1%),var(--fp-sub,#eee) 0)!important;
+  display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:0;text-align:center}
+html:not(#spot-bold) body #content .ov-final-mark strong{font-size:20px!important;font-weight:800!important;line-height:1;color:var(--ink)!important;font-family:"Plus Jakarta Sans",sans-serif!important}
+html:not(#spot-bold) body #content .ov-final-mark small{order:2;margin-top:3px;font-size:8.5px!important;font-weight:700!important;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)!important}
+html:not(#spot-bold) body #content .ov-final-mark.band-first{--band:#1f9a6e}
+html:not(#spot-bold) body #content .ov-final-mark.band-upper{--band:#7a24b8}
+html:not(#spot-bold) body #content .ov-final-mark.band-lower{--band:#4a6ad6}
+html:not(#spot-bold) body #content .ov-final-mark.band-third{--band:#e0a21a}
+html:not(#spot-bold) body #content .ov-final-mark.band-fail{--band:#d9534f}
+html:not(#spot-bold)[data-theme="dark"] body #content .ov-final-mark.band-first{--band:#4fd1a1}
+html:not(#spot-bold)[data-theme="dark"] body #content .ov-final-mark.band-upper{--band:#c79bf0}
+html:not(#spot-bold)[data-theme="dark"] body #content .ov-final-mark.band-lower{--band:#7f9bff}
+html:not(#spot-bold)[data-theme="dark"] body #content .ov-final-mark.band-third{--band:#f2c94c}
+html:not(#spot-bold)[data-theme="dark"] body #content .ov-final-mark.band-fail{--band:#ff8a80}
+/* "Awaiting" pill stays top-right */
+html:not(#spot-bold) body #content .ov-row>.ov-row-top>.ov-pill{position:absolute;right:22px;top:18px}
+@media(max-width:600px){
+  html:not(#spot-bold) body #content .ov-row{padding:16px 96px 16px 16px!important}
+  html:not(#spot-bold) body #content .ov-final-mark{right:12px;width:70px;height:70px}
+  html:not(#spot-bold) body #content .ov-final-mark strong{font-size:17px!important}
+  html:not(#spot-bold) body #content .ov-legend{flex-wrap:wrap}
+}
