@@ -3,7 +3,7 @@
 @media (min-width:1000px){
   /* Header band behind the top of every page */
   html:not(#spot-bold) body .app-shell{flex-direction:column;position:relative;
-    background:radial-gradient(900px 340px at 88% -40px,rgba(255,204,51,.30),transparent 62%),linear-gradient(118deg,#4a0a78 0%,#660099 46%,#2e0b4a 100%) top/100% 330px no-repeat,var(--bg)!important}
+    background:linear-gradient(to bottom,transparent 0,transparent 170px,var(--bg) 470px) top/100% 470px no-repeat,radial-gradient(900px 340px at 88% -40px,rgba(255,204,51,.30),transparent 62%) top/100% 470px no-repeat,linear-gradient(118deg,#4a0a78 0%,#660099 46%,#2e0b4a 100%) top/100% 470px no-repeat,var(--bg)!important}
   /* Sidebar becomes a top navigation bar */
   html:not(#spot-bold) body .sidebar{position:relative!important;top:auto!important;width:100%!important;min-height:0!important;height:auto!important;flex-direction:row!important;align-items:center!important;gap:28px;
     padding:20px clamp(22px,5vw,72px)!important;padding-right:calc(clamp(22px,5vw,72px) + 340px)!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important}
