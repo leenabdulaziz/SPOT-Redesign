@@ -1,42 +1,36 @@
-/* ===== SPOT bold layer: top navigation, purple Manchester header band, colourful module tiles =====
+/* ===== SPOT bold layer: left sidebar, purple Manchester header band, colourful module tiles =====
    Desktop only (>=1000px); phones keep the existing mobile layout. Features and content unchanged. */
 @media (min-width:1000px){
-  /* Header band behind the top of every page */
-  html:not(#spot-bold) body .app-shell{flex-direction:column;position:relative;
-    background:linear-gradient(to bottom,transparent 0,transparent 170px,var(--bg) 470px) top/100% 470px no-repeat,radial-gradient(900px 340px at 88% -40px,rgba(255,204,51,.30),transparent 62%) top/100% 470px no-repeat,linear-gradient(118deg,#4a0a78 0%,#660099 46%,#2e0b4a 100%) top/100% 470px no-repeat,var(--bg)!important}
-  /* Sidebar becomes a top navigation bar */
-  html:not(#spot-bold) body .sidebar{position:relative!important;top:auto!important;width:100%!important;min-height:0!important;height:auto!important;flex-direction:row!important;align-items:center!important;gap:28px;
-    padding:20px clamp(22px,5vw,72px)!important;padding-right:calc(clamp(22px,5vw,72px) + 340px)!important;background:transparent!important;border:0!important;box-shadow:none!important;color:#fff!important}
-  html:not(#spot-bold) body .sidebar .sidebar-collapse,html:not(#spot-bold) body .sidebar .side-label,html:not(#spot-bold) body .sidebar .uni-lockup,html:not(#spot-bold) body .sidebar .quicklinks-heading{display:none!important}
-  html:not(#spot-bold) body .sidebar .brand{margin:0!important;padding:0!important;flex-shrink:0}
-  html:not(#spot-bold) body .sidebar .brand::before{content:"THE UNIVERSITY OF MANCHESTER";display:block;font:800 10px/1.4 "Plus Jakarta Sans",sans-serif;letter-spacing:2px;color:#ffcc33;margin-bottom:2px}
-  html:not(#spot-bold) body .sidebar .brand strong{font-family:Georgia,"Times New Roman",serif!important;font-weight:500!important;font-size:24px!important;letter-spacing:.5px!important;color:#fff!important}
-  html:not(#spot-bold) body .sidebar .brand small{display:none!important}
-  html:not(#spot-bold) body .sidebar nav{display:flex!important;flex-direction:row!important;gap:4px!important;margin:0!important}
-  html:not(#spot-bold) body .sidebar .nav-item{width:auto!important;padding:8px 16px!important;border-radius:999px!important;color:#ead9f7!important;opacity:1!important;background:transparent!important;box-shadow:none!important;font-size:14px!important;gap:8px}
-  html:not(#spot-bold) body .sidebar .nav-item .nav-icon{display:none!important}
-  html:not(#spot-bold) body .sidebar .nav-item:hover:not(.active){background:rgba(255,255,255,.10)!important;color:#fff!important}
-  html:not(#spot-bold) body .sidebar .nav-item.active,html:not(#spot-bold):not([data-theme="dark"]) body .sidebar .nav-item.active,html:not(#spot-bold)[data-theme="dark"] body .sidebar .nav-item.active{background:rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:none!important}
-  html:not(#spot-bold) body .sidebar .sidebar-quicklinks{margin:0 0 0 auto!important;padding:0!important;border:0!important}
-  html:not(#spot-bold) body .sidebar .quicklinks-grid{display:flex!important;gap:4px!important}
-  html:not(#spot-bold) body .sidebar .quicklinks-grid a{flex-direction:row!important;gap:6px;padding:7px 11px!important;border-radius:999px!important;background:rgba(255,255,255,.08)!important;color:#ead9f7!important;font-size:12px}
-  html:not(#spot-bold) body .sidebar .quicklinks-grid a:hover{background:rgba(255,255,255,.16)!important;color:#fff!important}
-  html:not(#spot-bold) body .sidebar .quicklinks-grid a small{font-size:12px!important;color:inherit!important}
-  /* Top bar controls sit on the same row, top right */
-  html:not(#spot-bold) body .main-shell{position:static!important}
-  html:not(#spot-bold) body .topbar{position:absolute!important;top:0;right:0;height:auto!important;padding:20px clamp(22px,5vw,72px)!important;background:transparent!important;border:0!important;backdrop-filter:none!important;width:auto!important}
-  html:not(#spot-bold) body .topbar .top-left{display:none!important}
+  /* Left sidebar column (kept) + purple header band across the main area */
+  html:not(#spot-bold) body .main-shell,html:not(#spot-bold)[data-theme="dark"] body .main-shell{background:linear-gradient(to bottom,transparent 0,transparent 170px,var(--bg) 470px) top/100% 470px no-repeat,radial-gradient(900px 340px at 88% -40px,rgba(255,204,51,.30),transparent 62%) top/100% 470px no-repeat,linear-gradient(118deg,#4a0a78 0%,#660099 46%,#2e0b4a 100%) top/100% 470px no-repeat,var(--bg)!important}
+  html:not(#spot-bold) body .main-content{background:transparent!important}
+  /* Sidebar: deep UoM purple in light mode, midnight navy in dark mode */
+  html:not(#spot-bold) body .sidebar{background:linear-gradient(180deg,#3e0966 0%,#2c0a4a 100%)!important;border-right:0!important;color:#fff!important}
+  html:not(#spot-bold)[data-theme="dark"] body .sidebar{background:#0b0f1e!important;border-right:1px solid #1f2643!important}
+  html:not(#spot-bold) body .sidebar .brand strong{font-family:Georgia,"Times New Roman",serif!important;font-weight:500!important;letter-spacing:.5px!important;color:#fff!important}
+  html:not(#spot-bold) body .sidebar .brand small,html:not(#spot-bold) body .sidebar .side-label,html:not(#spot-bold) body .sidebar .quicklinks-heading{color:#cdb5e3!important}
+  html:not(#spot-bold)[data-theme="dark"] body .sidebar .brand small,html:not(#spot-bold)[data-theme="dark"] body .sidebar .side-label,html:not(#spot-bold)[data-theme="dark"] body .sidebar .quicklinks-heading{color:#8f98b8!important}
+  html:not(#spot-bold) body .sidebar .nav-item{color:#ead9f7!important;opacity:1!important;background:transparent!important;box-shadow:none!important;border-radius:14px!important}
+  html:not(#spot-bold)[data-theme="dark"] body .sidebar .nav-item{color:#c9cfe4!important}
+  html:not(#spot-bold) body .sidebar .nav-item:hover:not(.active){background:rgba(255,255,255,.08)!important;color:#fff!important}
+  html:not(#spot-bold) body .sidebar .nav-item.active,html:not(#spot-bold):not([data-theme="dark"]) body .sidebar .nav-item.active,html:not(#spot-bold)[data-theme="dark"] body .sidebar .nav-item.active{background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:inset 3px 0 0 #ffcc33!important}
+  html:not(#spot-bold) body .sidebar .nav-item.active *{color:#fff!important}
+  html:not(#spot-bold) body .sidebar .quicklinks-grid a{color:#ead9f7!important}
+  html:not(#spot-bold) body .sidebar .quicklinks-grid a:hover{background:rgba(255,255,255,.10)!important;color:#fff!important}
+  html:not(#spot-bold) body .sidebar .sidebar-quicklinks{border-color:rgba(255,255,255,.12)!important}
+  html:not(#spot-bold) body .sidebar .sidebar-collapse{background:rgba(255,255,255,.10)!important;border-color:rgba(255,255,255,.18)!important;color:#fff!important}
+  /* Top bar sits on the band */
+  html:not(#spot-bold) body .topbar{background:transparent!important;border:0!important;backdrop-filter:none!important}
+  html:not(#spot-bold) body .topbar .breadcrumb,html:not(#spot-bold) body .topbar .breadcrumb b,html:not(#spot-bold) body .topbar .breadcrumb span{color:#ead9f7!important}
+  html:not(#spot-bold) body .topbar .breadcrumb b{color:#fff!important}
   html:not(#spot-bold) body .topbar .spot-theme-toggle,html:not(#spot-bold) body .topbar .profile-display,html:not(#spot-bold) body .topbar .spot-notification>button{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.18)!important;color:#fff!important;box-shadow:none!important}
   html:not(#spot-bold) body .topbar svg{color:#fff}
   /* Page header in the band */
-  html:not(#spot-bold) body .main-content{padding-top:34px!important}
   html:not(#spot-bold) body #content .page-header .eyebrow{background:transparent!important;padding:0!important;color:#ffcc33!important;letter-spacing:2px!important}
   html:not(#spot-bold) body #content .page-header .page-title{font-family:Georgia,"Times New Roman",serif!important;font-weight:500!important;letter-spacing:-.5px!important;color:#fff!important;font-size:46px!important}
   html:not(#spot-bold) body #content .page-header .subtitle{color:#ead9f7!important}
   html:not(#spot-bold) body #content .back-button{color:#ead9f7!important}
-  /* Things that sit directly in the band need light text */
   html:not(#spot-bold) body #content .dl-agenda-tools,html:not(#spot-bold) body #content .dl-agenda-tools label{color:#ead9f7!important}
-  html:not(#spot-bold) body #content .fp-header .page-title{color:#fff!important}
 }
 
 /* ===== Colourful module tiles (all sizes) ===== */
@@ -62,15 +56,7 @@ html:not(#spot-bold):not([data-theme="dark"]) body #content .days-pill{backgroun
 html:not(#spot-bold)[data-theme="dark"] body #content .days-pill{background:#4a3a14!important;color:#ffcc33!important}
 
 @media (min-width:1000px){
-  html:not(#spot-bold) body .sidebar .nav-item,html:not(#spot-bold) body .sidebar .nav-item *{white-space:nowrap!important}
-  html:not(#spot-bold) body .sidebar .brand{display:block!important}
-  html:not(#spot-bold) body .sidebar .quicklinks-grid a small{display:none!important}
-  html:not(#spot-bold) body .sidebar .quicklinks-grid a{width:36px;height:36px;padding:0!important;justify-content:center;align-items:center;display:flex!important}
-  html:not(#spot-bold) body .sidebar .quicklinks-grid a span{color:#ead9f7!important}
-  html:not(#spot-bold) body #content .ov-module-grid{padding-left:10px}
-}
-@media (min-width:1000px){
-  html:not(#spot-bold) body .main-shell,html:not(#spot-bold) body .main-content,html:not(#spot-bold)[data-theme="dark"] body .main-shell,html:not(#spot-bold)[data-theme="dark"] body .main-content{background:transparent!important}
+  
 }
 @media (min-width:1000px){
   html:not(#spot-bold) body #content .fp-header .page-title{font-family:Georgia,"Times New Roman",serif!important;font-weight:500!important;letter-spacing:-.5px!important;color:#fff!important;font-size:46px!important}
