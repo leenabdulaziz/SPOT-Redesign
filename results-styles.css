@@ -219,3 +219,17 @@ html:not(#spot-results)[data-results="expand"] body #content .ov-dtile.is-band s
   html:not(#spot-results)[data-results="expand"] body #content .ov-row.is-open .ov-detail{flex-wrap:wrap}
   html:not(#spot-results)[data-results="expand"] body #content .ov-dtile{flex:1 1 40%}
 }
+
+/* ---------- Option D v3: labelled progress bar in the closed row ---------- */
+html:not(#spot-results)[data-results="expand"] body #content .ov-row{grid-template-columns:44px minmax(0,1fr) 270px 76px 28px;grid-template-areas:"ini title parts mark chev" "ini code parts mark chev" ". det det det ."}
+html:not(#spot-results)[data-results="expand"] body #content .ov-legend,html:not(#spot-results)[data-results="expand"] body #content .ov-row.is-open .ov-legend{display:none!important}
+html:not(#spot-results)[data-results="expand"] body #content .ov-bar,html:not(#spot-results)[data-results="expand"] body #content .ov-row.is-open .ov-bar{grid-area:parts;display:flex!important;gap:4px;height:8px!important;margin:16px 0 0!important;align-self:center;overflow:visible!important;background:transparent!important}
+html:not(#spot-results)[data-results="expand"] body #content .ov-bar>span{position:relative;min-width:0}
+html:not(#spot-results)[data-results="expand"] body #content .ov-bar>span[data-label]::before{content:attr(data-label);position:absolute;bottom:13px;left:0;font-size:11px;font-weight:700;line-height:1;white-space:nowrap;color:var(--muted)}
+html:not(#spot-results)[data-results="expand"] body #content .ov-bar>.ov-bar-ex[data-label]::before{left:auto;right:0}
+html:not(#spot-results)[data-results="expand"] body #content .ov-bar>.ov-bar-cw:only-child[data-label]::before{left:0;right:auto}
+html:not(#spot-results)[data-results="expand"] body #content .ov-row.is-open .ov-detail{margin-top:16px}
+@media(max-width:700px){
+  html:not(#spot-results)[data-results="expand"] body #content .ov-row{grid-template-columns:40px minmax(0,1fr) auto 24px;grid-template-areas:"ini title mark chev" "ini code mark chev" ". parts parts ." ". det det ."}
+  html:not(#spot-results)[data-results="expand"] body #content .ov-bar,html:not(#spot-results)[data-results="expand"] body #content .ov-row.is-open .ov-bar{margin-top:26px!important}
+}

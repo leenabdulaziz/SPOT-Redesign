@@ -84,6 +84,8 @@
         const weight = parseFloat((label.match(/([\d.]+)\s*%/) || [])[1]);
         const got = parseFloat(c.querySelector("b")?.textContent || "");
         const part = isExam ? "Exam" : "Coursework";
+        const seg = row.querySelector(isExam ? ".ov-bar-ex" : ".ov-bar-cw");
+        if (seg && !isNaN(weight)) seg.dataset.label = (isExam ? "Exam " : "CW ") + weight + "%" + (!isNaN(got) ? " · " + got + "%" : "");
         if (!isNaN(weight) && !isNaN(got)) {
           tiles.push('<span class="ov-dtile"><small>' + part + ' added</small><strong>' + (weight * got / 100).toFixed(1) + ' pts</strong><em>' + got + '% × ' + weight + '% weight</em></span>');
         } else if (!isNaN(weight)) {
