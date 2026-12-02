@@ -72,16 +72,30 @@
       btn.setAttribute("aria-label", "Show coursework and exam breakdown for " + title);
       btn.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
       row.append(btn);
+      // Details shown when the row is opened: how much each part contributed, and the grade band.
       const mark = row.querySelector(".ov-final-mark");
-      const legend = row.querySelector(".ov-legend");
       const band = mark && [...mark.classList].find(c => c.startsWith("band-"));
-      if (band && legend) {
-        const names = { "band-first": "First", "band-upper": "2:1", "band-lower": "2:2", "band-third": "Third", "band-fail": "Fail" };
-        const tile = document.createElement("span");
-        tile.className = "ov-band-tile";
-        tile.innerHTML = "<small>Grade band</small><strong>" + (names[band] || "") + "</strong>";
-        legend.append(tile);
-      }
+      const names = { "band-first": "First", "band-upper": "2:1", "band-lower": "2:2", "band-third": "Third", "band-fail": "Fail" };
+      const tiles = [];
+      row.querySelectorAll(".ov-mark-component").forEach(c => {
+        const label = c.querySelector(".ov-weight-label")?.textContent || "";
+        const isExam = /exam/i.test(label);
+        c.classList.add(isExam ? "is-ex" : "is-cw");
+        const weight = parseFloat((label.match(/([\d.]+)\s*%/) || [])[1]);
+        const got = parseFloat(c.querySelector("b")?.textContent || "");
+        const part = isExam ? "Exam" : "Coursework";
+        if (!isNaN(weight) && !isNaN(got)) {
+          tiles.push('<span class="ov-dtile"><small>' + part + ' added</small><strong>' + (weight * got / 100).toFixed(1) + ' pts</strong><em>' + got + '% × ' + weight + '% weight</em></span>');
+        } else if (!isNaN(weight)) {
+          tiles.push('<span class="ov-dtile"><small>' + part + '</small><strong>' + weight + '%</strong><em>of the module mark</em></span>');
+        }
+      });
+      if (band) tiles.push('<span class="ov-dtile is-band"><small>Grade band</small><strong>' + names[band] + '</strong><em>Module mark ' + (mark.querySelector("strong")?.textContent || "") + '</em></span>');
+      else tiles.push('<span class="ov-dtile"><small>Status</small><strong>Awaiting</strong><em>Results not released yet</em></span>');
+      const det = document.createElement("div");
+      det.className = "ov-detail";
+      det.innerHTML = tiles.join("");
+      row.append(det);
     });
   }
 
