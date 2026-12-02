@@ -1,5 +1,6 @@
 /* Course results: helpers for the switchable designs in results-styles.css.
-   "expand" design: adds module initials and an expand button to each result row. */
+   "expand" design: adds module initials and an expand button to each result row.
+   "table" design: adds column headers, a credits cell and mini-bar values. */
 (() => {
   "use strict";
   const SKIP = new Set(["and", "to", "of", "for", "the", "&", "in", "a"]);
@@ -14,7 +15,46 @@
     return out.slice(0, 3) || "?";
   };
 
+  function enhanceTable() {
+    document.querySelectorAll("#content .ov-sem").forEach(sem => {
+      if (sem.dataset.tx) return;
+      sem.dataset.tx = "1";
+      const head = document.createElement("div");
+      head.className = "ov-table-head";
+      head.setAttribute("aria-hidden", "true");
+      head.innerHTML = "<span>Module</span><span>Credits</span><span>Coursework</span><span>Exam</span><span>Mark</span>";
+      sem.querySelector(".ov-sem-head")?.after(head);
+    });
+    document.querySelectorAll("#content .ov-row").forEach(row => {
+      if (row.dataset.tx) return;
+      row.dataset.tx = "1";
+      const code = row.querySelector(".ov-code");
+      const m = code && code.textContent.match(/^(.*?)\s*·\s*(\d+)\s*credits?/i);
+      if (m) {
+        const cr = document.createElement("span");
+        cr.className = "ov-credits-cell";
+        cr.textContent = m[2];
+        row.append(cr);
+        code.dataset.code = m[1];
+      }
+      row.querySelectorAll(".ov-mark-component").forEach(c => {
+        const label = c.querySelector(".ov-weight-label")?.textContent || "";
+        c.classList.add(/exam/i.test(label) ? "is-ex" : "is-cw");
+        const v = parseFloat(c.querySelector("b")?.textContent || "");
+        if (!isNaN(v)) c.style.setProperty("--v", Math.max(0, Math.min(100, v)));
+        else c.classList.add("no-mark");
+      });
+      if (!row.querySelector(".ov-mark-component.is-ex")) {
+        const dash = document.createElement("span");
+        dash.className = "ov-mark-component is-ex is-none";
+        dash.textContent = "—";
+        row.querySelector(".ov-legend")?.append(dash);
+      }
+    });
+  }
+
   function enhance() {
+    if (document.documentElement.dataset.results === "table") return enhanceTable();
     if (document.documentElement.dataset.results !== "expand") return;
     document.querySelectorAll("#content .ov-row").forEach(row => {
       if (row.dataset.rx) return;
