@@ -13,6 +13,7 @@ Open `index.html` in a browser. This is a static frontend prototype; no login, u
 - `styles.css` — responsive interface styling
 - `app.js` — frontend rendering and interactions
 - `data.js` — **fictional** example student/course/assessment data
+- `overview-top.css` / `overview-top.js` — Overview top section: profile, year switch, semester tabs and module chips in one card; deadlines with date blocks and readable assessment names (full code on hover).
 - `results-styles.css` — switchable Course results designs; choose with `data-results` on `<html>` in `index.html` (`cards`, `expand` or `table`; currently `expand`). `results-styles.js` adds the initials, expand button and grade-band tile used by `expand`, and the column headers and credits cells used by `table`.
 - `bold-layout.css` — Manchester layout on desktop (top navigation, purple header band, colourful module tiles) and the midnight-navy dark mode. Loaded after `modern-skin.css`; remove its `<link>` to switch it off.
 - `modern-skin.css` — modern visual theme (UoM purple/gold, Plus Jakarta Sans, light sidebar, soft cards). Loaded last; remove its `<link>` in `index.html` to switch it off. Changes appearance only.

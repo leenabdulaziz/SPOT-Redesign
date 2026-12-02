@@ -1,0 +1,94 @@
+/* ===== Overview top (Option A): one profile card + module chips, tidy deadlines ===== */
+
+/* Profile + academic year + courses become one card */
+html:not(#spot-top) body #content .overview-academic-column{display:flex!important;flex-direction:column;gap:0!important;padding:22px 24px!important;
+  background:var(--paper)!important;border:1px solid var(--border)!important;border-radius:20px!important;box-shadow:0 1px 2px rgba(20,10,40,.05),0 8px 24px rgba(20,10,40,.06)!important}
+html:not(#spot-top) body #content .overview-academic-column>.overview-profile-card,html:not(#spot-top) body #content .overview-academic-column>.spot-switcher{
+  background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0!important}
+html:not(#spot-top) body #content .overview-profile-card{display:flex!important;gap:16px;align-items:flex-start}
+html:not(#spot-top) body #content .student-avatar-mini{width:54px!important;height:54px!important;border-radius:16px!important;font-size:18px!important;flex-shrink:0;
+  background:linear-gradient(135deg,#7a24b8,#a35ee0)!important;color:#fff!important;display:grid!important;place-items:center}
+html:not(#spot-top) body #content .compact-profile-info strong{font-size:22px!important;font-weight:800!important;letter-spacing:-.4px;line-height:1.2}
+html:not(#spot-top) body #content .compact-profile-info>span{display:inline!important;font-size:13.5px!important;color:var(--muted)!important}
+html:not(#spot-top) body #content .ov-profile-disclosure{display:inline;margin-left:8px}
+html:not(#spot-top) body #content .ov-profile-disclosure>summary{display:inline-flex!important;font-size:13px!important;font-weight:700!important;color:var(--purple-2)!important;cursor:pointer}
+html:not(#spot-top) body #content .ov-profile-disclosure[open]{display:block;margin:10px 0 0}
+
+/* Semester tabs (left) and year switch (right) on one row */
+html:not(#spot-top) body #content .spot-switcher{display:grid!important;grid-template-columns:minmax(0,1fr) auto;column-gap:16px;margin-top:18px!important;padding-top:16px!important;border-top:1px solid var(--border)!important}
+html:not(#spot-top) body #content .spot-course-strip{display:contents!important}
+html:not(#spot-top) body #content .overview-course-header{grid-column:1;grid-row:1;display:flex!important;align-items:center;gap:8px;margin:0!important;padding:0!important;border:0!important;min-height:0}
+html:not(#spot-top) body #content .overview-course-title{display:none!important}
+html:not(#spot-top) body #content .ov-semester-nav{display:flex!important;gap:20px!important;margin:0!important}
+html:not(#spot-top) body #content .ov-semester-nav button{padding:6px 0!important;border:0!important;background:none!important;font-size:13.5px!important;font-weight:700!important;color:var(--muted)!important;box-shadow:none!important}
+html:not(#spot-top) body #content .ov-semester-nav button[aria-selected="true"]{color:var(--purple-2)!important;box-shadow:inset 0 -2px 0 var(--purple-2)!important}
+html:not(#spot-top) body #content .overview-course-toggle{margin-left:auto!important;background:none!important;border:0!important;color:var(--muted)!important}
+html:not(#spot-top) body #content .spot-year-strip{grid-column:2;grid-row:1;display:inline-flex!important;align-items:center;gap:3px!important;padding:3px!important;margin:0!important;border:0!important;border-radius:999px!important;background:var(--fp-sub,var(--sk-sub,#f4f1f8))!important}
+html:not(#spot-top) body #content .spot-year-strip .strip-label{display:none!important}
+html:not(#spot-top) body #content .spot-year-strip .year-tab{padding:7px 14px!important;border:0!important;border-radius:999px!important;background:transparent!important;font-size:12.5px!important;font-weight:700!important;color:var(--muted)!important;box-shadow:none!important}
+html:not(#spot-top) body #content .spot-year-strip .year-tab.selected{background:#660099!important;color:#fff!important}
+html:not(#spot-top) body #content .semester-clusters{grid-column:1/-1;grid-row:2;margin:14px 0 0!important;padding:0!important;border:0!important}
+
+/* Modules as equal-size chips, three per row */
+html:not(#spot-top) body #content .ov-module-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;padding:0!important;margin:0!important}
+html:not(#spot-top) body #content .ov-module-choice{--c:#9b5fd6;position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center;gap:2px;
+  min-height:58px;width:100%!important;padding:10px 12px 10px 24px!important;margin:0!important;border:0!important;border-radius:14px!important;background:var(--fp-sub,var(--sk-sub,#f4f1f8))!important;text-align:left!important;box-shadow:none!important;cursor:pointer;transition:transform .15s,background .15s}
+html:not(#spot-top) body #content .ov-module-choice:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--c) 14%,var(--fp-sub,#f4f1f8))!important}
+html:not(#spot-top) body #content .ov-module-choice::before,html:not(#spot-top) body #content .ov-module-choice:nth-of-type(n)::before{content:""!important;position:absolute!important;left:10px!important;top:12px!important;bottom:12px!important;width:5px!important;border-radius:4px!important;background:var(--c)!important;display:block!important}
+html:not(#spot-top) body #content .ov-module-choice::after{display:none!important}
+html:not(#spot-top) body #content .ov-module-choice:nth-of-type(5n+2){--c:#e2b532}
+html:not(#spot-top) body #content .ov-module-choice:nth-of-type(5n+3){--c:#3fbf9a}
+html:not(#spot-top) body #content .ov-module-choice:nth-of-type(5n+4){--c:#e0607f}
+html:not(#spot-top) body #content .ov-module-choice:nth-of-type(5n+5){--c:#6f8cff}
+html:not(#spot-top) body #content .ov-module-choice span{font-size:13.5px!important;font-weight:700!important;line-height:1.25!important;color:var(--ink)!important}
+html:not(#spot-top) body #content .ov-module-choice small{font-size:11.5px!important;color:var(--muted)!important}
+
+/* Upcoming deadlines: date blocks, readable names, countdown pill */
+html:not(#spot-top) body #content .deadline-preview .section-help{display:none!important}
+html:not(#spot-top) body #content .deadline-preview .section-title{font-size:19px!important}
+html:not(#spot-top) body #content .preview-deadlines{display:flex!important;flex-direction:column;gap:0!important;margin-top:8px!important;padding:0!important;border:0!important;background:none!important}
+html:not(#spot-top) body #content .preview-deadline{display:grid!important;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;column-gap:14px;
+  padding:13px 0!important;margin:0!important;border:0!important;border-top:1px solid var(--border)!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html:not(#spot-top) body #content .preview-deadline:first-child{border-top:0!important}
+html:not(#spot-top) body #content .preview-deadline::before{display:none!important}
+html:not(#spot-top) body #content .preview-date{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:52px;padding:7px 0!important;border-radius:12px;
+  background:var(--fp-sub,var(--sk-sub,#f4f1f8))!important;line-height:1.1!important;font-size:0!important;color:var(--ink)!important}
+html:not(#spot-top) body #content .preview-date[data-day]::before{content:attr(data-day);font-size:19px;font-weight:800}
+html:not(#spot-top) body #content .preview-date[data-mon]::after{content:attr(data-mon);font-size:10px;font-weight:800;letter-spacing:.6px;color:var(--muted);text-transform:uppercase}
+html:not(#spot-top) body #content .preview-detail strong{display:block;font-size:14px!important;font-weight:700!important;color:var(--ink)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html:not(#spot-top) body #content .preview-detail small{display:block;margin-top:2px;font-size:12px!important;color:var(--muted)!important}
+html:not(#spot-top) body #content .preview-deadline .days-pill{margin:0!important;padding:5px 11px!important;border:0!important;border-radius:999px!important;white-space:nowrap;font-size:12px!important;font-weight:800!important}
+
+@media(max-width:900px){
+  html:not(#spot-top) body #content .ov-module-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html:not(#spot-top) body #content .spot-switcher{grid-template-columns:1fr;row-gap:12px}
+  html:not(#spot-top) body #content .spot-year-strip{grid-column:1;grid-row:1;justify-self:start}
+  html:not(#spot-top) body #content .overview-course-header{grid-row:2}
+  html:not(#spot-top) body #content .semester-clusters{grid-row:3}
+}
+@media(max-width:480px){
+  html:not(#spot-top) body #content .overview-academic-column{padding:18px!important}
+  html:not(#spot-top) body #content .ov-module-grid{grid-template-columns:1fr!important}
+  html:not(#spot-top) body #content .ov-semester-nav{gap:14px!important}
+}
+
+/* layout fixes: keep tabs and year pills on one line */
+html:not(#spot-top) body #content .spot-switcher .ov-semester-nav,html:not(#spot-top) body #content .spot-switcher .spot-year-strip{flex-wrap:nowrap!important;white-space:nowrap}
+html:not(#spot-top) body #content .spot-switcher .overview-course-header,html:not(#spot-top) body #content .spot-switcher .spot-year-strip{min-height:0!important;height:auto!important;align-self:center}
+html:not(#spot-top) body #content .spot-switcher .ov-semester-nav button{white-space:nowrap!important;flex:none!important}
+html:not(#spot-top) body #content .spot-switcher{align-items:center}
+html:not(#spot-top) body #content .compact-profile-info{display:block!important;min-width:0}
+html:not(#spot-top) body #content .compact-profile-info strong{display:block}
+html:not(#spot-top) body #content .ov-profile-disclosure{display:inline!important;margin:0 0 0 6px!important;padding:0!important}
+html:not(#spot-top) body #content .ov-profile-disclosure::before{content:"·";margin-right:6px;color:var(--muted)}
+html:not(#spot-top) body #content .ov-profile-disclosure[open]{display:block!important;margin:10px 0 0!important}
+html:not(#spot-top) body #content .ov-profile-disclosure[open]::before{content:none}
+html:not(#spot-top) body #content .ov-module-choice span{overflow:hidden;text-overflow:ellipsis;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+html:not(#spot-top) body #content .spot-switcher{margin-top:20px!important}
+html:not(#spot-top) body #content .spot-switcher .overview-course-toggle{position:static!important;transform:none!important;flex:none}
+@media(max-width:900px){html:not(#spot-top) body #content .spot-switcher .overview-course-header{width:100%}}
+html:not(#spot-top) body #content .spot-switcher .overview-course-toggle{width:auto!important;padding:4px!important;margin-left:auto!important}
+html:not(#spot-top) body #content .spot-switcher .overview-course-header{min-width:0;max-width:100%}
+html:not(#spot-top) body #content .spot-switcher .overview-course-toggle{display:inline-flex!important;grid-template-columns:none!important;flex:none!important;min-width:0!important}
+html:not(#spot-top) body #content .spot-switcher .overview-course-chevron{grid-column:auto!important}
+html:not(#spot-top) body #content .overview-academic-column>.spot-switcher{margin-top:18px!important;padding-top:16px!important;border-top:1px solid var(--border)!important}
