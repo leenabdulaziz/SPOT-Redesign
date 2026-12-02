@@ -1,0 +1,65 @@
+/* ===== Course results: switchable designs =====
+   Pick one with the data-results attribute on <html> in index.html:
+     data-results="cards"  -> Option A, score cards
+   (other options are added here as they are built; with no attribute the default rows show) */
+
+/* ---------- Option A: score cards ---------- */
+html:not(#spot-results)[data-results="cards"] body #content .ov-sems{display:flex!important;flex-direction:column;gap:22px!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-sem{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;align-items:stretch;
+  background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;padding:0!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-sem-head{grid-column:1/-1;display:flex!important;justify-content:flex-start!important;align-items:center;gap:10px;
+  padding:0!important;margin:0!important;background:transparent!important;border:0!important;font-size:13px!important;font-weight:800!important;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-sem-head small{text-transform:none;letter-spacing:0}
+
+/* Each module = a card with a coloured strip by grade band */
+html:not(#spot-results)[data-results="cards"] body #content .ov-row{--band:#8a7fa8;position:relative!important;display:flex!important;flex-direction:column;justify-content:flex-start!important;
+  min-height:0;margin:0!important;padding:18px 16px 16px!important;border:1px solid var(--border)!important;border-radius:18px!important;background:var(--paper)!important;
+  box-shadow:0 1px 2px rgba(20,10,40,.05),0 8px 22px rgba(20,10,40,.06)!important;overflow:hidden;flex:initial!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--band)}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row:hover{background:var(--paper)!important;transform:translateY(-2px);transition:transform .15s}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row:has(.band-first){--band:#1f9a6e}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row:has(.band-upper){--band:#7a24b8}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row:has(.band-lower){--band:#4a6ad6}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row:has(.band-third){--band:#d99a12}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row:has(.band-fail){--band:#d9534f}
+html:not(#spot-results)[data-theme="dark"][data-results="cards"] body #content .ov-row:has(.band-first){--band:#4fd1a1}
+html:not(#spot-results)[data-theme="dark"][data-results="cards"] body #content .ov-row:has(.band-upper){--band:#c79bf0}
+html:not(#spot-results)[data-theme="dark"][data-results="cards"] body #content .ov-row:has(.band-lower){--band:#7f9bff}
+html:not(#spot-results)[data-theme="dark"][data-results="cards"] body #content .ov-row:has(.band-third){--band:#f2c94c}
+html:not(#spot-results)[data-theme="dark"][data-results="cards"] body #content .ov-row:has(.band-fail){--band:#ff8a80}
+
+/* Title on the left, big mark on the right */
+html:not(#spot-results)[data-results="cards"] body #content .ov-row-top{display:flex!important;justify-content:space-between;align-items:flex-start;gap:10px;padding-right:0!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-title{font-size:15px!important;line-height:1.3!important;font-weight:700!important;text-align:left}
+html:not(#spot-results)[data-results="cards"] body #content .ov-code{margin-top:4px!important;font-size:11.5px!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-final-mark{position:static!important;transform:none!important;width:auto!important;height:auto!important;background:none!important;border-radius:0!important;
+  display:flex!important;flex-direction:column;align-items:flex-end;flex-shrink:0;gap:6px;margin:0!important;padding:0!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-final-mark small{display:none!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-final-mark strong{font-size:30px!important;font-weight:800!important;line-height:1!important;color:var(--band)!important;letter-spacing:-.5px}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row .ov-final-mark strong{color:var(--band)!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-final-mark::after{order:3;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:800;
+  background:color-mix(in srgb,var(--band) 16%,transparent);color:var(--band)}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row:has(.band-first) .ov-final-mark::after{content:"First"}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row:has(.band-upper) .ov-final-mark::after{content:"2:1"}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row:has(.band-lower) .ov-final-mark::after{content:"2:2"}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row:has(.band-third) .ov-final-mark::after{content:"Third"}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row:has(.band-fail) .ov-final-mark::after{content:"Fail"}
+html:not(#spot-results)[data-results="cards"] body #content .ov-row>.ov-row-top>.ov-pill{position:static!important;flex-shrink:0}
+
+/* Coursework / exam as two mini tiles at the bottom */
+html:not(#spot-results)[data-results="cards"] body #content .ov-bar{display:none!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-legend{display:grid!important;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto!important;padding-top:14px}
+html:not(#spot-results)[data-results="cards"] body #content .ov-mark-component{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;
+  padding:8px 10px!important;border-radius:12px!important;background:var(--fp-sub,var(--sk-sub,#f4f1f8))!important;margin:0!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-mark-component::before{display:none!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-weight-label{font-size:10.5px!important;font-weight:700!important;color:var(--muted)!important;white-space:nowrap}
+html:not(#spot-results)[data-results="cards"] body #content .ov-weight-label strong{color:var(--muted)!important;font-weight:700!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-mark-component>b{padding:0!important;border:0!important;background:none!important;font-size:16px!important;font-weight:800!important;color:var(--ink)!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-mark-component:only-child{grid-column:1/-1}
+@media(max-width:600px){
+  html:not(#spot-results)[data-results="cards"] body #content .ov-sem{grid-template-columns:1fr}
+}
+/* stronger overrides for header strip and tile alignment */
+html:not(#spot-results)[data-results="cards"] body #content .ov-sems .ov-sem>.ov-sem-head,html:not(#spot-results)[data-theme="dark"][data-results="cards"] body #content .ov-sems .ov-sem>.ov-sem-head{background:transparent!important;border:0!important;box-shadow:none!important}
+html:not(#spot-results)[data-results="cards"] body #content .ov-sems .ov-legend .ov-mark-component{align-items:flex-start!important;text-align:left!important;justify-self:stretch}
+html:not(#spot-results)[data-results="cards"] body #content .ov-sems .ov-legend .ov-mark-component>*{text-align:left!important;align-self:flex-start!important}
