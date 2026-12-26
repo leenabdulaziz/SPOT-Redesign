@@ -550,3 +550,4 @@ html:not(#hb):not(#hb2):not(#hb3) body #content{
 }
 html[data-theme="dark"]:not(#hb):not(#hb2):not(#hb3) body #content .dl-agenda-tools input.search{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a59d90' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")!important}
 html:not(#hb):not(#hb2):not(#hb3) body #content .component-stat strong{font-size:30px!important;line-height:1.1!important}
+html:not(#hb):not(#hb2):not(#hb3) body #content .hb-term{border-top:0!important;padding-top:6px!important;margin-top:10px!important}
