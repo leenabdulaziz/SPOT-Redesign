@@ -142,7 +142,6 @@
     '<path d="M0 128h560"/><path d="M0 128h560" stroke-dasharray="1 5" transform="translate(0 2)" opacity=".6"/>' +
     "</svg>";
 
-  const ORN = '<div class="hb-orn" aria-hidden="true">❦</div>';
 
   function enhance() {
     const root = document.getElementById("content"); if (!root) return;
@@ -163,11 +162,6 @@
       if (hd.querySelector(".hb-engr") || !hd.querySelector(".page-title")) return;
       hd.classList.add("hb-has-engr");
       hd.insertAdjacentHTML("beforeend", ENGRAVING);
-    });
-    // 6. fleurons between big sections
-    [":scope > section.spot-section", ":scope > .progress-target-panel", ".dl-page > .dl-past-section", ".course-hub-extras"].forEach(sel => {
-      const el = root.querySelector(sel);
-      if (el && !(el.previousElementSibling && el.previousElementSibling.classList.contains("hb-orn"))) el.insertAdjacentHTML("beforebegin", ORN);
     });
   }
 
