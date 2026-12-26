@@ -2,10 +2,9 @@
    The left-hand menu is a manila record folder: the pages are divider tabs down the
    side, and the open one joins the page like a tab on a sheet of paper.
    Display only; the menu keeps its original buttons and behaviour. */
-@import url("https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap");
 
 html:not(#hb):not(#hb2):not(#hb3){
-  --f-manila:#efe6d1; --f-tab:#e3d6b8; --f-tab2:#dccdab; --f-edge:#cdbb93; --f-ink:#5a4a2f; --f-type:"Courier Prime","Courier New",monospace;
+  --f-manila:#f3ecdd; --f-tab:#e9dfc8; --f-tab2:#e2d6ba; --f-edge:#d2c3a0; --f-ink:#3f362a;
 }
 html[data-theme="dark"]:not(#hb):not(#hb2):not(#hb3){
   --f-manila:#221e17; --f-tab:#3a3225; --f-tab2:#332c20; --f-edge:#544833; --f-ink:#cbbd9c;
@@ -23,16 +22,12 @@ html:not(#hb):not(#hb2):not(#hb3){
   & .sidebar .uni-lockup{margin-right:24px}
   & .sidebar-collapse{margin-right:16px!important;background:transparent!important;border-color:var(--f-edge)!important}
 
-  /* file label: a straight, tidy card */
-  & .f-label{margin:14px 24px 26px 0;padding:10px 12px 11px;background:var(--hb-bg);border:1px solid var(--f-edge);border-top:3px solid var(--hb-p);font:400 13.5px/1.35 var(--hb-serif);color:var(--hb-ink)}
-  & .f-label b{display:block;font:700 10.5px var(--f-type);letter-spacing:1.6px;color:var(--f-ink);margin-bottom:4px}
-  & .f-label span{display:block;font:400 11.5px var(--f-type);color:var(--f-ink);margin-top:3px}
   & .side-label{display:none!important}
 
   /* tabs: flat dividers, rounded on the left, the open one joins the page */
   & #nav{counter-reset:hbnav;display:flex!important;flex-direction:column!important;gap:5px!important}
-  & .nav-item{position:relative!important;margin:0 0 0 12px!important;width:auto!important;box-sizing:border-box!important;min-height:44px!important;padding:0 16px!important;background:var(--f-tab)!important;border:0!important;border-radius:6px 0 0 6px!important;clip-path:none!important;font:500 14.5px var(--hb-sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--f-ink)!important;display:flex!important;align-items:center!important;transition:margin .15s ease,background .15s ease}
-  & .nav-item::before{content:counter(hbnav,decimal-leading-zero)!important;font:700 12px var(--f-type)!important;font-style:normal!important;color:var(--f-ink)!important;opacity:.75;width:28px!important;flex:0 0 28px!important}
+  & .nav-item{position:relative!important;margin:0 0 0 12px!important;width:auto!important;box-sizing:border-box!important;min-height:44px!important;padding:0 16px!important;background:var(--f-tab)!important;border:0!important;border-radius:6px 0 0 6px!important;clip-path:none!important;font:500 14.5px var(--hb-sans)!important;letter-spacing:0!important;text-transform:none!important;color:var(--hb-ink)!important;display:flex!important;align-items:center!important;transition:margin .15s ease,background .15s ease}
+  & .nav-item::before{content:counter(hbnav,decimal-leading-zero)!important;font:600 11.5px var(--hb-sans)!important;letter-spacing:1px!important;font-style:normal!important;color:var(--f-ink)!important;width:28px!important;flex:0 0 28px!important}
   & .nav-item::after{display:none!important;content:none!important}
   & .nav-item:hover{margin-left:6px!important;background:var(--f-tab2)!important;color:var(--hb-ink)!important}
   & .nav-item.active{margin:0 -1px 0 0!important;background:var(--hb-bg)!important;color:var(--hb-ink)!important;font-weight:700!important;box-shadow:inset 0 1px 0 var(--f-edge),inset 0 -1px 0 var(--f-edge),inset 1px 0 0 var(--f-edge)!important}
@@ -43,7 +38,7 @@ html:not(#hb):not(#hb2):not(#hb3){
   /* see also */
   & .sidebar-quicklinks{margin-right:24px!important;border-top:1px solid var(--f-edge)!important;padding-top:14px!important}
   & .quicklinks-heading{font-size:0!important;color:var(--f-ink)!important}
-  & .quicklinks-heading::after{content:"SEE ALSO";font:700 10.5px var(--f-type);letter-spacing:1.6px}
+  & .quicklinks-heading::after{content:"SEE ALSO";font:700 10.5px var(--hb-sans);letter-spacing:2.4px}
   & .quicklinks-grid a{border-bottom:0!important;padding:5px 0!important;color:var(--f-ink)!important}
   & .quicklinks-grid a small{font:500 13.5px var(--hb-sans)!important;color:var(--hb-ink)!important}
   & .quicklinks-grid a::after{color:var(--f-ink)!important}
@@ -51,7 +46,6 @@ html:not(#hb):not(#hb2):not(#hb3){
 
   /* collapsed: tabs show just their number */
   & body.sidebar-collapsed .sidebar{padding:26px 0 22px 8px!important}
-  & body.sidebar-collapsed .f-label,& body.sidebar-collapsed .side-label{display:none!important}
   & body.sidebar-collapsed .nav-item{padding:0!important;justify-content:center!important;margin-left:6px!important}
   & body.sidebar-collapsed .nav-item.active{margin-left:0!important}
   & body.sidebar-collapsed .nav-item::before{width:auto!important;flex:0 0 auto!important}
@@ -68,7 +62,6 @@ html:not(#hb):not(#hb2):not(#hb3){
     & .nav-item.active{margin-right:0!important;border-right:1px solid var(--f-edge)!important}
   }
 }
-html[data-theme="dark"]:not(#hb):not(#hb2):not(#hb3) .f-label{background:var(--hb-bg)!important}
 html:not(#hb):not(#hb2):not(#hb3) .sidebar .nav-item.active::after,html:not(#hb):not(#hb2):not(#hb3) body.sidebar-collapsed .nav-item.active::after{display:none!important;content:none!important}
 html:not(#hb):not(#hb2):not(#hb3) .sidebar .quicklinks-heading{display:block!important;text-align:left!important;padding:0!important;margin:0 0 6px!important}
 html:not(#hb):not(#hb2):not(#hb3) .sidebar .quicklinks-heading::before{display:none!important;content:none!important}
