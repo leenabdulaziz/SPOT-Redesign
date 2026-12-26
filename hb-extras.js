@@ -1,9 +1,9 @@
 /* SPOT · Course handbook extras (display only)
-   1. Term timeline on the Overview: where you are in the semester, reading week,
-      breaks, exams and your deadlines as diamonds.
+   1. Overview: a one-line semester status (e.g. Week 7). Deadlines page: a term
+      timeline with reading week, breaks, exams and upcoming deadlines.
    3. Thumb-index tabs on the right edge of wide screens (the bookmark ribbon on the
       active menu item is pure CSS in handbook.css).
-   6. A faint line drawing of a campus skyline behind page titles, and a fleuron
+   6. A faint line drawing of a campus skyline behind the My courses title, and a fleuron
       between big sections.
    Term dates below are typical University of Manchester dates for 2026/27 and are
    placeholders until real term dates are wired in. */
@@ -48,7 +48,7 @@
     return out;
   }
 
-  function buildTimeline() {
+  function buildTimeline(opts) {
     const data = window.SPOT_DEMO; if (!data) return null;
     const today = new Date(); today.setHours(0, 0, 0, 0);
     const t = pickTerm(today);
@@ -76,9 +76,15 @@
       if (!groups.has(a.due)) groups.set(a.due, []);
       groups.get(a.due).push(c.code + " · " + tidy(a.name));
     }
-    const dates = [...groups.keys()].sort();
+    const dates = [...groups.keys()].sort().filter(k => D(k) >= today);
     const next = dates.find(k => D(k) >= today);
 
+    if (opts && opts.statusOnly) {
+      let extra = "";
+      const ex = t.blocks.find(b => b.kind === "exam");
+      if (ex && today < D(ex.from)) extra = " · exams from " + fmt(D(ex.from));
+      return '<p class="hb-term-status"><b>' + esc(t.name) + '</b> · <em>' + esc(here) + '</em>' + esc(extra) + '</p>';
+    }
     let h = '<section class="hb-term" aria-label="' + esc(t.name) + ' timeline">';
     h += '<div class="hb-term-head"><b>' + esc(t.name) + " · " + esc(data.academicYear || "") + '</b><span>You are here · <em>' + esc(here) + '</em></span></div>';
     h += '<div class="hb-track">';
@@ -106,11 +112,6 @@
     const hx = pct(today);
     h += '<div class="hb-now' + (hx > 85 ? " r" : hx < 12 ? " l" : "") + '" style="left:' + hx.toFixed(2) + '%"><i></i></div>';
     h += "</div>";
-    if (next) {
-      const days = Math.round((D(next) - today) / DAY);
-      h += '<p class="hb-term-next"><span>Next</span> ' + esc(groups.get(next)[0]) + (groups.get(next).length > 1 ? " and " + (groups.get(next).length - 1) + " more" : "") +
-        " — " + esc(fmt(D(next))) + ", in " + days + (days === 1 ? " day" : " days") + '<button type="button" class="hb-term-all">All deadlines →</button></p>';
-    } else h += '<p class="hb-term-next"><span>Next</span> No more deadlines this semester.</p>';
     h += "</section>";
     return h;
   }
@@ -145,14 +146,20 @@
 
   function enhance() {
     const root = document.getElementById("content"); if (!root) return;
-    // 1. timeline on the Overview
+    // 1. Overview: one status line under the title. Deadlines: the term timeline.
     const ovHead = root.querySelector(":scope > .page-header");
-    if (ovHead && root.querySelector(":scope > .overview-top-grid") && !root.querySelector(".hb-term")) {
+    if (ovHead && root.querySelector(":scope > .overview-top-grid") && !ovHead.querySelector(".hb-term-status")) {
+      const html = buildTimeline({ statusOnly: true });
+      if (html) ovHead.insertAdjacentHTML("beforeend", html);
+    }
+    const dlHead = root.querySelector(".dl-page > .page-header");
+    if (dlHead && !root.querySelector(".hb-term")) {
       const html = buildTimeline();
-      if (html) ovHead.insertAdjacentHTML("afterend", html);
+      if (html) dlHead.insertAdjacentHTML("afterend", html);
     }
     // 6. engraving behind page titles
-    root.querySelectorAll(".page-header").forEach(hd => {
+    // only on My courses
+    if (root.querySelector(":scope > .course-grid")) root.querySelectorAll(":scope > .page-header").forEach(hd => {
       if (hd.querySelector(".hb-engr") || !hd.querySelector(".page-title")) return;
       hd.classList.add("hb-has-engr");
       hd.insertAdjacentHTML("beforeend", ENGRAVING);
