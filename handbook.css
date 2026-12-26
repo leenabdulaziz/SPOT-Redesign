@@ -471,14 +471,15 @@ html:not(#hb):not(#hb2):not(#hb3){
 /* 3 · thumb-index tabs (wide screens) */
 & .hb-thumbs{display:none}
 @media (min-width:1200px){
-  & .hb-thumbs{display:flex;flex-direction:column;gap:18px;position:fixed;right:0;top:150px;z-index:30}
-  & .hb-thumb{writing-mode:vertical-rl;transform:rotate(180deg);border:0;margin:0;cursor:pointer;padding:14px 0;width:24px;font:700 9px var(--hb-sans);letter-spacing:2px;text-transform:uppercase;color:var(--hb-bg);opacity:.82;transition:width .15s,opacity .15s}
+  & .hb-thumbs{display:flex;flex-direction:column;gap:12px;position:fixed;right:0;top:150px;z-index:30}
+  & .hb-thumb{writing-mode:vertical-rl;transform:rotate(180deg);border:0;margin:0 0 0 auto;cursor:pointer;padding:14px 0;width:24px;white-space:nowrap;font:700 9px var(--hb-sans);letter-spacing:2px;text-transform:uppercase;color:var(--hb-bg);opacity:.82;transition:width .15s,opacity .15s}
   & .hb-thumb:hover,& .hb-thumb:focus-visible{opacity:1;width:28px}
   & .hb-thumb.on{opacity:1;width:30px;padding:18px 0}
-  & .hb-thumb-overview{background:var(--hb-ink)}
-  & .hb-thumb-courses{background:var(--hb-p)}
-  & .hb-thumb-deadlines{background:#8a7f70}
-  & .hb-thumb-grades{background:var(--hb-ex)}
+  & .hb-thumbs[hidden]{display:none}
+  & .hb-thumb-ink{background:var(--hb-ink)}
+  & .hb-thumb-p{background:var(--hb-p)}
+  & .hb-thumb-mute{background:#8a7f70}
+  & .hb-thumb-ex{background:var(--hb-ex)}
 }
 
 /* 6 · engraved skyline behind page titles + fleurons */

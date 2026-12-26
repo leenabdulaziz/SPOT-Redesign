@@ -172,22 +172,95 @@
   }
 
   // 3. thumb-index tabs
-  function thumbs() {
-    if (document.querySelector(".hb-thumbs")) return;
-    const nav = document.createElement("nav");
-    nav.className = "hb-thumbs"; nav.setAttribute("aria-label", "Sections");
-    [["overview", "Overview"], ["courses", "Courses"], ["deadlines", "Deadlines"], ["grades", "Grades"]].forEach(([v, l]) => {
-      const b = document.createElement("button"); b.type = "button"; b.dataset.view = v; b.textContent = l; b.className = "hb-thumb hb-thumb-" + v;
-      b.addEventListener("click", () => { const n = document.querySelector('.nav-item[data-view="' + v + '"]'); if (n) n.click(); window.scrollTo({ top: 0 }); });
-      nav.appendChild(b);
+  /* thumb index: tabs on the right edge jump to parts of the CURRENT page
+     (the menu already switches pages), like a diary's month tabs */
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const firstText = el => { for (const n of el.childNodes) if (n.nodeType === 3 && n.textContent.trim()) return n.textContent.trim(); return el.textContent.trim(); };
+  const headWith = (sel, txt) => [...document.querySelectorAll(sel)].find(e => e.textContent.trim().toLowerCase().startsWith(txt));
+  function thumbTargets() {
+    const c = document.getElementById("content"); if (!c) return [];
+    const v = (document.querySelector(".nav-item.active") || {}).dataset?.view;
+    let t = [];
+    if (v === "overview") {
+      t.push(["Summary", c.querySelector(".overview-top-grid")]);
+      c.querySelectorAll(".ov-sem-head").forEach(h => {
+        const m = h.textContent.trim().match(/^(Semester\s*\d|Year[- ]long)/i);
+        const l = (m ? m[1] : firstText(h)).replace(/^Semester\s*/i, "Sem ");
+        t.push([l, h]);
+      });
+    } else if (v === "courses") {
+      t.push(["Planner", headWith("#content h2", "plan future")]);
+      t.push(["Modules", c.querySelector(".course-grid")]);
+    } else if (v === "deadlines") {
+      const seen = new Set();
+      let earlier = null;
+      c.querySelectorAll(".dl-shared-day").forEach(d => {
+        const det = d.closest("details");
+        if (det) { earlier = earlier || det; return; }
+        const m = (d.querySelector(".dl-small-calendar span") || {}).textContent;
+        const y = (d.querySelector(".dl-small-calendar small") || {}).textContent || "";
+        const k = (m || "") + y;
+        if (m && !seen.has(k)) { seen.add(k); t.push([m.trim() + (y ? " \u2019" + y.trim().slice(-2) : ""), d]); }
+      });
+      if (earlier) t.push(["Earlier", earlier]);
+    } else if (v === "grades") {
+      t.push(["Summary", headWith("#content h2", "results at")]);
+      t.push(["Modules", headWith("#content h3", "module performance")]);
+      t.push(["Planner", headWith("#content h2", "module grade planner")]);
+    }
+    t = t.filter(x => x[1] && x[1].offsetParent !== null);
+    t.sort((x, y) => x[1].getBoundingClientRect().top - y[1].getBoundingClientRect().top);
+    return t;
+  }
+  const PALETTE = ["ink", "p", "mute", "ex"];
+  let thumbNav = null, thumbList = [], thumbSig = "", thumbLock = -1, lockTimer = 0;
+  function buildThumbs() {
+    if (!thumbNav) {
+      thumbNav = document.createElement("nav");
+      thumbNav.className = "hb-thumbs"; thumbNav.setAttribute("aria-label", "On this page");
+      document.body.appendChild(thumbNav);
+    }
+    const list = thumbTargets();
+    const sig = list.map(x => x[0]).join("|") + (document.querySelector(".nav-item.active") || {}).dataset?.view;
+    thumbList = list;
+    if (sig === thumbSig) { spy(); return; }
+    thumbSig = sig; thumbLock = -1;
+    thumbNav.innerHTML = "";
+    thumbNav.hidden = list.length < 2;
+    list.forEach(([label], i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = label; b.className = "hb-thumb hb-thumb-" + PALETTE[i % 4];
+      b.title = "Jump to " + label + " on this page";
+      b.addEventListener("click", () => {
+        const el = thumbList[i] && thumbList[i][1]; if (!el) return;
+        if (el.tagName === "DETAILS" && !el.open) el.open = true;
+        thumbLock = i; clearTimeout(lockTimer); lockTimer = setTimeout(() => { thumbLock = -1; }, 1200);
+        const y = el.getBoundingClientRect().top + window.scrollY - 24;
+        window.scrollTo({ top: i === 0 ? 0 : y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
+      thumbNav.appendChild(b);
     });
-    document.body.appendChild(nav);
-    const sync = () => {
-      const a = document.querySelector(".nav-item.active");
-      nav.querySelectorAll(".hb-thumb").forEach(b => b.classList.toggle("on", !!a && a.dataset.view === b.dataset.view));
-    };
-    document.querySelectorAll(".nav-item").forEach(n => new MutationObserver(sync).observe(n, { attributes: true, attributeFilter: ["class"] }));
-    sync();
+    spy();
+  }
+  function spy() {
+    if (!thumbNav) return;
+    let on = 0;
+    thumbList.forEach(([, el], i) => { if (el.getBoundingClientRect().top <= 160) on = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && thumbList.length && thumbList[thumbList.length - 1][1].getBoundingClientRect().top < window.innerHeight) on = thumbList.length - 1;
+    if (thumbLock >= 0) on = thumbLock;
+    thumbNav.querySelectorAll(".hb-thumb").forEach((b, i) => { b.classList.toggle("on", i === on); b.setAttribute("aria-current", i === on ? "true" : "false"); });
+  }
+  let thumbTimer = 0;
+  const thumbsSoon = () => { clearTimeout(thumbTimer); thumbTimer = setTimeout(buildThumbs, 120); };
+  function thumbs() {
+    window.addEventListener("scroll", spy, { passive: true });
+    window.addEventListener("wheel", () => { thumbLock = -1; }, { passive: true });
+    window.addEventListener("touchmove", () => { thumbLock = -1; }, { passive: true });
+    window.addEventListener("resize", thumbsSoon);
+    document.querySelectorAll(".nav-item").forEach(n => new MutationObserver(thumbsSoon).observe(n, { attributes: true, attributeFilter: ["class"] }));
+    const c = document.getElementById("content");
+    if (c) new MutationObserver(thumbsSoon).observe(c, { childList: true, subtree: true });
+    buildThumbs();
   }
 
   document.addEventListener("click", e => {
