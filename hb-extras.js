@@ -156,6 +156,12 @@
       const html = buildTimeline();
       if (html) dlHead.insertAdjacentHTML("afterend", html);
     }
+    // "S" (mark scaled) badge: move next to the module name and spell it out
+    root.querySelectorAll(".ov-row .special-badge:not([data-hb])").forEach(bd => {
+      const t = bd.closest(".ov-row").querySelector(".ov-title"); if (!t) return;
+      bd.dataset.hb = "1"; bd.textContent = "Scaled"; bd.title = bd.dataset.hint || "Mark has been scaled";
+      t.appendChild(bd);
+    });
     // 6. engraving behind page titles
     // only on My courses
     if (root.querySelector(":scope > .course-grid")) root.querySelectorAll(":scope > .page-header").forEach(hd => {

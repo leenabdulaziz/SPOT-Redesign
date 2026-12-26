@@ -523,3 +523,30 @@ html:not(#hb):not(#hb2):not(#hb3) body #content{
 @media (min-width:721px){
   html:not(#hb):not(#hb2):not(#hb3) body #content .ov-row{grid-template-columns:44px minmax(0,1fr) 270px 112px 28px!important}
 }
+
+/* ---------- round 5: sizes, alignment, fewer stacked lines ---------- */
+html:not(#hb):not(#hb2):not(#hb3) body #content{
+  /* Overview deadline dates smaller */
+  & .preview-date::before{font-size:24px!important}
+  & .preview-date::after{font-size:9px!important;margin-top:3px!important}
+  /* Year tabs smaller */
+  & .year-tab{font-size:15px!important}
+  /* Inputs: text starts exactly where the underline starts */
+  & :is(input.search,.fp-search,input[type="search"],input[type="text"]){padding-left:0!important;padding-right:0!important;text-indent:0!important;-webkit-appearance:none!important;appearance:none!important}
+  & input[type="search"]::-webkit-search-decoration{-webkit-appearance:none}
+  /* Deadlines toolbar: no underlines, the table header rule is the only line */
+  & .dl-agenda-tools :is(input.search,select){border-bottom:0!important}
+  & .dl-agenda-tools input.search{padding-left:22px!important;background:no-repeat left center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236e665c' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")!important}
+  /* Course page: drop the weighting bar that sat right above the next rule */
+  & .component-track{display:none!important}
+  /* "% of coursework": same quiet size as the rest of the row */
+  & .weighting-item > strong{font:600 14px var(--hb-sans)!important;color:var(--hb-ink)!important}
+  & .weighting-item > strong small{font:400 12.5px var(--hb-sans)!important;color:var(--hb-mute)!important;margin-left:4px}
+  /* Grades: year figures smaller */
+  & .grade-year-chip strong,& .grade-year-chip b{font-size:30px!important}
+  & .grade-year-chips{gap:32px!important}
+  /* "Scaled" tag sits next to the module name */
+  & .ov-title .special-badge{display:inline-block!important;position:static!important;margin:0 0 0 10px!important;padding:1px 6px!important;width:auto!important;height:auto!important;background:transparent!important;border:1px solid var(--hb-line)!important;color:var(--hb-mute)!important;font:600 9.5px/1.5 var(--hb-sans)!important;letter-spacing:1.4px!important;text-transform:uppercase!important;vertical-align:3px!important;transform:none!important}
+}
+html[data-theme="dark"]:not(#hb):not(#hb2):not(#hb3) body #content .dl-agenda-tools input.search{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a59d90' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-4-4'/%3E%3C/svg%3E")!important}
+html:not(#hb):not(#hb2):not(#hb3) body #content .component-stat strong{font-size:30px!important;line-height:1.1!important}
