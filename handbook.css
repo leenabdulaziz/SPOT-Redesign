@@ -498,3 +498,28 @@ html:not(#hb):not(#hb2):not(#hb3){
 
 html:not(#hb):not(#hb2):not(#hb3) body #content :is(input.search,.fp-search,input[type="search"],input[type="text"]){padding-left:2px!important}
 html:not(#hb):not(#hb2):not(#hb3) .nav-item:focus{outline:0!important;box-shadow:none!important}
+
+/* ---------- spacing + doubled-line fixes (round 4) ---------- */
+html:not(#hb):not(#hb2):not(#hb3) body #content{
+  /* Upcoming deadlines: breathing room under the rule above it */
+  & .overview-deadline-column .section-head{padding-top:16px!important}
+  /* Course results: the heavy rule under the title is enough, no extra line under "Semester 1" */
+  & .ov-sem-head{border-bottom:0!important;padding:22px 0 4px!important}
+  & .ov-sems > :first-child .ov-sem-head,& .ov-sem:first-child .ov-sem-head{padding-top:14px!important}
+  /* Year tabs: serif, lighter */
+  & .year-tab{font:400 17px var(--hb-serif)!important;letter-spacing:0!important;color:var(--hb-mute)!important}
+  & .year-tab.selected{color:var(--hb-p)!important;font-weight:500!important;text-decoration-thickness:1.5px!important}
+  /* Module mark: smaller, and clear of the coursework/exam bars */
+  & .ov-final-mark{justify-self:end!important}
+  & .ov-final-mark,& .ov-final-mark strong,& .ov-final-mark b,& .ov-final-mark span{font-size:22px!important}
+  & .ov-final-mark small{font-size:8.5px!important;letter-spacing:1.4px!important;margin-bottom:5px!important}
+  /* Course details: no faint line right under the facts (next section has its own rule) */
+  & .course-facts-top .card{border-bottom:0!important}
+  /* Grades: no faint line between the summary and Module performance */
+  & .grade-compact-summary{border-bottom:0!important;padding-bottom:26px!important}
+  /* Inputs: underline sits just under the text */
+  & :is(input.search,.fp-search,input[type="search"],input[type="text"],select){padding-top:4px!important;padding-bottom:4px!important;min-height:0!important;height:auto!important;line-height:1.4!important}
+}
+@media (min-width:721px){
+  html:not(#hb):not(#hb2):not(#hb3) body #content .ov-row{grid-template-columns:44px minmax(0,1fr) 270px 112px 28px!important}
+}
