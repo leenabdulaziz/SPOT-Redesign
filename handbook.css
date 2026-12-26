@@ -560,3 +560,5 @@ html:not(#hb):not(#hb2):not(#hb3) body #content .overview-top-grid > .overview-d
 @media (max-width:1050px){
   html:not(#hb):not(#hb2):not(#hb3) body #content .overview-top-grid > .overview-deadline-column > .overview-deadlines-content{position:static!important;inset:auto!important;height:auto!important}
 }
+/* cream menu: a touch warmer than the page so it reads as cream, not white */
+html:not(#hb):not(#hb2):not(#hb3):not([data-theme="dark"]) .sidebar{background:#f2ead8!important;border-right-color:#e0d5bd!important}
