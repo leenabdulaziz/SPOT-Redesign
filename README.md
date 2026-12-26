@@ -15,8 +15,8 @@ Open `index.html` in a browser. This is a static frontend prototype; no login, u
 - `data.js` — **fictional** example student/course/assessment data
 - `overview-top.css` / `overview-top.js` — Overview top section: profile, year switch, semester tabs and module chips in one card; deadlines with date blocks and readable assessment names (full code on hover).
 - `results-styles.css` — switchable Course results designs; choose with `data-results` on `<html>` in `index.html` (`cards`, `expand` or `table`; currently `expand`). `results-styles.js` adds the initials, expand button and grade-band tile used by `expand`, and the column headers and credits cells used by `table`.
-- `bold-layout.css` — Manchester layout on desktop (top navigation, purple header band, colourful module tiles) and the midnight-navy dark mode. Loaded after `modern-skin.css`; remove its `<link>` to switch it off.
-- `modern-skin.css` — modern visual theme (UoM purple/gold, Plus Jakarta Sans, light sidebar, soft cards). Loaded last; remove its `<link>` in `index.html` to switch it off. Changes appearance only.
+- `handbook.css` / `handbook.js` — current look: the "course handbook" design. Serif headlines (Newsreader) with Libre Franklin text, numbered sections over ruled lines, no cards, a masthead sidebar with numbered navigation, and an ink-navy dark mode with cream type. `handbook.js` only italicises the last word of the main page titles and shows readable assessment names (full code on hover). Loaded last; appearance only.
+- `bold-layout.css`, `modern-skin.css` — the previous purple-sidebar / soft-card look. No longer loaded; to bring it back, swap the `handbook.css` link in `index.html` for these two.
 - `future-planner.js` / `future-planner.css` — course planner, opened from **My courses**: browse optional modules by year and press Plan; the module goes into "My plan" under its year and its prerequisites are added to their own year, labelled "Prerequisite for ...". Most prerequisite links are illustrative examples (see the `PREREQS` table) and must be replaced with official requirements.
 
 ## Integration considerations
