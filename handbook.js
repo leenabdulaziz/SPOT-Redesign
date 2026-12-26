@@ -33,7 +33,7 @@
       em.textContent = last;
       h.appendChild(em);
     });
-    document.querySelectorAll("#content .dl-assessment-name, #content .weighting-item-heading span").forEach(el => {
+    document.querySelectorAll("#content .dl-assessment-name, #content .weighting-item-heading span, #content .coursework-name-accent").forEach(el => {
       if (el.dataset.hb) return;
       el.dataset.hb = "1";
       const raw = el.textContent;
