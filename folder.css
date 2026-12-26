@@ -15,25 +15,32 @@ html:not(#hb):not(#hb2):not(#hb3){
   & .main-shell{display:flex!important;flex-direction:column!important;min-height:100vh}
 
   /* top bar: logo + SPOT on the left, account on the right */
-  & .topbar{background:transparent!important;border:0!important;padding:14px 32px 6px!important;max-width:none!important}
+  & .topbar{background:transparent!important;border:0!important;padding:10px 20px 0 32px!important;max-width:none!important;min-height:0!important;height:auto!important;display:flex!important;align-items:flex-end!important;gap:28px!important;position:relative;z-index:2}
+  & .topbar .top-left,& .topbar .top-right{padding-bottom:9px!important;flex:none!important}
   & .breadcrumb{display:none!important}
   & .f-brand{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--hb-ink)}
-  & .f-brand img{height:34px;width:auto;display:block}
-  & .f-brand b{font:500 26px/1 var(--hb-serif);color:var(--hb-ink)}
+  & .f-brand img{height:30px;width:auto;display:block}
+  & .f-brand b{font:500 24px/1 var(--hb-serif);color:var(--hb-ink)}
   & .f-brand small{font:400 13px var(--f-type);color:var(--f-ink)}
   & .top-right,& .top-right *{color:var(--hb-ink)}
 
   /* folder tabs */
-  & .f-tabs{display:flex;align-items:flex-end;gap:4px;padding:8px 32px 0;position:relative;z-index:2}
+  & .f-tabs{display:flex;align-items:flex-end;gap:4px;padding:0;flex:1;min-width:0;position:relative;z-index:2;margin-bottom:-1px}
   & .f-tab{appearance:none;cursor:pointer;font:700 13px var(--f-type);letter-spacing:.5px;color:var(--f-ink);background:var(--f-tab);border:1px solid var(--f-edge);border-bottom:0;padding:10px 22px 9px;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%);transition:padding .12s}
   & .f-tab span{color:var(--hb-p);margin-right:8px}
   & .f-tab:hover{padding-top:12px}
-  & .f-tab.on{background:var(--hb-bg);color:var(--hb-ink);padding-top:14px;margin-bottom:-1px;border-color:var(--f-edge)}
-  & .f-label{margin-left:auto;align-self:center;font:400 12px/1.45 var(--f-type);color:var(--f-ink);text-align:right;padding-bottom:6px}
+  & .f-tab.on{background:var(--hb-bg);color:var(--hb-ink);padding-top:14px;border-color:var(--f-edge)}
+  & .f-label{font:400 12px/1.45 var(--f-type);color:var(--f-ink);margin-right:auto}
   & .f-label b{font-weight:700;color:var(--hb-ink)}
 
   /* the sheet */
   & #content{background:var(--hb-bg)!important;border:1px solid var(--f-edge)!important;border-bottom:0!important;margin:0 20px!important;max-width:none!important;width:auto!important;padding-left:48px!important;padding-right:48px!important;flex:1}
+  /* compact page header so more fits on one screen */
+  & .main-content{padding-top:22px!important;min-height:0!important}
+  & .page-header{margin-bottom:18px!important;padding-bottom:0!important}
+  & .page-title{font-size:clamp(30px,3vw,44px)!important;letter-spacing:-1px!important}
+  & .page-header .eyebrow{margin-bottom:2px!important}
+  & .page-header .subtitle{margin-top:6px!important}
   & .f-foot{margin:0 20px 22px;background:var(--hb-bg);border:1px solid var(--f-edge);border-top:0;padding:18px 48px 22px;font:400 13px var(--f-type);color:var(--f-ink);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline}
   & .f-foot b{font-weight:700;color:var(--hb-ink)}
   & .f-foot a{color:var(--f-ink);text-decoration:none;border-bottom:1px dotted var(--f-edge)}
@@ -41,14 +48,28 @@ html:not(#hb):not(#hb2):not(#hb3){
 }
 @media (max-width:720px){
   html:not(#hb):not(#hb2):not(#hb3){
-    & .topbar{padding:10px 14px 4px!important}
+    & .topbar{padding:8px 8px 0!important;flex-wrap:wrap!important;gap:6px 10px!important}
+    & .topbar .top-left{flex:1!important;padding-bottom:4px!important}& .topbar .top-right{padding-bottom:4px!important}
+    & .f-tabs{order:3;flex:1 1 100%}
     & .f-brand img{height:26px}& .f-brand b{font-size:21px}& .f-brand small{display:none}
-    & .f-tabs{padding:6px 8px 0;gap:2px;overflow-x:auto}
+    & .f-tabs{gap:2px;overflow-x:auto}
     & .f-tab{padding:9px 12px 8px;font-size:11.5px;flex:none}
     & .f-tab span{display:none}
     & .f-tab.on{padding-top:12px}
-    & .f-label{display:none}
+    & .f-label{flex:1 1 100%}
     & #content{margin:0 6px!important;padding-left:16px!important;padding-right:16px!important}
     & .f-foot{margin:0 6px 12px;padding:14px 16px 18px}
   }
+}
+@media (max-width:1240px) and (min-width:721px){
+  html:not(#hb):not(#hb2):not(#hb3){
+    & .f-brand small{display:none}
+    & .topbar{gap:16px!important;padding-left:22px!important}
+    & .f-tab{padding:9px 13px 8px;font-size:12px}
+    & .f-tab.on{padding-top:12px}
+    & .f-tab span{margin-right:5px}
+  }
+}
+@media (max-width:960px) and (min-width:721px){
+  html:not(#hb):not(#hb2):not(#hb3) .f-tab span{display:none}
 }

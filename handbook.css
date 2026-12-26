@@ -554,3 +554,9 @@ html:not(#hb):not(#hb2):not(#hb3) body #content .hb-term{border-top:0!important;
 html:not(#hb):not(#hb2):not(#hb3) body #content :is(.grade-module-breakdown h2,.grade-module-breakdown h3){border-bottom:0!important;padding-bottom:0!important;margin-bottom:6px!important}
 html:not(#hb):not(#hb2):not(#hb3) body #content .course-stats{border-top:0!important}
 html:not(#hb):not(#hb2):not(#hb3) body #content .fp-entry{border-bottom:0!important}
+/* stacked Overview: let the deadlines row grow to its content */
+html:not(#hb):not(#hb2):not(#hb3) body #content .overview-top-grid{grid-template-rows:none!important;grid-auto-rows:auto!important}
+html:not(#hb):not(#hb2):not(#hb3) body #content .overview-top-grid > .overview-deadline-column{height:auto!important;min-height:0!important;max-height:none!important}
+@media (max-width:1050px){
+  html:not(#hb):not(#hb2):not(#hb3) body #content .overview-top-grid > .overview-deadline-column > .overview-deadlines-content{position:static!important;inset:auto!important;height:auto!important}
+}

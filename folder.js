@@ -1,5 +1,5 @@
-/* SPOT · "Student file" navigation (preview): builds the folder tabs, the file label
-   and the "see also" footer from the existing sidebar. The sidebar stays in the page
+/* SPOT · "Student file" navigation (preview): builds the folder tabs (in the top bar),
+   and a footer with the file label and "see also" links from the existing sidebar. The sidebar stays in the page
    (hidden) so all existing behaviour keeps working. */
 (() => {
   "use strict";
@@ -31,13 +31,14 @@
   const label = document.createElement("div");
   label.className = "f-label";
   label.innerHTML = "<b>STUDENT FILE</b> · " + (st.firstName || "") + "<br>" + (st.programme || "") + " · " + (st.year || "") + " · " + (d.academicYear || "");
-  tabs.appendChild(label);
-  shell.insertBefore(tabs, content);
+  const bar = document.querySelector(".topbar"), right = bar && bar.querySelector(".top-right");
+  if (bar && right) bar.insertBefore(tabs, right); else shell.insertBefore(tabs, content);
 
   // "see also" footer with the quick links
   const foot = document.createElement("footer");
   foot.className = "f-foot";
-  foot.innerHTML = "<b>see also:</b>";
+  foot.appendChild(label);
+  foot.insertAdjacentHTML("beforeend", "<b>see also:</b>");
   document.querySelectorAll(".sidebar .quicklinks-grid a").forEach(a => {
     const c = document.createElement("a");
     c.href = a.href; c.target = "_blank"; c.rel = "noopener noreferrer";
